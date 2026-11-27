@@ -31,6 +31,7 @@ HEAD = '''<!doctype html>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 <a class="skip" href="#main">本文へ</a>
 
 <header class="top">
@@ -168,20 +169,68 @@ top += '''
     </div>
     <div class="wrap"><div class="hero__in">
       <img class="hero__mark rise" src="/assets/logo.png" width="492" height="146" alt="" aria-hidden="true">
-      <h1 class="rise">Webを、経営の視点で管理します。</h1>
+      <h1 class="rise">Webを、経営の視点で<br>管理します。</h1>
       <p class="hero__sub rise">何を出し、何をやめるかを、数字から決めます。手を動かす作業は仕組みに寄せてあるので、続けても毎月の手間が増えません。</p>
+      <p class="hero__hint rise">背景の格子は、なぞるとたわみます。クリックすると割れます。</p>
       <div class="hero__go rise">
         <a class="btn" href="#say">相談する <i>→</i></a>
         <a class="plain" href="#service">事業を見る</a>
       </div>
-      <p class="hero__hint rise">背景の格子は、なぞるとたわみます。クリックすると割れます。</p>
     </div></div>
+  </section>
+
+  <figure class="bleed" aria-hidden="true">
+    <img src="/assets/ise-katagami.jpg" width="1400" height="1214" loading="lazy" alt="">
+  </figure>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip__row"><span>型を破り、世界を広げる。　型を破り、世界を広げる。　型を破り、世界を広げる。　型を破り、世界を広げる。</span></div>
+  </div>
+
+  <section class="field" id="think">
+    <div class="wrap grid">
+      <h2 class="head think__head rise">作る値段は、下がり続ける。</h2>
+      <div class="think__body rise">
+        <p>文章も、画像も、毎月の更新も、機械が数分で出すようになりました。作る作業そのものに、昔ほどの値段はつきません。</p>
+        <p>残るのは、何のために出すかを決めること。そして、機械に渡せない現場に立つことです。私たちはそこだけを人が持ち、ほかは仕組みに渡しています。</p>
+      </div>
+      <figure class="think__pic pic pic--tall rise">
+        <img src="/assets/sjollingstad-img-3301-jacquard-german-1939-sachsische.jpg" width="1000" height="1500" loading="lazy"
+             alt="ジャカード織機の頭部に垂れ下がる紋紙の帯">
+      </figure>
+      <div class="facts">
+        <div class="facts__row">
+          <div class="rise"><b>3回</b><span>ひと月の判断の回数</span></div>
+          <div class="rise"><b>50分</b><span>ひと月に使う時間</span></div>
+          <div class="rise"><b>翌月5日</b><span>経営報告が届く日</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="field" id="remain">
+    <div class="wrap grid">
+      <h2 class="head rise" style="grid-column:1/13">では、何が残るのか。</h2>
+      <div class="remain">
+        <div class="remain__it rise">
+          <em>人が持つ　その一</em>
+          <h3>決めること</h3>
+          <p>何のために出すのか。どの数字を追うのか。そして、効いていないものをやめるのか。ここは機械に渡せません。</p>
+        </div>
+        <div class="remain__it rise">
+          <em>人が持つ　その二</em>
+          <h3>現場に立つこと</h3>
+          <p>催しの日に人が受付に立つ。来場者の声を集める。写真を撮る。その場にいないとできない仕事です。</p>
+        </div>
+      </div>
+      <p class="lead rise" style="grid-column:1/13;margin-top:clamp(26px,3.6vh,48px);max-width:68ch">私たちはこの二つだけを人が持ち、ほかは仕組みに渡しています。<b>だから、お付き合いが続いても毎月の手間が増えません。</b></p>
+    </div>
   </section>
 
   <section class="svc field" id="service">
     <div class="wrap grid">
       <div class="svc__head">
-        <h2 class="head rise">事業</h2>
+        <h2 class="head rise">だから、事業は<span class="nw">三つ。</span></h2>
         <p class="rise">三つやっています。どれも「作る作業は機械に寄せ、人は決めることと現場だけを持つ」という同じ考え方で組んであります。</p>
       </div>
       <div class="svc__list">
@@ -204,26 +253,6 @@ top += '''
     </div>
   </section>
 
-  <section class="field" id="think">
-    <div class="wrap grid">
-      <h2 class="head think__head rise">作る値段は、下がり続ける。</h2>
-      <div class="think__body rise">
-        <p>文章も、画像も、毎月の更新も、機械が数分で出すようになりました。作る作業そのものに、昔ほどの値段はつきません。</p>
-        <p>残るのは、何のために出すかを決めること。そして、機械に渡せない現場に立つことです。私たちはそこだけを人が持ち、ほかは仕組みに渡しています。</p>
-      </div>
-      <figure class="think__pic pic pic--tall rise">
-        <img src="/assets/sjollingstad-img-3301-jacquard-german-1939-sachsische.jpg" width="1000" height="1500" loading="lazy"
-             alt="ジャカード織機の頭部に垂れ下がる紋紙の帯">
-      </figure>
-      <div class="facts">
-        <div class="facts__row">
-          <div class="rise"><b>3回</b><span>ひと月の判断の回数</span></div>
-          <div class="rise"><b>50分</b><span>ひと月に使う時間</span></div>
-          <div class="rise"><b>翌月5日</b><span>経営報告が届く日</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="prj field" id="projects">
     <div class="wrap grid">
