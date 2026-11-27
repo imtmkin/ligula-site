@@ -299,7 +299,7 @@
         ctx.closePath();
         ctx.fillStyle = 'rgba(96,111,140,' + (pl.life * 0.14) + ')';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(23,26,32,' + (pl.life * 0.6) + ')';
+        ctx.strokeStyle = 'rgba(237,239,244,' + (pl.life * 0.55) + ')';
         ctx.lineWidth = 1.3;
         ctx.stroke();
         ctx.restore();
@@ -311,7 +311,7 @@
         var grow = Math.min(1, e / 0.16);
         var fade = e < 0.4 ? 1 : Math.max(0, 1 - (e - 0.4) / 0.6);
         if (fade <= 0) continue;
-        ctx.strokeStyle = 'rgba(23,26,32,' + (0.8 * fade) + ')';
+        ctx.strokeStyle = 'rgba(237,239,244,' + (0.75 * fade) + ')';
         ctx.lineWidth = 2.2;
         ctx.lineCap = 'round';
         for (i = 0; i < bk.rays.length; i++) {

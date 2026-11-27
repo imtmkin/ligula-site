@@ -25,7 +25,7 @@ HEAD = '''<!doctype html>
 <meta property="og:image" content="https://ligula.jp/assets/ogp.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#606F8C">
+<meta name="theme-color" content="#0B0D11">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -37,7 +37,7 @@ HEAD = '''<!doctype html>
 <header class="top">
  <div class="wrap">
   <a class="top__logo" href="/" aria-label="株式会社Ligula ホーム">
-    <img src="/assets/logo.png" width="492" height="146" alt="株式会社Ligula">
+    <img src="/assets/logo-light.png" width="492" height="146" alt="株式会社Ligula">
   </a>
   <nav class="top__nav" aria-label="主要">
     <a href="/#service">事業</a>
@@ -59,7 +59,7 @@ FOOT = '''</main>
  <div class="wrap">
   <div class="foot__row">
     <div class="foot__brand">
-      <img src="/assets/logo.png" width="492" height="146" alt="株式会社Ligula">
+      <img src="/assets/logo-light.png" width="492" height="146" alt="株式会社Ligula">
       <a href="mailto:info@ligula.jp">info@ligula.jp</a>
     </div>
     <div class="foot__cols">
@@ -170,8 +170,8 @@ top += '''
     <div class="wrap"><div class="hero__in">
       <div class="crack" aria-hidden="true">
         <span class="crack__flare"></span>
-        <span class="crack__half crack__half--t"><img src="/assets/logo.png" width="492" height="146" alt=""></span>
-        <span class="crack__half crack__half--b"><img src="/assets/logo.png" width="492" height="146" alt=""></span>
+        <span class="crack__half crack__half--t"><img src="/assets/logo-light.png" width="492" height="146" alt=""></span>
+        <span class="crack__half crack__half--b"><img src="/assets/logo-light.png" width="492" height="146" alt=""></span>
         <span class="crack__seam"></span>
       </div>
       <h1 class="rise">Webを、経営の視点で<br>管理します。</h1>
