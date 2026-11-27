@@ -168,7 +168,12 @@ top += '''
       </div>
     </div>
     <div class="wrap"><div class="hero__in">
-      <img class="hero__mark rise" src="/assets/logo.png" width="492" height="146" alt="" aria-hidden="true">
+      <div class="crack" aria-hidden="true">
+        <span class="crack__flare"></span>
+        <span class="crack__half crack__half--t"><img src="/assets/logo.png" width="492" height="146" alt=""></span>
+        <span class="crack__half crack__half--b"><img src="/assets/logo.png" width="492" height="146" alt=""></span>
+        <span class="crack__seam"></span>
+      </div>
       <h1 class="rise">Webを、経営の視点で<br>管理します。</h1>
       <p class="hero__sub rise">何を出し、何をやめるかを、数字から決めます。手を動かす作業は仕組みに寄せてあるので、続けても毎月の手間が増えません。</p>
       <p class="hero__hint rise">背景の格子は、なぞるとたわみます。クリックすると割れます。</p>
@@ -265,14 +270,6 @@ top += '''
         <p class="rise">受託の枠に収まらない取り組みです。自分たちで始めたものと、立ち上げから一緒にやっているもの。ここで形になったことが、次の商品になります。</p>
       </div>
       <div class="prj__list">
-        <div class="prj__item rise">
-          <h3>ハレバ<em>湘南台｜室内BBQ・イベント会場</em></h3>
-          <p>湘南台駅前の約100坪を使う、期間限定開催のイベント会場。Webと発信の立ち上げから一緒にやっています。</p>
-          <div class="prj__foot">
-            <a href="https://hare-bar.com" target="_blank" rel="noopener">サイト</a>
-            <span class="prj__state">開業準備中</span>
-          </div>
-        </div>
         <div class="prj__item rise">
           <h3>Liguee<em>リグイー｜アパレル</em></h3>
           <p>一歩踏み出したい人のためのブースターとして作った服。「リグる」を体現するために始めたブランドで、在庫を持たない受注生産です。</p>

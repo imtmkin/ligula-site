@@ -640,3 +640,51 @@ ul{list-style:none;padding:0}
       animation-timeline:view();animation-range:cover}
   }
 }
+
+/* ================= ロゴが割れて現れる =================
+   殻の縁がひと筋光り、上下に割れて Ligula になる。
+   動きを切っている人には、最初からロゴが出ている。 */
+.crack{position:relative;width:min(300px,40vw);aspect-ratio:492/146;
+  margin-bottom:clamp(22px,3.4vh,36px)}
+.crack__half{position:absolute;inset:0;display:block;transform-origin:50% 50%}
+.crack__half img{width:100%;height:auto;display:block}
+.crack__half--t{clip-path:inset(0 0 50% 0)}
+.crack__half--b{clip-path:inset(50% 0 0 0)}
+.crack__seam{position:absolute;left:0;right:0;top:50%;height:2px;translate:0 -50%;
+  background:var(--gold-hi);border-radius:2px;opacity:0;
+  box-shadow:0 0 18px 3px rgba(240,214,148,.95),0 0 60px 14px rgba(217,180,91,.55)}
+.crack__flare{position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;
+  translate:-50% -50%;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(240,214,148,.55),rgba(240,214,148,0) 70%)}
+
+@media (prefers-reduced-motion:no-preference){
+  .crack__half--t{animation:crack-t 1.9s var(--ease) both}
+  .crack__half--b{animation:crack-b 1.9s var(--ease) both}
+  .crack__seam{animation:crack-seam 1.9s var(--ease) both}
+  .crack__flare{animation:crack-flare 1.9s var(--ease) both}
+
+  /* 縁に重なって見えない → 光る → 上下へ開いて、ロゴになる */
+  /* 縁に畳まれている → そこから上下へ開く。重ならないので途中も崩れない */
+  @keyframes crack-t{
+    0%,20%{scale:1 0;opacity:0}
+    30%{opacity:1}
+    100%{scale:1 1;opacity:1}
+  }
+  @keyframes crack-b{
+    0%,20%{scale:1 0;opacity:0}
+    30%{opacity:1}
+    100%{scale:1 1;opacity:1}
+  }
+  @keyframes crack-seam{
+    0%{opacity:0;scale:0 1}
+    14%{opacity:1;scale:.25 1}
+    26%{opacity:1;scale:1 1}
+    46%{opacity:.9;scale:1 1}
+    100%{opacity:0;scale:1 1}
+  }
+  @keyframes crack-flare{
+    0%,10%{opacity:0;scale:.2}
+    26%{opacity:1;scale:.75}
+    100%{opacity:0;scale:1.5}
+  }
+}
