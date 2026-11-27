@@ -16,8 +16,8 @@ import * as THREE from '/assets/three.module.min.js';
 const stage = document.getElementById('stage');
 const canvas = document.getElementById('katagami');
 const range = document.getElementById('story-range');
-const first = document.getElementById('think');
-const last = document.getElementById('remain');
+const first = document.getElementById('top');
+const last = document.getElementById('creed');
 if (!stage || !canvas || !range || !first || !last) throw new Error('story: 置き場所がない');
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -118,42 +118,62 @@ scene.add(rim);
 
 /* ---------------------------------------------- 章ごとの状態
 
-   p は 0→1。章の境目はストーリーボードの進捗に合わせてある。 */
+   仕様書 3d-spec.md のストーリーボードに合わせてある。
+     0.00–0.12 原点        一枚の型紙
+     0.12–0.25 機械化      近づいて、同じ形の繰り返しを見せる
+     0.25–0.38 彫る        彫り抜かれる部品が外れる
+     0.38–0.52 記録        外れた部品は消えず、脇に留まる（終えた事業）
+     0.52–0.76 三つ        残った構造を横に辿る
+     0.76–0.88 全体        引いて、残った文様の全体を見せる
+     0.88–1.00 静止        止めて、相談の導線へ渡す */
 
 const m4 = new THREE.Matrix4();
 const q = new THREE.Quaternion();
 const v3 = new THREE.Vector3();
 const one = new THREE.Vector3(1, 1, 1);
+const axis = new THREE.Vector3(0.3, 1, 0.2).normalize();
 
 function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
 function span(p, a, b) { return ease((p - a) / (b - a)); }
 function mix(a, b, t) { return a + (b - a) * t; }
 
+/* 外れた部品の置き場。左下に、記録として積む */
+const REC_COLS = 9;
+for (let i = 0; i < cells.length; i++) {
+  cells[i].rx = -BOARD_W * 0.58 + (i % REC_COLS) * 0.075;
+  cells[i].ry = -BOARD_H * 0.52 + Math.floor(i / REC_COLS) * 0.075;
+  cells[i].rz = 0.75;
+}
+
 function apply(p) {
-  /* 0.00–0.45  近づいて、同じ形の繰り返しを見せる（作る値段は下がり続ける）
-     0.45–1.00  部品が外れ、残った構造が見える（では、何が残るのか） */
-  const near = span(p, 0.0, 0.45);
-  const cut = span(p, 0.42, 1.0);
+  const origin = span(p, 0.00, 0.12);
+  const near = span(p, 0.12, 0.25);
+  const cut = span(p, 0.25, 0.38);
+  const rec = span(p, 0.38, 0.52);
+  const three = span(p, 0.52, 0.76);
+  const whole = span(p, 0.76, 0.88);
 
-  camera.position.set(mix(0.30, -0.08, near), mix(-0.18, 0.08, near), mix(5.8, 3.0, near) + cut * 2.2);
-  camera.lookAt(0, 0, 0);
+  const z = mix(7.0, 6.2, origin) - near * 3.0 + cut * 0.5 + rec * 0.4 + whole * 3.6;
+  /* 「三つ」の章だけ、残った構造を左から右へ辿る */
+  const panX = Math.sin(three * Math.PI - Math.PI / 2) * 0.95 * (1 - whole);
+  camera.position.set(panX + mix(0.35, 0.0, near), mix(-0.2, 0.06, near), z);
+  camera.lookAt(panX * 0.45, 0, 0);
 
-  sheet.rotation.x = mix(-0.34, -0.12, near) + cut * 0.06;
-  sheet.rotation.y = mix(0.42, 0.16, near) - cut * 0.10;
-  sheet.rotation.z = mix(0.05, 0.0, near);
+  sheet.rotation.x = mix(-0.38, -0.10, near) + whole * 0.10;
+  sheet.rotation.y = mix(0.46, 0.14, near) - three * 0.10 + whole * 0.06;
+  sheet.rotation.z = mix(0.06, 0.0, origin);
 
-  CUT.emissiveIntensity = 0.10 + cut * 0.5;
+  CUT.emissiveIntensity = 0.10 + cut * 0.45 + three * 0.25;
 
   for (let i = 0; i < cells.length; i++) {
     const cell = cells[i];
     /* 外側の列から順に外れる。ばらばらに飛ばさず、順番に外す */
     const order = (cell.col / (COLS - 1)) * 0.55 + (cell.row % 2) * 0.1;
     const t = ease((cut - order * 0.45) / 0.55);
-    m4.compose(
-      v3.set(cell.x, cell.y, mix(-0.014, -1.5 - cell.row * 0.12, t)),
-      q.setFromAxisAngle(new THREE.Vector3(0.3, 1, 0.2).normalize(), t * 1.6),
-      one
-    );
+    const x = mix(cell.x, cell.rx, rec);
+    const y = mix(cell.y, cell.ry, rec);
+    const zz = mix(mix(-0.014, -1.3 - cell.row * 0.10, t), cell.rz, rec);
+    m4.compose(v3.set(x, y, zz), q.setFromAxisAngle(axis, t * 1.4 - rec * 1.1), one);
     plugs.setMatrixAt(i, m4);
   }
   plugs.instanceMatrix.needsUpdate = true;

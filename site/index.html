@@ -47,39 +47,10 @@
 <main id="main">
 
   <div class="stage" id="stage" aria-hidden="true"><canvas id="katagami"></canvas></div>
-  <section class="hero" id="top" tabindex="0" aria-label="最初の画面。クリックすると背景の型が割れます">
-    <canvas class="hero__bg" id="lattice" aria-hidden="true"></canvas>
-    <div class="smash" id="smash" aria-hidden="true"></div>
 
-    <div class="broke" id="broke" role="dialog" aria-modal="false" aria-labelledby="broke-h" hidden>
-      <div class="broke__in">
-        <h2 class="broke__mission" id="broke-h">型を破り、世界を広げる。</h2>
-        <p class="broke__lead">効かないものはやめます、と書きました。その証拠です。</p>
-        <p class="broke__creed">選択と集中。</p>
-        <dl class="broke__list">
-          <div>
-            <dt>Ligula広告 20_20<em>2026-02 〜 2026-08｜提供終了</em></dt>
-            <dd>月額300円から看板を掲載できる広告プラットフォーム。数字が立たず、2026年8月に終了しました。残っていた枠は日割りで返金しています。</dd>
-          </div>
-          <div>
-            <dt>Spalie（スペイリー）<em>〜 2025-12｜譲渡</em></dt>
-            <dd>「地球と自分の未来を考える」を掲げたアパレルブランド。株式会社WASABI のほうが前に進められると判断し、事業譲渡しました。</dd>
-          </div>
-          <div>
-            <dt>Ligula ID / Ligula Portal<em>〜 2026｜開発停止</em></dt>
-            <dd>各サービスをひとつのアカウントでつなぐ共通IDとポータル。受託に軸を移したため、新しい機能の開発は行っていません。</dd>
-          </div>
-        </dl>
-        <p class="broke__after">始めることより、終えることのほうが難しい。ここが私たちの一番の課題でした。だから、終えた記録のほうを残しています。</p>
-        <p class="broke__verb">リグれ。</p>
-        <p class="broke__note">リグる＝殻を破ってチャレンジする。社名から生まれた、私たちの動詞です。</p>
-        <div class="broke__go">
-          <a class="btn btn--gold" href="/#service">事業を見る <i>→</i></a>
-          <a class="broke__alt" href="/past-projects/">これまでの事業</a>
-          <button class="broke__close" id="brokeclose" type="button">閉じる</button>
-        </div>
-      </div>
-    </div>
+  <div id="story-range">
+
+  <section class="hero" id="top">
     <div class="wrap"><div class="hero__in">
       <div class="crack" aria-hidden="true">
         <span class="crack__flare"></span>
@@ -87,9 +58,8 @@
         <span class="crack__half crack__half--b"><img src="/assets/logo-light.png" width="492" height="146" alt=""></span>
         <span class="crack__seam"></span>
       </div>
-      <h1 class="rise">Webを、経営の視点で<br>管理します。</h1>
-      <p class="hero__sub rise">何を出し、何をやめるかを、数字から決めます。手を動かす作業は仕組みに寄せてあるので、続けても毎月の手間が増えません。</p>
-      <p class="hero__hint rise">背景の格子は、なぞるとたわみます。クリックすると割れます。</p>
+      <h1 class="hero__mission rise">型を破り、<br>世界を広げる。</h1>
+      <p class="hero__sub rise">株式会社Ligula は、ホームページとSNSを<b>経営の数字から管理します</b>。何を出し、何をやめるかを数字で決め、手を動かす作業は仕組みに寄せます。</p>
       <div class="hero__go rise">
         <a class="btn" href="#say">相談する <i>→</i></a>
         <a class="plain" href="#service">事業を見る</a>
@@ -97,26 +67,13 @@
     </div></div>
   </section>
 
-  <figure class="bleed" aria-hidden="true">
-    <img src="/assets/ise-katagami.jpg" width="1400" height="1214" loading="lazy" alt="">
-  </figure>
-
-  <div class="strip" aria-hidden="true">
-    <div class="strip__row"><span>型を破り、世界を広げる。　型を破り、世界を広げる。　型を破り、世界を広げる。　型を破り、世界を広げる。</span></div>
-  </div>
-
-  <div id="story-range">
   <section class="field" id="think">
     <div class="wrap grid">
       <h2 class="head think__head rise">作る値段は、下がり続ける。</h2>
       <div class="think__body rise">
         <p>文章も、画像も、毎月の更新も、機械が数分で出すようになりました。作る作業そのものに、昔ほどの値段はつきません。</p>
-        <p>残るのは、何のために出すかを決めること。そして、機械に渡せない現場に立つことです。私たちはそこだけを人が持ち、ほかは仕組みに渡しています。</p>
+        <p>同じ形を、同じ精度で、何枚でも。型紙に穴を開けるのが機械の仕事になったのと、起きていることは同じです。</p>
       </div>
-      <figure class="think__pic pic pic--tall rise">
-        <img src="/assets/sjollingstad-img-3301-jacquard-german-1939-sachsische.jpg" width="1000" height="1500" loading="lazy"
-             alt="ジャカード織機の頭部に垂れ下がる紋紙の帯">
-      </figure>
       <div class="facts">
         <div class="facts__row">
           <div class="rise"><b>3回</b><span>ひと月の判断の回数</span></div>
@@ -128,8 +85,8 @@
   </section>
 
   <section class="field" id="remain">
-    <div class="wrap grid">
-      <h2 class="head rise" style="grid-column:1/13">では、何が残るのか。</h2>
+    <div class="wrap">
+      <h2 class="head rise">では、何が残るのか。</h2>
       <div class="remain">
         <div class="remain__it rise">
           <em>人が持つ　その一</em>
@@ -142,17 +99,29 @@
           <p>催しの日に人が受付に立つ。来場者の声を集める。写真を撮る。その場にいないとできない仕事です。</p>
         </div>
       </div>
-      <p class="lead rise" style="grid-column:1/13;margin-top:clamp(26px,3.6vh,48px);max-width:68ch">私たちはこの二つだけを人が持ち、ほかは仕組みに渡しています。<b>だから、お付き合いが続いても毎月の手間が増えません。</b></p>
+      <p class="lead rise" style="margin-top:clamp(26px,3.6vh,48px);max-width:68ch">私たちはこの二つだけを人が持ち、ほかは仕組みに渡しています。<b>だから、お付き合いが続いても毎月の手間が増えません。</b></p>
     </div>
   </section>
 
-  </div>
+  <section class="field" id="closed">
+    <div class="wrap">
+      <h2 class="head rise">終えた事業も、値になる。</h2>
+      <p class="lead rise" style="margin-top:18px;max-width:64ch">「効かないものはやめます」と書く会社は多い。<b>やめた記録を出している会社は少ない。</b>これが私たちの実践です。</p>
+      <div class="rec rise">
+        <div class="rec__it rise"><b>2026-02 〜 2026-08<br>提供終了</b><div><h3>Ligula広告 20_20</h3><p>月額300円から看板を掲載できる広告プラットフォーム。数字が立たず、2026年8月に終了しました。残っていた枠は日割りで返金しています。</p></div></div>
+        <div class="rec__it rise"><b>〜 2025-12<br>譲渡</b><div><h3>Spalie（スペイリー）</h3><p>「地球と自分の未来を考える」を掲げたアパレルブランド。株式会社WASABI のほうが前に進められると判断し、事業譲渡しました。</p></div></div>
+        <div class="rec__it rise"><b>〜 2026<br>開発停止</b><div><h3>Ligula ID / Ligula Portal</h3><p>各サービスをひとつのアカウントでつなぐ共通IDとポータル。受託に軸を移したため、新しい機能の開発は行っていません。</p></div></div>
+      </div>
+      <p class="note rise" style="margin-top:clamp(22px,3vh,36px)">始めることより、終えることのほうが難しい。<b>やめる判断を実際にした人間が、同じ物差しをお客さまのWebにも当てます。</b></p>
+      <p class="rise" style="margin-top:20px"><a class="plain" href="/past-projects/">これまでの事業をすべて見る →</a></p>
+    </div>
+  </section>
 
   <section class="svc field" id="service">
     <div class="wrap grid">
       <div class="svc__head">
         <h2 class="head rise">だから、事業は<span class="nw">三つ。</span></h2>
-        <p class="rise">三つやっています。どれも「作る作業は機械に寄せ、人は決めることと現場だけを持つ」という同じ考え方で組んであります。</p>
+        <p class="rise">どれも「作る作業は機械に寄せ、人は決めることと現場だけを持つ」という同じ考え方で組んであります。</p>
       </div>
       <div class="svc__list">
         <a class="svc__row rise" href="/service/web/">
@@ -174,13 +143,34 @@
     </div>
   </section>
 
+  <section class="creed field" id="creed">
+    <div class="wrap">
+      <div class="creed__block">
+        <h2 class="creed__h rise">理念</h2>
+        <p class="creed__sub rise">数えるものを、三つに決めています。</p>
+        <div class="creed__three">
+          <div class="creed__it rise"><b>実践<i>値</i></b><p>やってみて出た数字だけを、値として数えます。資料の中で完成させません。</p></div>
+          <div class="creed__it rise"><b>経験<i>値</i></b><p>一度やったことは残ります。終えた事業も値になります。</p></div>
+          <div class="creed__it rise"><b>絶対<i>値</i></b><p>他と比べません。動いた大きさだけを見ます。動かなかったときだけ、値はゼロです。</p></div>
+        </div>
+      </div>
+
+      <div class="creed__block">
+        <h2 class="creed__h rise">行動指針</h2>
+        <p class="creed__sub rise">捨てて、残して、一緒に伸びる。この順番で動きます。</p>
+        <div class="creed__three">
+          <div class="creed__it rise"><b>選択と集中</b><em>捨てる</em><p>効かないものはやめます。やめた記録を残します。</p></div>
+          <div class="creed__it rise"><b>仕組み化</b><em>残す</em><p>人がやらなくていいことは、人がやりません。決めることと現場だけを持ちます。</p></div>
+          <div class="creed__it rise"><b>共伸<span>きょうしん</span></b><em>伸ばす</em><p>クライアントと共に伸びます。相手が伸びなければ、私たちも伸びない形にします。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
 
   <section class="prj field" id="projects">
     <div class="wrap grid">
-      <figure class="prj__band pic pic--band rise">
-        <img src="/assets/ise-katagami-2.jpg" width="1400" height="1214" loading="lazy"
-             alt="松の文様を彫り抜いた伊勢型紙。社名の「型破り」の由来にあたる職人の型">
-      </figure>
       <div class="prj__head">
         <h2 class="head rise">プロジェクト</h2>
         <p class="rise">受託の枠に収まらない取り組みです。自分たちで始めたものと、立ち上げから一緒にやっているもの。ここで形になったことが、次の商品になります。</p>
@@ -214,40 +204,11 @@
     </div>
   </section>
 
-  <section class="creed field" id="creed">
-    <div class="wrap">
-      <div class="creed__top">
-        <p class="creed__mission rise">型を破り、世界を広げる。</p>
-        <p class="creed__lead rise">社名はラテン語で「型破り」。会社の名前が、そのまま目的です。殻を破って挑むことを、私たちは「リグる」と呼んでいます。</p>
-      </div>
-
-      <div class="creed__block">
-        <h2 class="creed__h rise">理念</h2>
-        <p class="creed__sub rise">数えるものを、三つに決めています。</p>
-        <div class="creed__three">
-          <div class="creed__it rise"><b>実践<i>値</i></b><p>やってみて出た数字だけを、値として数えます。資料の中で完成させません。</p></div>
-          <div class="creed__it rise"><b>経験<i>値</i></b><p>一度やったことは残ります。終えた事業も値になります。</p></div>
-          <div class="creed__it rise"><b>絶対<i>値</i></b><p>他と比べません。動いた大きさだけを見ます。動かなかったときだけ、値はゼロです。</p></div>
-        </div>
-      </div>
-
-      <div class="creed__block">
-        <h2 class="creed__h rise">行動指針</h2>
-        <p class="creed__sub rise">捨てて、残して、一緒に伸びる。この順番で動きます。</p>
-        <div class="creed__three">
-          <div class="creed__it rise"><b>選択と集中</b><em>捨てる</em><p>効かないものはやめます。やめた記録を残します。</p></div>
-          <div class="creed__it rise"><b>仕組み化</b><em>残す</em><p>人がやらなくていいことは、人がやりません。決めることと現場だけを持ちます。</p></div>
-          <div class="creed__it rise"><b>共伸<span>きょうしん</span></b><em>伸ばす</em><p>クライアントと共に伸びます。相手が伸びなければ、私たちも伸びない形にします。</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="co field" id="company">
     <div class="wrap grid">
       <div class="co__head">
         <h2 class="head rise">会社</h2>
-        <p class="rise">社名はラテン語で「型破り」。小さな会社の「決める」を引き受けます。いまはWebと、催しの現場から。2026年に数字の立たない事業を自分で終わらせた経験が、そのまま仕事の中身になっています。</p>
+        <p class="rise">社名はラテン語で「型破り」。小さな会社の「決める」を引き受けます。いまはWebと、催しの現場から。</p>
       </div>
       <dl class="co__table rise">
         <div><dt>社名</dt><dd>株式会社Ligula（リグラ）</dd></div>
@@ -266,7 +227,7 @@
 
   <section class="say" id="say">
     <div class="say__in">
-      <h2>いま、どの数字で困っていますか。<span>一行だけ書いて、送ってください。</span></h2>
+      <h2>次の一手を、共に決める。<span>いま、どの数字で困っていますか。一行だけ書いて、送ってください。</span></h2>
       <form class="say__form" id="askform">
         <input id="askline" type="text" placeholder="例：問い合わせが月1件から増えない" aria-label="いま困っている数字">
         <button class="say__go" type="submit" aria-label="メールを書く">→</button>
