@@ -739,3 +739,12 @@ ul{list-style:none;padding:0}
 .prj__foot a{color:var(--blue)}
 /* 光のにじみ。グラデーションの塗りではなく、ぼかした円にする */
 .crack__flare{background:rgba(240,214,148,.22);filter:blur(42px)}
+
+/* ================= 型紙のシーン（2026-11-28） ================= */
+.stage{position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:0;transition:opacity .7s var(--ease)}
+.stage.is-on{opacity:.55}
+@media (max-width:860px){.stage.is-on{opacity:.4}}
+.stage canvas{display:block;width:100%;height:100%}
+/* 本文は舞台より前。地の色を持つ章が、そのまま幕になる */
+main>*{position:relative;z-index:1}

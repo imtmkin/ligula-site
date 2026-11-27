@@ -134,6 +134,7 @@ top = top.replace('<link rel="stylesheet" href="/style.css">',
                   '<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E5%9E%8B%E3%82%92%E7%A0%B4%E3%82%8A%E3%80%81%E4%B8%96%E7%95%8C%E5%BA%83%E3%81%92%E3%82%8B%E3%80%82%E9%81%B8%E6%8A%9E%E3%81%A8%E9%9B%86%E4%B8%AD%EF%BC%81%E3%83%AA%E3%82%B0%E3%82%8C&display=swap" rel="stylesheet">\n' + '<link rel="stylesheet" href="/style.css">')
 
 top += '''
+  <div class="stage" id="stage" aria-hidden="true"><canvas id="katagami"></canvas></div>
   <section class="hero" id="top" tabindex="0" aria-label="最初の画面。クリックすると背景の型が割れます">
     <canvas class="hero__bg" id="lattice" aria-hidden="true"></canvas>
     <div class="smash" id="smash" aria-hidden="true"></div>
@@ -192,6 +193,7 @@ top += '''
     <div class="strip__row"><span>型を破り、世界を広げる。　型を破り、世界を広げる。　型を破り、世界を広げる。　型を破り、世界を広げる。</span></div>
   </div>
 
+  <div id="story-range">
   <section class="field" id="think">
     <div class="wrap grid">
       <h2 class="head think__head rise">作る値段は、下がり続ける。</h2>
@@ -231,6 +233,8 @@ top += '''
       <p class="lead rise" style="grid-column:1/13;margin-top:clamp(26px,3.6vh,48px);max-width:68ch">私たちはこの二つだけを人が持ち、ほかは仕組みに渡しています。<b>だから、お付き合いが続いても毎月の手間が増えません。</b></p>
     </div>
   </section>
+
+  </div>
 
   <section class="svc field" id="service">
     <div class="wrap grid">
@@ -351,7 +355,7 @@ top += '''
 
 top += say("いま、どの数字で困っていますか。", "一行だけ書いて、送ってください。",
            "例：問い合わせが月1件から増えない", "いま困っている数字")
-top += FOOT.format(extra="")
+top += FOOT.format(extra='<script type="module" src="/story.js"></script>\n')
 
 # ---------------------------------------------------------------- Web運営
 web = HEAD.format(
