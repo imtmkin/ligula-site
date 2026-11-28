@@ -59,6 +59,7 @@ rsync -rlptz $DRY \
   --exclude 'CNAME' \
   --exclude '_redirects' \
   --exclude 'README.md' \
+  --exclude '_mock.html' \
   -e "$SSH" \
   "$SRC" "$USER@$HOST:$DOCROOT/"
 
