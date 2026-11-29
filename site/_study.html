@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>素材スタディ — 型紙</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0c10;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from '/assets/three.module.min.js';
+
+/* 素材スタディ。文字もレイアウトも無い。
+   型紙というモノが、光の中で美しいかどうかだけを見る。
+   地の色は Ligula のコーポレートカラー #606f8c。 */
+
+const BLUE = 0x606f8c;
+
+/* ---------------- 文様を描く（麻の葉）
+   伊勢型紙の小紋は「線が彫り抜かれている」。
+   なので線を黒（＝穴）、地を白（＝残る紙）で描く。 */
+function asanoha(px, repeats, lw) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = px;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, px, px);
+
+  const margin = px * 0.038;            // 彫らずに残す縁
+  g.save();
+  g.beginPath(); g.rect(margin, margin, px - margin * 2, px - margin * 2); g.clip();
+
+  const c = px / repeats;               // 升目
+  const h = c * Math.sqrt(3) / 2;
+  g.strokeStyle = '#000';
+  g.lineWidth = lw;
+  g.lineCap = 'round';
+
+  const P = (i, j) => [i * c + (j & 1 ? c / 2 : 0), j * h];
+
+  function tri(a, b, cc) {
+    g.beginPath();
+    g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(cc[0], cc[1]); g.closePath();
+    g.stroke();
+    const gx = (a[0] + b[0] + cc[0]) / 3, gy = (a[1] + b[1] + cc[1]) / 3;
+    g.beginPath();
+    for (const v of [a, b, cc]) { g.moveTo(gx, gy); g.lineTo(v[0], v[1]); }
+    g.stroke();
+  }
+
+  const rows = Math.ceil(px / h) + 2, cols = repeats + 2;
+  for (let j = -1; j < rows; j++) {
+    for (let i = -1; i < cols; i++) {
+      if (j % 2 === 0) {
+        tri(P(i, j), P(i + 1, j), P(i, j + 1));
+        tri(P(i, j + 1), P(i + 1, j + 1), P(i + 1, j));
+      } else {
+        tri(P(i, j), P(i + 1, j), P(i + 1, j + 1));
+        tri(P(i, j + 1), P(i + 1, j + 1), P(i, j));
+      }
+    }
+  }
+  g.restore();
+  return cv;
+}
+
+/* 紙の繊維。ざらつきが無いと樹脂板に見える */
+function fibre(px) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = px;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#9a9a9a'; g.fillRect(0, 0, px, px);
+  for (let n = 0; n < px * 9; n++) {
+    const x = Math.random() * px, y = Math.random() * px;
+    const len = 6 + Math.random() * 54;
+    const a = (Math.random() - 0.5) * 0.5;
+    g.strokeStyle = 'rgba(' + (Math.random() < 0.5 ? '255,255,255' : '40,40,40') + ',' + (0.02 + Math.random() * 0.07) + ')';
+    g.lineWidth = 0.6 + Math.random() * 1.6;
+    g.beginPath(); g.moveTo(x, y);
+    g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
+    g.stroke();
+  }
+  return cv;
+}
+
+/* ---------------- 器 */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
+renderer.shadowMap.enabled = false;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x090b0f);
+
+const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 80);
+
+/* ---------------- 奥の壁。この面がコーポレートカラーの地になる */
+const wallTex = new THREE.CanvasTexture(fibre(1024));
+wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping;
+wallTex.repeat.set(7, 7);
+
+const wall = new THREE.Mesh(
+  new THREE.PlaneGeometry(40, 26),
+  new THREE.MeshStandardMaterial({ color: BLUE, roughness: 0.99, metalness: 0, roughnessMap: wallTex })
+);
+wall.position.z = -4.0;
+scene.add(wall);
+
+/* ---------------- 型紙の一枚
+   正面から撮らない。斜めに置いて、文様が奥へ圧縮されていくのを見る。
+   平行に置くとポスターになる。 */
+const SW = 4.0, SH = 2.7;
+const geo = new THREE.PlaneGeometry(SW, SH, 240, 164);
+{
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i);
+    const z = Math.sin(x * 0.9 + 0.4) * 0.055
+            + Math.cos(y * 1.5 - 0.8) * 0.026
+            + Math.sin(x * 2.6 + y * 2.1) * 0.008;
+    p.setZ(i, z);
+  }
+  geo.computeVertexNormals();
+}
+
+const cut = new THREE.CanvasTexture(asanoha(2048, 26, 8));
+cut.anisotropy = renderer.capabilities.getMaxAnisotropy();
+cut.colorSpace = THREE.NoColorSpace;
+
+const paperTex = new THREE.CanvasTexture(fibre(1024));
+paperTex.wrapS = paperTex.wrapT = THREE.RepeatWrapping;
+paperTex.repeat.set(5, 4);
+
+const paper = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+  color: 0xCAC5BA,
+  roughness: 0.95, metalness: 0,
+  roughnessMap: paperTex,
+  alphaMap: cut,
+  alphaTest: 0.5,
+  side: THREE.DoubleSide,
+}));
+paper.rotation.set(-0.02, 0.98, -0.015);
+paper.position.set(-0.85, -0.60, -1.10);
+scene.add(paper);
+
+/* ---------------- 光
+   一枚に、ひとすじだけ当てる。残りは落とす。
+   奥の灯りは芯を型紙の裏に隠し、壁にはやわらかい落ちだけを残す。 */
+const back = new THREE.SpotLight(0xAFC4E8, 46, 0, 0.80, 1.0, 2);
+back.position.set(-1.45, 0.05, -2.20);
+back.target.position.set(-0.85, -0.70, -4.00);
+scene.add(back, back.target);
+
+/* 紙を横切る帯。狭いスポットを面すれすれから入れる */
+const rake = new THREE.SpotLight(0xFFFAF2, 92, 0, 0.56, 0.95, 2);
+rake.position.set(-0.25, 3.70, 3.00);
+rake.target.position.set(-0.95, -0.70, -1.30);
+scene.add(rake, rake.target);
+
+scene.add(new THREE.AmbientLight(0x1A2435, 0.62));
+
+/* ---------------- 構図。余白を残し、主役は一枚だけ */
+camera.fov = 34;
+camera.position.set(1.90, 1.25, 3.60);
+camera.lookAt(-0.55, -0.45, -1.00);
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+}
+addEventListener('resize', resize, { passive: true });
+resize();
+</script>
+</body>
+</html>
