@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ファーストビュー構図 — Ligula</title>
+<title>ファーストビュー — Ligula</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
@@ -12,48 +12,63 @@
   --blue:#606f8c;
   --ink:#EDEFF4;
   --ink-2:#9DAABF;
-  --ink-3:#6E7B90;
   --gut:clamp(24px,6vw,96px);
   --mincho:'Shippori Mincho',"Hiragino Mincho ProN",serif;
   --gothic:'Zen Kaku Gothic New',"Hiragino Sans",sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;margin:0}
-html,body{height:100%}
+html{scroll-behavior:auto}
 body{background:#090b0f;color:var(--ink);font-family:var(--gothic);
-  -webkit-font-smoothing:antialiased;overflow:hidden}
+  -webkit-font-smoothing:antialiased}
 
-.stage{position:fixed;inset:0;z-index:0}
+/* 第1章ぶんのスクロール幅。ここを通るあいだにカメラが寄る。
+   .hero__fix は overflow:hidden なのでそれ自体がスクロール容器になる。
+   scroll() は既定で最も近い容器を指すため、ルートを明示しないと進まない。 */
+.hero{height:185vh}
+.hero__fix{position:sticky;top:0;height:100dvh;overflow:hidden}
+
+.stage{position:absolute;inset:0;z-index:0}
 .stage canvas{display:block;width:100%;height:100%}
 
-.sheetview{position:relative;z-index:1;height:100dvh;
+.sheetview{position:relative;z-index:1;height:100%;
   display:grid;grid-template-columns:repeat(12,1fr);
   column-gap:24px;padding:0 var(--gut);
   grid-template-rows:auto 1fr auto}
 
-/* ── 上段 ───────────────────────────── */
+/* ── 社名。一本の光から上下に割れて現れる ───────── */
 .top{grid-column:1/-1;display:flex;align-items:baseline;
   justify-content:space-between;padding-top:clamp(28px,4.4vh,46px)}
-.mark{font-family:var(--mincho);font-size:1.06rem;font-weight:500;
-  letter-spacing:.26em;text-indent:.26em}
+.mark{position:relative;display:inline-block;color:inherit;text-decoration:none;
+  font-family:var(--mincho);font-size:1.06rem;font-weight:500;
+  letter-spacing:.26em;text-indent:.26em;line-height:1.1}
+.mark__t,.mark__b{display:block}
+.mark__t{clip-path:inset(0 0 50% 0)}
+.mark__b{position:absolute;inset:0;clip-path:inset(50% 0 0 0)}
+.mark__line{position:absolute;left:0;right:.26em;top:50%;height:1px;
+  background:var(--ink);opacity:0;transform:scaleX(0);transform-origin:left center}
+
 .nav{display:flex;gap:clamp(1.25rem,2.6vw,2.25rem);font-size:.75rem;
   letter-spacing:.2em;text-indent:.2em;color:rgba(237,239,244,.72)}
 .nav a{color:inherit;text-decoration:none}
+.nav a:hover{color:var(--ink)}
 
-/* ── 言葉。青の地のほうに置く ───────────── */
+/* ── 言葉。青の地のほうに置く ───────────────── */
 .say{grid-column:8/13;align-self:center;padding-bottom:4vh}
 .say h1{font-family:var(--mincho);font-weight:400;
   font-size:clamp(1.9rem,1rem+2.5vw,3.4rem);line-height:1.62;
   letter-spacing:.1em;text-indent:.1em}
+.say h1 span{display:block;clip-path:inset(0 0 0 0)}
 .say p{margin-top:clamp(1.4rem,3.4vh,2.4rem);font-size:.86rem;line-height:2.15;
   letter-spacing:.06em;color:var(--ink-2);max-width:44ch;text-wrap:pretty}
+.cue{display:block;width:1px;height:3.4rem;margin-top:clamp(2rem,5vh,3.4rem);
+  background:rgba(237,239,244,.38);transform-origin:top center}
 
-/* ── 下段 ───────────────────────────── */
 .foot{grid-column:1/-1;display:flex;align-items:flex-end;
   justify-content:flex-end;padding-bottom:clamp(26px,4.2vh,44px)}
-.cue{display:block;width:1px;height:3.4rem;margin-top:clamp(2rem,5vh,3.4rem);
-  background:rgba(237,239,244,.38)}
 .foot a{font-size:.72rem;letter-spacing:.16em;color:rgba(237,239,244,.74);
   text-decoration:none}
+.foot a:hover{color:var(--ink)}
 
 @media (max-width:760px){
   .say{grid-column:1/-1;align-self:end;padding-bottom:clamp(2rem,8vh,5rem)}
@@ -62,67 +77,155 @@ body{background:#090b0f;color:var(--ink);font-family:var(--gothic);
   .nav{gap:1.1rem;font-size:.7rem}
   .cue{margin-top:clamp(1.4rem,3.4vh,2.2rem);height:2.6rem}
 }
+
+/* ══ 入り ══════════════════════════════════
+   要素ごとに出方を変える。全部同じフェードインにはしない。
+   動きを減らす設定のときは、最初から最終状態で出す。 */
+@media (prefers-reduced-motion: no-preference){
+  .stage{animation:lift 1100ms ease-out both}
+  .mark__line{animation:line 900ms var(--out) 80ms both}
+  .mark__t{animation:split-t 700ms var(--out) 300ms both}
+  .mark__b{animation:split-b 700ms var(--out) 300ms both}
+  .nav a{animation:appear 520ms ease-out both}
+  .nav a:nth-child(1){animation-delay:980ms}
+  .nav a:nth-child(2){animation-delay:1040ms}
+  .nav a:nth-child(3){animation-delay:1100ms}
+  .nav a:nth-child(4){animation-delay:1160ms}
+  .say h1 span{animation:wipe 820ms var(--out) both}
+  .say h1 span:nth-child(1){animation-delay:520ms}
+  .say h1 span:nth-child(2){animation-delay:660ms}
+  .say p{animation:rise 640ms ease-out 1020ms both}
+  .cue{animation:draw 560ms ease-out 1320ms both}
+  .foot a{animation:appear 520ms ease-out 1420ms both}
+}
+@keyframes lift{from{opacity:0}to{opacity:1}}
+@keyframes line{0%{opacity:0;transform:scaleX(0)}
+  22%{opacity:1}62%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes split-t{from{opacity:0;transform:translateY(.34em)}to{opacity:1;transform:translateY(0)}}
+@keyframes split-b{from{opacity:0;transform:translateY(-.34em)}to{opacity:1;transform:translateY(0)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rise{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:translateY(0)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* ══ スクロールで言葉を送り出す ═════════════ */
+@keyframes say-out{to{opacity:0;transform:translateY(-2.4rem)}}
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)){
+  @media (prefers-reduced-motion: no-preference){
+    .say{animation:say-out auto linear both;
+      animation-timeline:scroll(root block);animation-range:0 52vh}
+  }
+}
 </style>
 </head>
 <body>
 
-<div class="stage"><canvas id="katagami" aria-hidden="true"></canvas></div>
+<div class="hero">
+  <div class="hero__fix">
+    <div class="stage"><canvas id="katagami" aria-hidden="true"></canvas></div>
 
-<div class="sheetview">
-  <header class="top">
-    <span class="mark">Ligula</span>
-    <nav class="nav">
-      <a href="/services.html">事業</a>
-      <a href="/journal.html">記録</a>
-      <a href="/company.html">会社</a>
-      <a href="/contact.html">相談</a>
-    </nav>
-  </header>
+    <div class="sheetview">
+      <header class="top">
+        <a class="mark" href="/">
+          <span class="mark__line" aria-hidden="true"></span>
+          <span class="mark__t">Ligula</span>
+          <span class="mark__b" aria-hidden="true">Ligula</span>
+        </a>
+        <nav class="nav">
+          <a href="/services.html">事業</a>
+          <a href="/journal.html">記録</a>
+          <a href="/company.html">会社</a>
+          <a href="/contact.html">相談</a>
+        </nav>
+      </header>
 
-  <div class="say">
-    <h1>世界には、<br>型がある。</h1>
-    <p>型は、人の可能性を広げるために生まれた。<br>いまは、人の可能性を狭めている。</p>
-    <span class="cue"></span>
+      <div class="say">
+        <h1><span>世界には、</span><span>型がある。</span></h1>
+        <p>型は、人の可能性を広げるために生まれた。<br>いまは、人の可能性を狭めている。</p>
+        <span class="cue"></span>
+      </div>
+
+      <footer class="foot">
+        <a href="mailto:info@ligula.jp">info@ligula.jp</a>
+      </footer>
+    </div>
   </div>
-
-  <footer class="foot">
-    <a href="mailto:info@ligula.jp">info@ligula.jp</a>
-  </footer>
 </div>
 
 <script type="module">
 import { build } from '/katagami.js';
 
+const hero = document.querySelector('.hero');
 const canvas = document.getElementById('katagami');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
 let s;
 try { s = build(canvas); } catch (e) { document.querySelector('.stage').remove(); }
 
 if (s) {
-  /* 構図は画面の形で変える。縦画面は横画面の縮小では成立しない。
-       横: 型紙は左下、青の地は右上。文字はその地に置く。
-       縦: 型紙は上、青の地は下。文字は下に置く。 */
-  function frame(w, h) {
-    if (w < 760) {
-      s.camera.fov = 52;
-      s.camera.position.set(1.30, 0.30, 4.15);
-      s.camera.lookAt(0.88, -1.22, -1.00);
-    } else {
-      s.camera.fov = 34;
-      s.camera.position.set(2.30, 1.30, 4.20);
-      s.camera.lookAt(0.82, -0.02, -1.00);
-    }
+  /* 画面の形でカメラを変える。縦画面は横画面の縮小では成立しない。
+     p=0 は引き、p=1 は型紙に寄ったところ。進行は 0→1 の1本だけ。 */
+  const WIDE = {
+    from: { pos: [2.30, 1.30, 4.20], at: [0.82, -0.02, -1.00], fov: 34 },
+    to:   { pos: [1.05, 0.98, 2.05], at: [-0.04, 0.26, -1.00], fov: 34 },
+  };
+  const TALL = {
+    from: { pos: [1.30, 0.30, 4.15], at: [0.88, -1.22, -1.00], fov: 52 },
+    to:   { pos: [0.60, 0.42, 2.40], at: [0.26, -0.48, -1.00], fov: 52 },
+  };
+  let shot = WIDE;
+
+  const mix = (a, b, t) => a + (b - a) * t;
+  const ease = t => t * t * (3 - 2 * t);
+
+  function apply(p) {
+    const t = ease(Math.min(1, Math.max(0, p)));
+    const f = shot.from, g = shot.to;
+    s.camera.position.set(mix(f.pos[0], g.pos[0], t), mix(f.pos[1], g.pos[1], t), mix(f.pos[2], g.pos[2], t));
+    s.camera.fov = mix(f.fov, g.fov, t);
+    s.camera.updateProjectionMatrix();
+    s.camera.lookAt(mix(f.at[0], g.at[0], t), mix(f.at[1], g.at[1], t), mix(f.at[2], g.at[2], t));
+    /* 色の台本: 最初は暗く閉じている。進むほど地の色が起きてくる */
+    s.wall.material.emissiveIntensity = mix(0.20, 0.34, t);
+    s.back.intensity = mix(40, 58, t);
+  }
+
+  function progress() {
+    const total = hero.offsetHeight - innerHeight;
+    return total <= 0 ? 0 : Math.min(1, Math.max(0, scrollY / total));
   }
 
   function resize() {
     const w = innerWidth, h = innerHeight;
     s.renderer.setSize(w, h, false);
     s.camera.aspect = w / h;
-    frame(w, h);
-    s.camera.updateProjectionMatrix();
-    s.renderer.render(s.scene, s.camera);
+    shot = w < 760 ? TALL : WIDE;
   }
-  addEventListener('resize', resize, { passive: true });
-  resize();
+
+  /* 画面の外・裏のタブでは描かない */
+  let onScreen = true, running = false, raf = 0;
+  function frame() {
+    raf = 0;
+    apply(progress());
+    s.renderer.render(s.scene, s.camera);
+    if (running) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!running && !reduce.matches) { running = true; if (!raf) raf = requestAnimationFrame(frame); } }
+  function stop() { running = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  function once() { resize(); apply(progress()); s.renderer.render(s.scene, s.camera); }
+
+  new IntersectionObserver(es => {
+    onScreen = es[0].isIntersecting;
+    if (onScreen && !document.hidden) start(); else stop();
+  }, { rootMargin: '120px' }).observe(hero);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !onScreen) stop(); else start();
+  });
+  addEventListener('resize', () => { resize(); if (!running) once(); }, { passive: true });
+  reduce.addEventListener('change', () => { if (reduce.matches) { stop(); once(); } else if (onScreen) start(); });
+
+  once();
 }
 </script>
 </body>
