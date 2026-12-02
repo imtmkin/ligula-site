@@ -170,6 +170,11 @@ export default function SiteCube(
     const SPIN_HOLD = 2.5;     /* この間はそのままの速さで回る（秒） */
     const SPIN_FADE = 1.5;     /* ここから減速して止まる（秒） */
     let idle = 0;              /* 累積の自転（ラジアン）。巻き戻さない */
+    /* ピース個々の自転（SCENE 05）。こちらにも同じ減衰をかける。
+       経過時間 t をそのまま使うと、その章を開いたまま読んでいるあいだ
+       26個が永久に回り続ける。live を角度に直接掛けると止まるとき巻き戻るので、
+       全体の自転と同じく「進んだ分を足す」形で持つ。 */
+    let selfSpin = 0;
     /* 読み込み直後も少しは回す。0 のままだと「ずっと前に止めた」扱いになる */
     let lastMove = performance.now() / 1000;
     const onMove = () => { lastMove = performance.now() / 1000; };
@@ -192,6 +197,8 @@ export default function SiteCube(
         ? 1
         : Math.max(0, Math.min(1, (SPIN_HOLD + SPIN_FADE - since) / SPIN_FADE));
       idle += dt * 0.035 * live;
+      /* その章にいる間だけ進める。離れている間に溜めると、戻ったとき飛ぶ */
+      selfSpin += dt * 0.5 * live * st.self;
 
       sc.setSpread(Math.min(1.6, st.spread + e * 1.5));
       /* 止めない（要件 §2「完成させない」）。ゆっくり回り続ける */
@@ -202,7 +209,7 @@ export default function SiteCube(
       if (st.self > 0.01) {
         sc.pieces.forEach((p, i) => {
           const d = ((i * 29) % 13) / 13;
-          p.mesh.rotation.y = st.self * (t * 0.5 + d * 6.283) * (d > 0.5 ? 1 : -1);
+          p.mesh.rotation.y = st.self * (selfSpin + d * 6.283) * (d > 0.5 ? 1 : -1);
         });
       } else {
         sc.pieces.forEach((p) => { p.mesh.rotation.y = 0; });
