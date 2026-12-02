@@ -86,3 +86,124 @@ a:focus-visible,button:focus-visible{
 .stage{ position:absolute; inset:0; z-index:0; pointer-events:none }
 .stage canvas{ width:100%; height:100% }
 .over{ position:relative; z-index:1 }
+
+/* ══════════════════════════════════════════════
+   ヘッダー
+   ══════════════════════════════════════════════ */
+.hdr{
+  position:fixed; inset:0 0 auto; z-index:20;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:clamp(1.1rem,2.4vh,1.9rem) var(--gutter);
+  mix-blend-mode:normal;
+}
+.hdr__mark{
+  font-size:var(--t-1); letter-spacing:-.01em; color:var(--ink-strong);
+  text-decoration:none;
+}
+.hdr__nav{ display:flex; align-items:center; gap:clamp(1.25rem,2.6vw,2.4rem) }
+.hdr__nav a{
+  font-size:var(--t--1); letter-spacing:.06em; text-decoration:none;
+  color:var(--ink-quiet); transition:color .25s var(--ease-out);
+}
+.hdr__nav a:hover{ color:var(--ink-strong) }
+.hdr__cta{
+  border:1px solid var(--rule); border-radius:999px;
+  padding:.55em 1.25em; color:var(--ink) !important;
+}
+.hdr__cta:hover{ border-color:var(--brand); background:var(--brand); color:var(--white) !important }
+
+@media (max-width:640px){
+  .hdr__nav a:not(.hdr__cta){ display:none }   /* 小さい画面では問い合わせだけ残す */
+}
+
+/* ══════════════════════════════════════════════
+   SCENE 01 — POSSIBILITIES
+   ══════════════════════════════════════════════ */
+.hero{
+  position:relative; isolation:isolate;
+  min-height:100dvh;
+  background:var(--ground);
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:0 var(--col-gap);
+  padding-inline:var(--gutter);
+  align-items:center;
+  overflow:clip;
+}
+
+/* キューブ。右半分を占め、右端で切れる。箱入りの製品写真に見せない */
+.hero__cube{
+  position:absolute; z-index:0;
+  inset-block:0;
+  inset-inline:46% -22%;
+  pointer-events:none;
+}
+.hero__cube canvas{ width:100%; height:100% }
+
+.hero__say{
+  position:relative; z-index:1;
+  grid-column:1 / span 6;
+  max-width:min(100%, 44rem);
+  padding-block:clamp(7rem,16vh,10rem) clamp(5rem,10vh,7rem);
+}
+
+.hero__label{ margin-bottom:1.6em; color:var(--brand) }
+
+.hero__h{
+  font-size:var(--t-5);
+  font-weight:500;
+  line-height:1.16;
+  letter-spacing:.01em;
+  color:var(--ink-strong);
+  /* 和文は意味の切れ目で折る。ブラウザの自動均等割りに任せない */
+  text-wrap:nowrap;
+}
+
+.hero__en{
+  margin-top:1.5rem;
+  font-size:var(--t-1);
+  color:var(--brand);
+  letter-spacing:-.01em;
+}
+
+.hero__lead{
+  margin-top:clamp(2.2rem,5vh,3.2rem);
+  word-break:auto-phrase;   /* 文節で折る。未対応なら既定の折り返し */
+  font-size:var(--t-0);
+  line-height:2.05;
+  color:var(--ink);
+}
+
+.hero__acts{ display:flex; flex-wrap:wrap; gap:.9rem; margin-top:clamp(2rem,4.5vh,3rem) }
+
+.btn{
+  display:inline-flex; align-items:center;
+  padding:.95em 1.9em;
+  font-size:var(--t--1); letter-spacing:.06em;
+  text-decoration:none;
+  background:var(--brand); color:var(--white);
+  border:1px solid var(--brand);
+  transition:background .25s var(--ease-out), border-color .25s var(--ease-out);
+}
+.btn:hover{ background:color-mix(in srgb, var(--brand) 82%, var(--white)) }
+.btn--quiet{ background:transparent; color:var(--ink); border-color:var(--rule) }
+.btn--quiet:hover{ background:transparent; border-color:var(--brand); color:var(--ink-strong) }
+
+/* 事業モデルの一行。飾りではなく情報として足元に置く */
+.hero__model{
+  position:absolute; z-index:1;
+  left:calc(var(--gutter) + .14em); bottom:clamp(1.4rem,3.4vh,2.4rem);
+  margin:0; color:var(--muted);
+}
+
+/* ── 縦長（スマホ・タブレット縦） ──
+   文字が主役。キューブは下半分に退く。文字の下に重ねない。 */
+/* ── 縦長（スマホ・タブレット縦） ──
+   文字が主役。キューブは下に退くが、横並びと同じく右端で切る。
+   真ん中に置くと、また箱に入った製品写真に見える。 */
+@media (max-width:900px){
+  .hero{ align-items:start; min-height:100dvh }
+  .hero__say{ grid-column:1 / -1; padding-block:clamp(5.5rem,13vh,8rem) 0 }
+  .hero__cube{ inset-block:auto -2%; inset-inline:12% -42%; height:58dvh }
+  .hero__h{ text-wrap:balance }
+}
