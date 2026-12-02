@@ -32,24 +32,45 @@ const KINDS = [
 ];
 
 /* 自社でつくって運用してきたもの。現行サイトの「これまでの事業」に出ている事実だけ。 */
-const OWN = [
+type Own = {
+  when: string;
+  name: string;
+  state: string;
+  body: string;
+  /* いま動いているサイトだけが持つ。終えた事業には画面がない */
+  shot?: { src: string; w: number; h: number; cap: string };
+};
+
+const OWN: Own[] = [
   {
     when: "2022〜",
     name: "Liguee（リグイー）",
     state: "続いている",
     body: "「一歩踏み出したい人のためのブースター」を掲げたアパレル。糸の鳥がトレードマークです。受注生産で公式ショップを続けています。",
+    shot: {
+      src: "/img/works/liguee-top.webp", w: 784, h: 499,
+      cap: "liguee.net のいまのトップ。",
+    },
   },
   {
     when: "2022〜",
     name: "夢を語る会",
     state: "続いている",
     body: "月に一度、自分のやりたいことや将来を語り合う集まり。2026年8月に専用のツールを公開しました。",
+    shot: {
+      src: "/img/works/yume-top.webp", w: 784, h: 499,
+      cap: "yume.liguee.net。申し込みから当日の受付までを1か所にまとめている。",
+    },
   },
   {
     when: "2026〜",
     name: "たらればボード",
     state: "続いている",
     body: "催しの当日に来場者の声を集めて、会場のモニターに出す仕組み。自社でつくって、自分たちで現地に持ち込んでいます。",
+    shot: {
+      src: "/img/works/board-monitor.webp", w: 1400, h: 787,
+      cap: "会場のモニターに出る画面。内容は見本で、実在の催しのものではない。",
+    },
   },
   {
     when: "2026-02〜2026-08",
@@ -140,6 +161,17 @@ export default function WorksPage() {
                   <span className="mono wk__state">{o.state}</span>
                 </h3>
                 <p>{o.body}</p>
+                {/* 自社で運用しているサイトの、いまのトップ画面。
+                    お客さまの画面は許可が要るので、ここには自社のものだけを置く。
+                    切り抜かずに丸ごと出す（画面を切ると別のものに見える）。 */}
+                {o.shot ? (
+                  <figure className="wk__shot">
+                    <img src={o.shot.src} alt={`${o.name}の画面`}
+                         width={o.shot.w} height={o.shot.h}
+                         loading="lazy" decoding="async" />
+                    <figcaption className="wk__shot-cap">{o.shot.cap}</figcaption>
+                  </figure>
+                ) : null}
               </div>
             </li>
           ))}

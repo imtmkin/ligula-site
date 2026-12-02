@@ -220,6 +220,17 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
   }
   .hdr__links[popover] li + li{ border-top:1px solid var(--rule) }
 
+  /* 閉じているあいだは組まない。
+     ブラウザは [popover]:not(:popover-open) を display:none にするが、
+     それは UA 側の規則なので、こちらの .hdr__links{display:flex} に負ける。
+     負けたままだと、閉じていてもパネルが本文の上に居座る。
+     動きを控える設定では opacity も効かないので、見えたまま重なる。
+     見えていても透明でも、指のタップはパネルが吸う。
+     display は下の transition に入れてあるので、閉じる動きは残る。 */
+  .hdr__links[popover]:not(:is(:popover-open, .\:popover-open)){
+    display:none;
+  }
+
   /* 開け閉めの動き。display と overlay を入れないと、閉じるときに消える。
      allow-discrete は transition の一括指定に入れない（古い実装が
      まるごと無視する）ので、別の宣言で後ろに置く。 */
@@ -932,6 +943,24 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .wk__row p{ max-width:60ch }
 .wk__more{ grid-column:1 / -1; margin-top:2rem; font-size:var(--t--1) }
 .wk__more a{ color:var(--accent-ink) }
+
+/* 自社サイトのいまの画面。実績の写真ではなく、運営しているものの現況として置く。
+   切り抜かない（object-fit:cover で切ると、別の画面に見える）。
+   細い枠は飾りではなく、どこまでが画面かを示すために要る。
+   紙の地に白いトップ画を置くと、境目が消える。 */
+.wk__shot{
+  margin:1.3rem 0 0; max-width:38rem;
+  display:grid; gap:.7rem;
+}
+.wk__shot img{
+  width:100%; height:auto; display:block;
+  border:1px solid var(--rule);
+  background:color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.wk__shot-cap{
+  font-size:var(--t--1); line-height:1.8; color:var(--ink-quiet);
+  max-width:44ch; word-break:auto-phrase;
+}
 
 /* ── 思うこと ────────────────────────────── */
 /* 見出しが左、本文が右。1段組だと右半分が空いて、薄いページに見える */
