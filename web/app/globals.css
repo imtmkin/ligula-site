@@ -1,0 +1,88 @@
+/* Ligula — 土台。見た目の判断はトークンに集め、各所では参照だけする。 */
+
+:root{
+  /* ── 色（要件 §4.3） ─────────────────── */
+  --brand:#606F8C;          /* コーポレートカラー */
+  --dark:#171D29;
+  --navy:#202735;
+  --steel:#A7B2C5;
+  --steel-light:#DCE2EB;
+  --paper:#F4F3EF;
+  --white:#FFFFFF;
+  --muted:#707887;
+
+  /* 地と文字。章ごとに .on-dark / .on-paper で入れ替える */
+  --ground:var(--dark);
+  --ink:var(--steel-light);
+  --ink-strong:var(--white);
+  --ink-quiet:var(--steel);
+  --rule:color-mix(in srgb, var(--steel) 22%, transparent);
+
+  /* ── 文字の段階 ───────────────────────
+     clamp の最大は最小の 2.5 倍まで。ブラウザの拡大で 200% まで効くようにする。 */
+  --t--1:clamp(.78rem, .74rem + .18vw, .86rem);
+  --t-0 :clamp(1rem,   .96rem + .2vw,  1.12rem);
+  --t-1 :clamp(1.15rem, 1.05rem + .45vw, 1.45rem);
+  --t-2 :clamp(1.45rem, 1.2rem + 1.1vw,  2.2rem);
+  --t-3 :clamp(1.9rem,  1.4rem + 2.2vw,  3.4rem);
+  --t-4 :clamp(2.5rem,  1.6rem + 4vw,    5rem);
+  --t-5 :clamp(2.6rem,  1.3rem + 6.2vw,  6.5rem);   /* Hero の欧文 */
+
+  /* ── 余白とグリッド ─────────────────── */
+  --gutter:clamp(1.5rem, 5vw, 7.5rem);   /* 64–120px を目安 */
+  --col-gap:clamp(1rem, 2vw, 1.75rem);
+  --section-y:clamp(5rem, 12vh, 11rem);
+
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-both:cubic-bezier(.65,0,.35,1);
+}
+
+.on-dark{ --ground:var(--dark); --ink:var(--steel-light); --ink-strong:var(--white);
+  --ink-quiet:var(--steel); --rule:color-mix(in srgb, var(--steel) 22%, transparent); }
+.on-navy{ --ground:var(--navy); --ink:var(--steel-light); --ink-strong:var(--white);
+  --ink-quiet:var(--steel); --rule:color-mix(in srgb, var(--steel) 24%, transparent); }
+.on-paper{ --ground:var(--paper); --ink:var(--dark); --ink-strong:var(--dark);
+  --ink-quiet:var(--muted); --rule:color-mix(in srgb, var(--muted) 30%, transparent); }
+
+*,*::before,*::after{ box-sizing:border-box }
+*{ margin:0 }
+
+html{ -webkit-text-size-adjust:100% }
+
+body{
+  background:var(--dark);
+  color:var(--steel-light);
+  font-family:var(--font-jp), "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size:var(--t-0);
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3,h4{ font-weight:500; line-height:1.5; text-wrap:balance }
+p{ text-wrap:pretty }
+img,video,canvas,svg{ display:block; max-width:100% }
+
+a{ color:inherit }
+a:focus-visible,button:focus-visible{
+  outline:2px solid var(--brand); outline-offset:3px; border-radius:2px;
+}
+::selection{ background:var(--brand); color:var(--white) }
+
+/* 欧文の見出しと、数値・シーンラベル */
+.en{ font-family:var(--font-en), sans-serif; font-weight:500; letter-spacing:-.02em; line-height:1.04 }
+.mono{ font-family:var(--font-mono), monospace; font-size:var(--t--1);
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-quiet) }
+
+/* 12カラム。左右の余白は全幅で1組だけ */
+.grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--col-gap);
+  padding-inline:var(--gutter) }
+
+/* 読み上げだけに出す */
+.sr{ position:absolute; width:1px; height:1px; padding:0; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0 }
+
+/* Canvas が落ちてもページは読める。本文は常に HTML 側にある */
+.stage{ position:absolute; inset:0; z-index:0; pointer-events:none }
+.stage canvas{ width:100%; height:100% }
+.over{ position:relative; z-index:1 }

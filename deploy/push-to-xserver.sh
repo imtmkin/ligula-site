@@ -62,6 +62,7 @@ rsync -rlptz $DRY \
   --exclude '_mock.html' \
   --exclude '_study.html' \
   --exclude '_fv.html' \
+  --exclude 'studio/' \
   -e "$SSH" \
   "$SRC" "$USER@$HOST:$DOCROOT/"
 

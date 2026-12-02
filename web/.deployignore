@@ -1,0 +1,3 @@
+# 公開する書き出し（out/）から外すもの。
+# deploy/push-to-xserver.sh の --exclude と二重に守る。
+studio/
