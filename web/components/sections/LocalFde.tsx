@@ -43,6 +43,18 @@ export default function LocalFde() {
           </p>
         </div>
       </div>
+
+      {/* 機械に向かって、手でカードに穴を開けている人。
+          「現場に入る」の章に置く。公開のアーカイブ（パブリックドメイン）。 */}
+      <figure className="fig">
+        <img src="/img/a-woman-with-a-hollerith-pantograph-punch.webp"
+             alt="穿孔機に向かい、手作業でカードに穴を開けている人"
+             width={1600} height={1260} loading="lazy" decoding="async" />
+        <figcaption className="fig__cap">
+          穿孔機に向かう人。機械が数えるようになる前は、どの穴を開けるかを
+          現場の人が一枚ずつ決めていた。
+        </figcaption>
+      </figure>
     </section>
   );
 }

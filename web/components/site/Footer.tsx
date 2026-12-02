@@ -65,6 +65,20 @@ export default function Footer() {
         </div>
       </nav>
 
+      {/* 出どころの表記。CC BY と CC BY-SA は表示が条件なので落とせない。
+          現行サイト（site/company/）に出しているものと同じ内容。 */}
+      <p className="ftr__credit">
+        写真:{" "}
+        <a href="https://www.metmuseum.org/art/collection/search/69235">伊勢型紙</a>
+        （メトロポリタン美術館, CC0）、{" "}
+        <a href="https://commons.wikimedia.org/wiki/File:India_-_Sights_%26_Culture_-_Hand-loom_pattern_cards_for_silk_sari_weaving_(2507306023).jpg">紋紙</a>
+        ・{" "}
+        <a href="https://commons.wikimedia.org/wiki/File:Masson_Mills_WTM_10_Jacquard_Card_Cutter_5890.jpg">カード穿孔機</a>
+        （CC BY / CC BY-SA, via Wikimedia Commons）、{" "}
+        <a href="https://commons.wikimedia.org/wiki/File:A_woman_with_a_Hollerith_pantograph_punch.jpg">穿孔機</a>
+        （パブリックドメイン）。
+      </p>
+
       <p className="ftr__copy mono mono--asis">© 株式会社Ligula</p>
     </footer>
   );

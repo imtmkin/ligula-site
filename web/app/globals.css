@@ -667,6 +667,44 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 .hdr.on-paper .hdr__logo--dark{ display:block }
 
 /* ══════════════════════════════════════════════
+   写真。章の幅いっぱいに敷いて、帯として置く。
+   出どころはすべて公開のアーカイブ（伊勢型紙・ジャカード織機・紋紙・穿孔機）で、
+   現行サイトですでに公開しているものだけを使う。
+   Ligula の制作物や顧客の画面ではないので、実績の写真として見せない。
+   表記（CC BY / CC BY-SA）はフッターにまとめてある。
+   ══════════════════════════════════════════════ */
+.fig{
+  grid-column:1 / -1;
+  margin:clamp(3.5rem,8vh,5.5rem) 0 0;
+  display:grid; gap:1rem;
+}
+.fig img{
+  width:100%; height:clamp(15rem,42vh,27rem);
+  object-fit:cover; object-position:center;
+  display:block;
+  /* 地になじませる。枠線は引かない（飾りを足さない） */
+  background:color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.fig__cap{
+  font-size:var(--t--1); line-height:1.8; color:var(--ink-quiet);
+  max-width:46ch; word-break:auto-phrase;
+}
+/* 縦長の一枚は、切り落とさずに高さを与える */
+.fig--tall img{ height:clamp(18rem,58vh,34rem) }
+
+/* フッターの出どころ表記。小さく置くが、読める大きさは保つ */
+.ftr__credit{
+  margin-top:clamp(2.5rem,6vh,3.5rem);
+  max-width:72ch; font-size:var(--t--1); line-height:2;
+  color:var(--ink-quiet); word-break:auto-phrase;
+}
+.ftr__credit a{
+  color:inherit; text-decoration:none;
+  border-bottom:1px solid var(--rule);
+}
+.ftr__credit a:hover{ border-bottom-color:var(--brand); color:var(--ink) }
+
+/* ══════════════════════════════════════════════
    キューブの層。ページに1枚だけ。固定して、章ごとに姿が変わる。
    本文より下、地より上に置く。だから地を敷く章ではキューブが隠れ、
    地を透かす章（.sec--open）だけに現れる。

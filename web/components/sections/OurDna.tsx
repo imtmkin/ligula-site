@@ -55,6 +55,17 @@ export default function OurDna() {
           </li>
         ))}
       </ol>
+
+      {/* 型紙そのもの。社名の由来を字で説明したすぐ下に置く。
+          出どころはメトロポリタン美術館ほか（CC0・パブリックドメイン）。
+          表記はフッターにまとめてある。 */}
+      <figure className="fig">
+        <img src="/img/ise-katagami-2.webp" alt="伊勢型紙。細かな文様が彫り抜かれた一枚の和紙"
+             width={1600} height={1387} loading="lazy" decoding="async" />
+        <figcaption className="fig__cap">
+          伊勢型紙。彫り抜いた穴の組み合わせが、染め上がりの模様を決める。
+        </figcaption>
+      </figure>
     </section>
   );
 }
