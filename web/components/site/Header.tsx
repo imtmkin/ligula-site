@@ -152,11 +152,21 @@ export default function Header() {
     /* 字が届いて行数が変わると面の高さも変わる。body の寸法を見て測り直す */
     const ro = new ResizeObserver(refresh);
     ro.observe(document.body);
+
+    /* 和文の Webフォントは、仮の字で組んでから差し替わる。
+       body の高さが変わるぶんは上の ResizeObserver が拾うが、
+       帯そのものの高さが変わるぶんは拾えない（帯は固定配置なので
+       body の寸法に出ない）。--hdr-h は飛び先の余白と、どの面の上に
+       いるかの判定に使うので、ずれたままだと両方ずれる。
+       外れたあとに呼ばれても困らないよう、戻ってきたか確かめる。 */
+    let live = true;
+    document.fonts?.ready.then(() => { if (live) refresh(); });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", refresh);
     /* 隠れているあいだのスクロールは取りこぼす。戻ったら引き直す */
     document.addEventListener("visibilitychange", refresh);
     return () => {
+      live = false;
       ro.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", refresh);
