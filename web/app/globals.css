@@ -17,6 +17,9 @@
   --ink-strong:var(--white);
   --ink-quiet:var(--steel);
   --rule:color-mix(in srgb, var(--steel) 22%, transparent);
+  /* 小さな文字に使うアクセント色。#606F8C は暗い地だと 3.34:1 しかないので、
+     文字のときだけ明るくする。面・罫・下線はブランド色そのものを使う。 */
+  --accent-ink:#8795B0;
 
   /* ── 文字の段階 ───────────────────────
      clamp の最大は最小の 2.5 倍まで。ブラウザの拡大で 200% まで効くようにする。 */
@@ -38,11 +41,15 @@
 }
 
 .on-dark{ --ground:var(--dark); --ink:var(--steel-light); --ink-strong:var(--white);
-  --ink-quiet:var(--steel); --rule:color-mix(in srgb, var(--steel) 22%, transparent); }
+  --ink-quiet:var(--steel); --accent-ink:#8795B0;
+  --rule:color-mix(in srgb, var(--steel) 22%, transparent); }
 .on-navy{ --ground:var(--navy); --ink:var(--steel-light); --ink-strong:var(--white);
-  --ink-quiet:var(--steel); --rule:color-mix(in srgb, var(--steel) 24%, transparent); }
+  --ink-quiet:var(--steel); --accent-ink:#8E9CB8;
+  --rule:color-mix(in srgb, var(--steel) 24%, transparent); }
+/* ペーパー調の補助文字。#707887 は紙の上で 4.00:1 しかないので少し締める。 */
 .on-paper{ --ground:var(--paper); --ink:var(--dark); --ink-strong:var(--dark);
-  --ink-quiet:var(--muted); --rule:color-mix(in srgb, var(--muted) 30%, transparent); }
+  --ink-quiet:#5E6673; --accent-ink:var(--brand);
+  --rule:color-mix(in srgb, var(--muted) 34%, transparent); }
 
 *,*::before,*::after{ box-sizing:border-box }
 *{ margin:0 }
@@ -73,6 +80,9 @@ a:focus-visible,button:focus-visible{
 .en{ font-family:var(--font-en), sans-serif; font-weight:500; letter-spacing:-.02em; line-height:1.04 }
 .mono{ font-family:var(--font-mono), monospace; font-size:var(--t--1);
   letter-spacing:.14em; text-transform:uppercase; color:var(--ink-quiet) }
+/* 大文字にしてはいけないもの。社名（Ligula を LIGULA にしない）と、
+   字面が決まっているブランドの一文。 */
+.mono--asis{ text-transform:none; letter-spacing:.08em }
 
 /* 12カラム。左右の余白は全幅で1組だけ */
 .grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--col-gap);
@@ -91,7 +101,10 @@ a:focus-visible,button:focus-visible{
    ヘッダー
    ══════════════════════════════════════════════ */
 .hdr{
-  position:fixed; inset:0 0 auto; z-index:20;
+  /* 固定にしない。固定のままだと、ペーパー調の章で白い文字が消え、
+     本文の上に重なる。章ごとに色が変わるヘッダーは動きの工程で作る。
+     いまはヒーローの上にだけ置く。 */
+  position:absolute; inset:0 0 auto; z-index:20;
   display:flex; align-items:center; justify-content:space-between;
   padding:clamp(1.1rem,2.4vh,1.9rem) var(--gutter);
   mix-blend-mode:normal;
@@ -162,7 +175,7 @@ a:focus-visible,button:focus-visible{
 .hero__en{
   margin-top:1.5rem;
   font-size:var(--t-1);
-  color:var(--brand);
+  color:var(--accent-ink);
   letter-spacing:-.01em;
 }
 
@@ -206,4 +219,306 @@ a:focus-visible,button:focus-visible{
   .hero__say{ grid-column:1 / -1; padding-block:clamp(5.5rem,13vh,8rem) 0 }
   .hero__cube{ inset-block:auto -2%; inset-inline:12% -42%; height:58dvh }
   .hero__h{ text-wrap:balance }
+}
+
+/* ══════════════════════════════════════════════
+   章の共通。地と文字は .on-dark / .on-navy / .on-paper が決める。
+   ══════════════════════════════════════════════ */
+.sec{
+  position:relative;
+  background:var(--ground); color:var(--ink);
+  padding-block:var(--section-y);
+  padding-inline:var(--gutter);
+  display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--col-gap);
+}
+.sec__h{
+  margin-top:.7em;
+  font-size:var(--t-3); font-weight:500; line-height:1.38;
+  color:var(--ink-strong);
+}
+.sec__lead{
+  margin-top:1.6rem;
+  max-width:46ch; line-height:2.05;
+  word-break:auto-phrase;      /* 文節で折る。未対応なら既定の折り返し */
+}
+
+/* ══════════ 02 PIECES — 3×3 の格子 ══════════ */
+.pieces__say{ grid-column:1 / span 7 }
+.pieces__grid{
+  grid-column:1 / -1;
+  margin-top:clamp(3rem,7vh,5rem);
+  list-style:none; padding:0;
+  display:grid; grid-template-columns:repeat(3,1fr);
+  /* 罫は格子の線そのもの。外枠も引いて、キューブの面に見せる */
+  border:1px solid var(--rule);
+}
+.pieces__cell{
+  padding:clamp(1.4rem,3vw,2.6rem);
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  display:flex; flex-direction:column; gap:.5rem;
+  min-height:clamp(7rem,14vh,10rem);
+  justify-content:flex-end;
+}
+.pieces__cell:nth-child(3n){ border-right:0 }
+.pieces__cell:nth-child(n+7){ border-bottom:0 }
+.pieces__ja{ font-size:var(--t-2); line-height:1.25; color:var(--ink-strong) }
+.pieces__en{ font-size:var(--t--1) }
+
+/* ══════════ 03 OUR DNA — 2段組＋年表 ══════════ */
+.dna__say{ grid-column:1 / span 6 }
+.dna__body{ margin-top:2rem; display:grid; gap:1.4rem; max-width:44ch;
+  line-height:2.05; word-break:auto-phrase }
+.dna__eras{
+  grid-column:8 / -1;
+  margin:0; padding:0; list-style:none;
+  display:grid; gap:clamp(1.8rem,4vh,2.8rem);
+  align-content:start;
+  padding-top:.6rem;
+}
+.dna__era{ border-top:1px solid var(--rule); padding-top:1.1rem }
+.dna__when{ font-size:var(--t-2); color:var(--accent-ink) }
+.dna__label{ margin-top:.4rem }
+.dna__era-body{ margin-top:.8rem; line-height:2; word-break:auto-phrase }
+
+/* ══════════ 04 CO-CREATION — 対比の2枚 ══════════ */
+.cc__say{ grid-column:1 / span 8 }
+.cc__was{
+  grid-column:1 / span 4;
+  margin-top:clamp(3rem,7vh,4.5rem);
+  padding-top:1.2rem; border-top:1px solid var(--rule);
+  /* 不透明度で弱めない（暗い地では AA 4.5:1 を割る）。
+     色と文字の大きさで弱める。重さの差そのものが主張になる。 */
+  color:var(--ink-quiet);
+}
+.cc__is{
+  grid-column:6 / -1;
+  margin-top:clamp(3rem,7vh,4.5rem);
+  padding-top:1.2rem; border-top:2px solid var(--brand);
+}
+.cc__tag{ margin-bottom:1.4rem }
+.cc__list{ list-style:none; padding:0; display:grid; gap:1rem }
+.cc__list li{ font-size:var(--t-1); line-height:1.6; color:var(--ink-strong);
+  word-break:auto-phrase }
+.cc__list--quiet li{ font-size:var(--t-0); color:var(--ink) }
+.cc__lead{ margin-top:2rem; max-width:42ch; line-height:2.05; word-break:auto-phrase }
+
+/* ══════════ 05 EVERYONE IS A BUILDER — 図が左 ══════════ */
+.bld__fig{ grid-column:1 / span 5; margin:0; align-self:start; padding-top:1rem }
+.bld__fig svg{ width:100%; height:auto }
+.bld__say{ grid-column:7 / -1 }
+.bld__steps{
+  margin-top:clamp(2rem,5vh,3rem); padding:0; list-style:none;
+  display:grid; gap:0;
+}
+.bld__step{
+  display:grid; grid-template-columns:3.2rem 1fr; align-items:baseline;
+  gap:.5rem 1rem;
+  padding-block:.85rem; border-top:1px solid var(--rule);
+}
+.bld__step:last-child{ border-bottom:1px solid var(--rule) }
+.bld__num{ color:var(--accent-ink) }
+.bld__ja{ font-size:var(--t-0); color:var(--ink-strong) }
+/* 環の上の欧文ラベル。SVG の中なので font は px で指定する */
+.bld__svg-label{
+  font-family:var(--font-mono), monospace;
+  font-size:11px; letter-spacing:.12em;
+  fill:var(--ink-quiet);
+}
+.bld__note{ margin-top:1.4rem; color:var(--ink-quiet); max-width:44ch;
+  word-break:auto-phrase }
+.bld__honest{
+  margin-top:2.2rem; padding-left:1.2rem;
+  border-left:2px solid var(--brand);
+  max-width:44ch; line-height:2.05; word-break:auto-phrase;
+}
+
+/* ══════════ 06 ローカルFDE — 1段組の広い版面 ══════════ */
+.fde__say{ grid-column:2 / span 9 }
+.fde__h{ font-size:var(--t-4) }
+.fde__open{
+  margin-top:2.2rem; max-width:40ch;
+  font-size:var(--t-1); line-height:1.85; color:var(--ink-strong);
+  word-break:auto-phrase;
+}
+.fde__quote{
+  margin:clamp(2.5rem,6vh,4rem) 0;
+  padding-left:clamp(1rem,2vw,1.8rem);
+  border-left:3px solid var(--brand);
+  font-size:var(--t-2); line-height:1.5; color:var(--ink-strong);
+  word-break:auto-phrase;
+}
+.fde__body{ display:grid; gap:1.4rem; max-width:52ch; line-height:2.05;
+  word-break:auto-phrase }
+.fde__plan{ color:var(--ink-quiet) }
+
+/* ══════════ 07 BUILD / OPERATE / EVOLVE ══════════ */
+.biz__say{ grid-column:1 / span 7 }
+.biz__stages{
+  grid-column:1 / -1;
+  margin-top:clamp(3rem,7vh,4.5rem); padding:0; list-style:none;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:var(--col-gap);
+  /* 箱にしない。1本の罫の上に並べる */
+  border-top:1px solid var(--rule);
+}
+.biz__stage{ padding-top:1.4rem }
+.biz__num{ color:var(--accent-ink) }
+.biz__en{ margin-top:.8rem; font-size:var(--t-1); color:var(--ink-strong) }
+.biz__ja{ margin-top:.2rem; color:var(--ink-quiet); font-size:var(--t--1) }
+.biz__body{ margin-top:1rem; line-height:2; word-break:auto-phrase }
+.biz__note{ grid-column:1 / -1; margin-top:1.8rem; color:var(--ink-quiet) }
+
+.biz__bpo{
+  grid-column:1 / -1;
+  margin-top:clamp(4rem,9vh,6.5rem);
+  padding-top:clamp(2rem,5vh,3rem); border-top:1px solid var(--rule);
+  display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--col-gap);
+}
+.biz__bpo-say{ grid-column:1 / span 5 }
+.biz__bpo-h{ margin-top:.7em; font-size:var(--t-2); color:var(--ink-strong) }
+.biz__bpo-body{ grid-column:7 / -1; display:grid; gap:1.3rem; line-height:2.05;
+  max-width:48ch; word-break:auto-phrase }
+
+.biz__links{
+  grid-column:1 / -1; margin-top:clamp(3rem,6vh,4rem);
+  padding:0; list-style:none;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:var(--col-gap);
+}
+.biz__links a{
+  display:grid; gap:.35rem; padding-block:1.1rem;
+  border-top:1px solid var(--rule); text-decoration:none;
+  transition:border-color .25s var(--ease-out);
+}
+.biz__links a:hover{ border-color:var(--brand) }
+.biz__link-label{ font-size:var(--t-1); color:var(--ink-strong) }
+.biz__link-note{ font-size:var(--t--1); color:var(--ink-quiet) }
+
+/* ══════════ 08 CO-CREATION STORIES — 台帳のような一覧 ══════════ */
+.st__say{ grid-column:1 / span 7 }
+.st__cols{
+  grid-column:1 / -1; margin-top:clamp(3rem,7vh,4.5rem);
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,4.5rem);
+}
+.st__col-h{ font-size:var(--t-1); color:var(--ink-strong);
+  padding-bottom:1rem; border-bottom:2px solid var(--brand) }
+.st__col--past .st__col-h{ border-bottom-color:var(--rule); color:var(--ink-quiet) }
+.st__list{ margin:0 }
+.st__row{ padding-block:1.3rem; border-bottom:1px solid var(--rule) }
+.st__row dt{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem 1rem }
+.st__when{ min-width:5.5rem; color:var(--accent-ink) }
+.st__col--past .st__when{ color:var(--ink-quiet) }
+.st__name{ font-size:var(--t-1); color:var(--ink-strong) }
+.st__row dd{ margin:.5rem 0 0; line-height:2; color:var(--ink);
+  word-break:auto-phrase }
+.st__more{ grid-column:1 / -1; margin-top:2.2rem }
+.st__more a{ border-bottom:1px solid var(--brand); padding-bottom:.2em;
+  text-decoration:none }
+
+/* ══════════ 09 BEYOND — 文字だけの面 ══════════ */
+.bey__say{ grid-column:1 / span 7 }
+.bey__tag{ grid-column:1 / -1; margin-top:clamp(3rem,7vh,4.5rem); color:var(--accent-ink) }
+.bey__lines{
+  grid-column:1 / -1; margin-top:1.2rem; padding:0; list-style:none;
+  display:grid; gap:.1em;
+}
+.bey__line{
+  font-size:var(--t-4); line-height:1.24; color:var(--ink-strong);
+  display:flex; flex-wrap:wrap; align-items:baseline;
+}
+.bey__lead{ color:var(--ink-quiet) }
+.bey__note{
+  grid-column:1 / -1; margin-top:clamp(2.5rem,6vh,4rem);
+  max-width:44ch; color:var(--ink-quiet); line-height:2.05;
+  word-break:auto-phrase;
+}
+
+/* ══════════ 10 CONTACT — ブランド色の面 ══════════ */
+.contact{
+  background:var(--brand); color:var(--white);
+  --ink:var(--white); --ink-strong:var(--white);
+  --rule:color-mix(in srgb, var(--white) 34%, transparent);
+  padding-block:clamp(6rem,16vh,12rem);
+}
+.contact__say{ grid-column:1 / span 8 }
+.contact__label{ color:var(--white) }
+.contact__h{
+  margin-top:.7em; font-size:var(--t-4); font-weight:500; line-height:1.3;
+}
+.contact__lead{
+  margin-top:1.8rem; max-width:40ch; line-height:2.05;
+  color:var(--white);
+  word-break:auto-phrase;
+}
+.contact__acts{ display:flex; flex-wrap:wrap; align-items:center; gap:1.4rem 2rem;
+  margin-top:clamp(2.2rem,5vh,3.2rem) }
+.btn--on-brand{
+  background:var(--white); color:var(--dark); border-color:var(--white);
+}
+.btn--on-brand:hover{ background:var(--dark); color:var(--white); border-color:var(--dark) }
+.contact__mail{
+  font-size:var(--t-1); text-decoration:none;
+  border-bottom:1px solid color-mix(in srgb, var(--white) 50%, transparent);
+  padding-bottom:.15em;
+}
+.contact__mail:hover{ border-bottom-color:var(--white) }
+
+/* ══════════ フッター ══════════ */
+.ftr{
+  background:var(--ground); color:var(--ink);
+  padding:clamp(4rem,9vh,6rem) var(--gutter) clamp(2rem,5vh,3rem);
+}
+.ftr__top{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.6rem 1.6rem }
+.ftr__mark{ font-size:var(--t-2); color:var(--ink-strong) }
+.ftr__say{ color:var(--ink-quiet) }
+.ftr__nav{
+  margin-top:clamp(2.5rem,6vh,4rem);
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2rem var(--col-gap);
+  padding-top:clamp(2rem,4vh,2.6rem); border-top:1px solid var(--rule);
+}
+.ftr__group-h{ font-weight:400; margin-bottom:1rem }
+.ftr__group ul{ list-style:none; padding:0; display:grid; gap:.7rem }
+.ftr__group a{ text-decoration:none; font-size:var(--t--1); letter-spacing:.02em;
+  transition:color .25s var(--ease-out) }
+.ftr__group a:hover{ color:var(--ink-strong) }
+.ftr__copy{ margin-top:clamp(3rem,7vh,4.5rem) }
+
+/* ══════════════════════════════════════════════
+   狭い画面。1カラムに落として、組み方の差は余白と罫で残す。
+   ══════════════════════════════════════════════ */
+@media (max-width:900px){
+  .sec > *{ grid-column:1 / -1 !important }
+  .sec__h{ font-size:var(--t-3) }
+
+  /* 3×3 は崩さない。格子であること自体がキューブの意味。
+     列を1本にすると、ただの9項目の箇条書きになる。 */
+  .pieces__cell{ padding:clamp(.9rem,2.6vw,1.6rem); min-height:clamp(5rem,11vh,7rem) }
+  .pieces__ja{ font-size:var(--t-1) }
+
+  .dna__eras{ margin-top:clamp(2.5rem,6vh,3.5rem) }
+  .cc__was{ margin-top:clamp(2.5rem,6vh,3.5rem) }
+  .cc__is{ margin-top:2.4rem }
+
+  .bld__fig{ max-width:22rem; margin-inline:auto; padding-top:0;
+    margin-bottom:clamp(2rem,5vh,3rem) }
+  .bld__step{ grid-template-columns:3.2rem 1fr; }
+  .bld__ja{ grid-column:2 }
+
+  .biz__stages{ grid-template-columns:1fr; border-top:0 }
+  .biz__stage{ border-top:1px solid var(--rule); padding-top:1.3rem }
+  .biz__bpo{ display:block }
+  .biz__bpo-body{ margin-top:1.8rem }
+  .biz__links{ grid-template-columns:1fr }
+
+  .st__cols{ grid-template-columns:1fr; gap:3rem }
+
+  .bey__line{ font-size:var(--t-3) }
+
+  .ftr__nav{ grid-template-columns:repeat(2,1fr) }
+}
+
+@media (max-width:560px){
+  .pieces__cell{ padding:.8rem .7rem; min-height:4.6rem }
+  .pieces__ja{ font-size:var(--t-0); line-height:1.35 }
+  .pieces__en{ font-size:.62rem; letter-spacing:.08em }
+  .ftr__nav{ grid-template-columns:1fr }
 }

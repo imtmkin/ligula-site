@@ -1,5 +1,15 @@
 import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
 import HeroCube from "@/components/experience/HeroCube";
+import Pieces from "@/components/sections/Pieces";
+import OurDna from "@/components/sections/OurDna";
+import CoCreation from "@/components/sections/CoCreation";
+import Builder from "@/components/sections/Builder";
+import LocalFde from "@/components/sections/LocalFde";
+import Business from "@/components/sections/Business";
+import Stories from "@/components/sections/Stories";
+import Beyond from "@/components/sections/Beyond";
+import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
@@ -32,8 +42,21 @@ export default function Home() {
           </div>
         </div>
 
-        <p className="mono hero__model">Build. Operate. Evolve.</p>
+        <p className="mono mono--asis hero__model">Build. Operate. Evolve.</p>
       </section>
+
+      {/* 02–10。地はダークとペーパーを物語で切り替える。
+          隣り合う章で組み方を変える（要件 §7 の「全セクション同じレイアウト」禁止）。 */}
+      <Pieces />      {/* 02 navy  — 3×3 の格子       */}
+      <OurDna />      {/* 03 paper — 2段組＋年表      */}
+      <CoCreation />  {/* 04 dark  — 対比の2枚        */}
+      <Builder />     {/* 05 navy  — 図が左、文字が右 */}
+      <LocalFde />    {/* 06 paper — 1段組の広い版面  */}
+      <Business />    {/* 07 dark  — 罫の上の4段階    */}
+      <Stories />     {/* 08 paper — 台帳のような一覧 */}
+      <Beyond />      {/* 09 dark  — 文字だけの面     */}
+      <Contact />     {/* 10 ブランド色の面           */}
+      <Footer />
     </>
   );
 }
