@@ -234,6 +234,22 @@ export default function SiteCube(
     measure();
     sc.resize();
 
+    /* 章の位置は、組版が確定してからでないと正しく取れない。
+       次の2つは読み込みのあとで版面を動かすので、動いたら測り直す。
+       resize でしか測り直さないと、ずれた位置のまま最後まで動く。
+       ・Webフォント（和文は重く、仮の字で先に組まれてから差し替わる）
+       ・遅れて読み込む画像（幅と高さの指定があれば場所は取るが、無いものが混ざると動く） */
+    let settled = 0;
+    const remeasure = () => {
+      const h = document.body.scrollHeight;
+      if (h === settled) return;
+      settled = h;
+      measure();
+    };
+    document.fonts?.ready.then(remeasure);
+    const docRo = new ResizeObserver(remeasure);
+    docRo.observe(document.body);
+
     if (still.matches) {
       /* 動きを減らす設定。組み上がった姿を1枚だけ描く */
       const st = marks[0].st;
@@ -261,6 +277,7 @@ export default function SiteCube(
     return () => {
       stop();
       ro.disconnect();
+      docRo.disconnect();
       removeEventListener("scroll", onMove);
       removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisible);
