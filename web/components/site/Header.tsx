@@ -109,8 +109,6 @@ export default function Header() {
       hdr.dataset.open = String(b.open);
     };
 
-    const refresh = () => { measure(); update(); };
-
     /* requestAnimationFrame で間引かない。隠れたタブでは rAF が止まるので、
        「いま1回ぶん予約済み」の印が立ったまま固まり、タブに戻っても
        二度と更新されなくなる。update() はレイアウトを読まず、
@@ -133,11 +131,22 @@ export default function Header() {
     const narrow = window.matchMedia("(max-width:640px)");
     const syncMenu = () => {
       if (!menu || !canPopover) return;
-      if (narrow.matches) menu.setAttribute("popover", "auto");
+      const want = narrow.matches ? "auto" : null;
+      /* いまと同じなら触らない。同じ値でも setAttribute すると
+         属性を付け替えたことになり、開いているパネルが閉じる。
+         スマホは画面を繰ると URL 欄が出入りして幅と高さが変わるので、
+         触りに行くと、開いたメニューが勝手に閉じる。 */
+      if (menu.getAttribute("popover") === want) return;
+      if (want) menu.setAttribute("popover", want);
       else menu.removeAttribute("popover");
     };
     syncMenu();
     narrow.addEventListener("change", syncMenu);
+
+    /* 幅の判定を matchMedia の change だけに任せない。
+       イベントが来なかったぶんは、ここで拾い直す。
+       syncMenu は、変える必要がないときは何もしない。 */
+    const refresh = () => { syncMenu(); measure(); update(); };
 
     refresh();
     /* 字が届いて行数が変わると面の高さも変わる。body の寸法を見て測り直す */

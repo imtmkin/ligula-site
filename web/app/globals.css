@@ -231,25 +231,21 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
     display:none;
   }
 
-  /* 開け閉めの動き。display と overlay を入れないと、閉じるときに消える。
-     allow-discrete は transition の一括指定に入れない（古い実装が
-     まるごと無視する）ので、別の宣言で後ろに置く。 */
-  @media (prefers-reduced-motion: no-preference){
-    .hdr__links[popover]{
-      opacity:1; translate:0 0;
-      transition:opacity .22s var(--ease-out), translate .22s var(--ease-out),
-                 display .22s, overlay .22s;
-      transition-behavior:allow-discrete;
-    }
-    .hdr__links[popover]:not(:is(:popover-open, .\:popover-open)){
-      opacity:0; translate:0 -.5rem;
-    }
-    @starting-style{
-      .hdr__links[popover]:is(:popover-open, .\:popover-open){
-        opacity:0; translate:0 -.5rem;
-      }
-    }
-  }
+  /* 開け閉めに動きは付けない。4項目のメニューに淡く消える動きは要らないし、
+     付けると消せない事故が2つ出る。
+
+     1. popover 属性は Header.tsx が読み込みのあとで付ける。付く前のメニューは
+        「折り返して2段」で見えているので、属性が付いた瞬間に
+        見えている→閉じている の遷移が1回走る。そのあいだパネルは
+        display:flex のまま本文に重なる。
+     2. 閉じた状態の display:none はこの @media (max-width:640px) の中にある。
+        だから 640px をまたぐだけで、開け閉めしていなくても遷移が走る。
+
+     どちらも「遷移を切る印を JavaScript で立てる」で塞げるが、
+     印を立てる前に遷移が始まるかどうかは、幅が変わる瞬間の順番しだいで、
+     こちらでは測れない（プレビューのペインは幅を変えても resize も
+     matchMedia の change も飛ばさない）。
+     測れないものを足さない。開け閉めは即時でいい。 */
 }
 
 /* ══════════════════════════════════════════════
