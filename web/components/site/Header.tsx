@@ -117,6 +117,28 @@ export default function Header() {
        控えた数値を11個なぞるだけなので、そのまま呼んで足りる。 */
     const onScroll = () => update();
 
+    /* 狭い画面では、メニューを開くパネル（popover）にする。
+       広い画面では帯の中に並べたいので、popover を外す（外さないと
+       最前面の層に居座って帯に並ばない）。
+
+       popover がない環境では属性を足さない。足さなければ CSS 側で
+       そのまま折り返して2段になるので、JavaScript なしでも
+       JavaScript ありで popover が効かない環境でも、4ページに行ける。
+       これで CDN からポリフィルを読む必要もない。
+
+       popover プロパティではなく setAttribute / removeAttribute を使う
+       （プロパティで触ると、ポリフィル併用時に取りこぼしが起きる）。 */
+    const menu = hdr.querySelector<HTMLElement>("#hdr-menu");
+    const canPopover = Object.hasOwn(HTMLElement.prototype, "popover");
+    const narrow = window.matchMedia("(max-width:640px)");
+    const syncMenu = () => {
+      if (!menu || !canPopover) return;
+      if (narrow.matches) menu.setAttribute("popover", "auto");
+      else menu.removeAttribute("popover");
+    };
+    syncMenu();
+    narrow.addEventListener("change", syncMenu);
+
     refresh();
     /* 字が届いて行数が変わると面の高さも変わる。body の寸法を見て測り直す */
     const ro = new ResizeObserver(refresh);
@@ -130,6 +152,7 @@ export default function Header() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", refresh);
       document.removeEventListener("visibilitychange", refresh);
+      narrow.removeEventListener("change", syncMenu);
     };
   }, []);
 
@@ -144,10 +167,23 @@ export default function Header() {
              width={492} height={146} />
       </Link>
       <nav className="hdr__nav" aria-label="メインメニュー">
-        {NAV.map((n) => (
-          <a key={n.href} href={n.href}>{n.label}</a>
-        ))}
+        {/* 問い合わせは畳まない。狭い画面でも帯に出したままにする */}
         <a className="hdr__cta" href="/inquiry/">お問い合わせ</a>
+        {/* 開くボタンは、開く対象のすぐ前に置く。離すとブラウザが
+            aria-details を勝手に足す。狭い画面でだけ出す（CSS） */}
+        {/* 絵だけにしている。「メニュー」の字を添えると、ロゴ132px +
+            問い合わせ113px + ボタン99px で 375px の画面に収まらず、
+            ヘッダーが2段に折り返す。名前は aria-label が持つ。 */}
+        <button className="hdr__burger" type="button" aria-label="メニュー"
+                popoverTarget="hdr-menu" popoverTargetAction="toggle"
+                aria-controls="hdr-menu">
+          <span className="hdr__burger-bars" aria-hidden="true" />
+        </button>
+        <ul className="hdr__links" id="hdr-menu">
+          {NAV.map((n) => (
+            <li key={n.href}><a href={n.href}>{n.label}</a></li>
+          ))}
+        </ul>
       </nav>
     </header>
   );

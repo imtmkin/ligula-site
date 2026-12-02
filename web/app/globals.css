@@ -152,8 +152,93 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 }
 .hdr__cta:hover{ border-color:var(--brand); background:var(--brand); color:var(--white) !important }
 
+/* ══════ メニュー。広い画面では帯に並べ、狭い画面では開くパネルにする ══════
+   2026-12-03。もともと狭い画面では問い合わせ以外を display:none にしていた。
+   当時のメニューは「会社」と「お問い合わせ」の2つだけだったので、それで
+   成り立っていた。あとから3ページ足したので、スマホから行けないページが
+   できてしまった。一列に並べ直す余地はない（375px に対して 492px 要る）。 */
+.hdr__links{
+  display:flex; align-items:center; gap:clamp(1.25rem,2.6vw,2.4rem);
+  list-style:none; margin:0; padding:0;
+  order:-1;            /* 問い合わせより前に出す（DOM では後ろにある） */
+}
+.hdr__links a{
+  font-size:var(--t--1); letter-spacing:.06em; text-decoration:none;
+  color:var(--ink-quiet); transition:color .25s var(--ease-out);
+}
+.hdr__links a:hover{ color:var(--ink-strong) }
+.hdr__burger{
+  display:none;        /* 広い画面では要らない */
+  anchor-name:--hdr-burger;
+  appearance:none; background:none; cursor:pointer;
+  border:1px solid var(--rule); border-radius:999px;
+  padding:.62em; color:var(--ink);
+  align-items:center; justify-content:center;
+  font:inherit; font-size:var(--t--1);
+  transition:border-color .25s var(--ease-out), color .25s var(--ease-out);
+}
+.hdr__burger:hover{ border-color:var(--brand); color:var(--ink-strong) }
+/* 三本線。色は文字と同じトークンから採る（章ごとに変わる） */
+.hdr__burger-bars{
+  width:1.15em; height:.72em; flex:none;
+  border-top:1px solid currentColor; border-bottom:1px solid currentColor;
+  position:relative;
+}
+.hdr__burger-bars::before{
+  content:""; position:absolute; inset-inline:0; inset-block-start:calc(50% - .5px);
+  border-top:1px solid currentColor;
+}
+
 @media (max-width:640px){
-  .hdr__nav a:not(.hdr__cta){ display:none }   /* 小さい画面では問い合わせだけ残す */
+  .hdr__nav{ flex-wrap:wrap; justify-content:flex-end; gap:.6rem .9rem }
+  /* 指で押す的は 44×44 を下回らない。余白だけだと 32×27 にしかならない */
+  .hdr__burger{ display:inline-flex; min-width:44px; min-height:44px }
+  /* popover が付くのは、使える環境だけ（Header.tsx が付ける）。
+     付かなかったときは、折り返して2段になる。JavaScript なしでも、
+     popover が効かない環境でも、4ページに行ける形で残る。 */
+  .hdr__links:not([popover]){ order:0; flex-basis:100%; justify-content:flex-start }
+
+  .hdr__links[popover]{
+    position:fixed; inset:auto;
+    /* anchor() が使えない環境はこちらが残る。ヘッダーの高さぶん下げる */
+    inset-block-start:calc(var(--hdr-h, 5rem) + .4rem);
+    inset-block-start:calc(anchor(--hdr-burger bottom) + .4rem);
+    inset-inline-end:var(--gutter);
+    inline-size:max-content; min-inline-size:11rem;
+    max-inline-size:calc(100dvw - 2 * var(--gutter));
+    max-block-size:calc(100dvh - var(--hdr-h, 5rem) - 2rem);
+    overflow:auto;
+    margin:0; border:1px solid var(--rule);
+    background:var(--ground);
+    padding:.4rem;
+    flex-direction:column; align-items:stretch;
+    gap:0;
+  }
+  .hdr__links[popover] a{
+    display:block; padding:.85em 1em;
+    font-size:var(--t-0); color:var(--ink-strong);
+  }
+  .hdr__links[popover] li + li{ border-top:1px solid var(--rule) }
+
+  /* 開け閉めの動き。display と overlay を入れないと、閉じるときに消える。
+     allow-discrete は transition の一括指定に入れない（古い実装が
+     まるごと無視する）ので、別の宣言で後ろに置く。 */
+  @media (prefers-reduced-motion: no-preference){
+    .hdr__links[popover]{
+      opacity:1; translate:0 0;
+      transition:opacity .22s var(--ease-out), translate .22s var(--ease-out),
+                 display .22s, overlay .22s;
+      transition-behavior:allow-discrete;
+    }
+    .hdr__links[popover]:not(:is(:popover-open, .\:popover-open)){
+      opacity:0; translate:0 -.5rem;
+    }
+    @starting-style{
+      .hdr__links[popover]:is(:popover-open, .\:popover-open){
+        opacity:0; translate:0 -.5rem;
+      }
+    }
+  }
 }
 
 /* ══════════════════════════════════════════════
