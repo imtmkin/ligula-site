@@ -100,15 +100,42 @@ a:focus-visible,button:focus-visible{
 /* ══════════════════════════════════════════════
    ヘッダー
    ══════════════════════════════════════════════ */
+/* 貼り付くヘッダー。章ごとに地の色が変わる。
+   地の class（on-dark / on-navy / on-paper / on-brand）は Header.tsx が
+   付け替える。トークンはその class が全部決めるので、ここでは
+   「帯を敷くか」と「どの地を敷くか」だけを書く。 */
 .hdr{
-  /* 固定にしない。固定のままだと、ペーパー調の章で白い文字が消え、
-     本文の上に重なる。章ごとに色が変わるヘッダーは動きの工程で作る。
-     いまはヒーローの上にだけ置く。 */
-  position:absolute; inset:0 0 auto; z-index:20;
+  position:fixed; inset:0 0 auto; z-index:20;
   display:flex; align-items:center; justify-content:space-between;
   padding:clamp(1.1rem,2.4vh,1.9rem) var(--gutter);
-  mix-blend-mode:normal;
+  border-bottom:1px solid transparent;
+  /* 境目は目で追われるので速く切り替える。本文の地（.6s）とは別の値。
+     --page-ground の dark↔navy はほぼ同色なので、ずれても見えない。 */
+  transition:background-color .22s linear, border-color .22s linear;
 }
+/* ヒーローの上では帯を敷かない。最初の1画面を帯で汚さない */
+.hdr[data-pinned="true"]{
+  background:var(--ground);
+  border-bottom-color:var(--rule);
+}
+/* 地を透かす章（.sec--open）の後ろにあるのは、その章の色ではなく body の地。
+   章の色を敷くと、境目でヘッダーだけ先に変わって継ぎ目が見える。 */
+.hdr[data-pinned="true"][data-open="true"]{
+  background:var(--page-ground, var(--dark));
+}
+/* ブランド色の面に乗ったときのヘッダー用。.contact を流用すると
+   章のレイアウト（padding や grid）まで付いてくるので、トークンだけ別に持つ。
+   白の 94% にしているのは、ブランド色の上で 4.5:1 を保つため
+   （78% だと 3.79:1 で割る）。 */
+.on-brand{
+  --ground:var(--brand); --ink:var(--white); --ink-strong:var(--white);
+  --ink-quiet:color-mix(in srgb, var(--white) 94%, transparent);
+  --accent-ink:var(--white);
+  --rule:color-mix(in srgb, var(--white) 34%, transparent);
+}
+
+/* 飛び先がヘッダーの下に隠れないようにする。高さは Header.tsx が入れる */
+html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 .hdr__mark{
   font-size:var(--t-1); letter-spacing:-.01em; color:var(--ink-strong);
   text-decoration:none;
@@ -547,6 +574,12 @@ a:focus-visible,button:focus-visible{
    それを下回ると社名が読めない。元画像は 492×146（約3.37:1）。 */
 .hdr__mark img{ width:clamp(132px,12vw,172px); height:auto; display:block }
 .ftr__mark{ width:clamp(116px,10vw,148px); height:auto; display:block }
+/* ロゴは白と濃色の2枚。紙の章だけ濃色に差し替える。
+   白いロゴは紙の上で消える（これが固定にできなかった理由）。
+   上の .hdr__mark img（詳細度 0-1-1）に負けないよう、class を2つ重ねる。 */
+.hdr .hdr__logo--dark{ display:none }
+.hdr.on-paper .hdr__logo--light{ display:none }
+.hdr.on-paper .hdr__logo--dark{ display:block }
 
 /* ══════════════════════════════════════════════
    キューブの層。ページに1枚だけ。固定して、章ごとに姿が変わる。
