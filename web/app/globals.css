@@ -542,8 +542,11 @@ a:focus-visible,button:focus-visible{
    ロゴ。作り直さず、現行サイトと同じ画像を使う。
    ══════════════════════════════════════════════ */
 .hdr__mark{ display:inline-flex; align-items:center; line-height:0 }
-.hdr__mark img{ height:clamp(20px,2.3vh,28px); width:auto; display:block }
-.ftr__mark{ height:clamp(24px,3vh,34px); width:auto; display:block }
+/* ロゴは高さではなく幅で決める。高さ指定だと縦の短い画面で極端に小さくなる。
+   現行サイトは .top__logo img{ width:clamp(118px,11vw,150px) } で、
+   それを下回ると社名が読めない。元画像は 492×146（約3.37:1）。 */
+.hdr__mark img{ width:clamp(132px,12vw,172px); height:auto; display:block }
+.ftr__mark{ width:clamp(116px,10vw,148px); height:auto; display:block }
 
 /* ══════════════════════════════════════════════
    キューブの層。ページに1枚だけ。固定して、章ごとに姿が変わる。
