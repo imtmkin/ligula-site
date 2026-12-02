@@ -159,10 +159,16 @@ export default function SiteCube(
     let prev = 0;
     let raf = 0;
 
-    /* 自分から回り続ける分。スクロールの手が止まったら 5 秒以内に止める。
+    /* 自分から回り続ける分。スクロールの手が止まったら止める。
        自動で始まって5秒を超えて動き続けるものには止める手段が要る（WCAG 2.2.2）。
        画面に操作を足したくないので、スクロールを「動かす操作」として扱い、
-       手が止まれば静かに止まる。触ればまた回り出す。 */
+       手が止まれば静かに止まる。触ればまた回り出す。
+
+       止まるまでは HOLD + FADE = 4.0 秒。5.0 秒にすると、
+       最後の一拍がフレームの刻みの分だけ後ろにずれて 5 秒を超える（実測 5,055ms）。
+       境目ぴったりに合わせず、1秒の余裕を取る。 */
+    const SPIN_HOLD = 2.5;     /* この間はそのままの速さで回る（秒） */
+    const SPIN_FADE = 1.5;     /* ここから減速して止まる（秒） */
     let idle = 0;              /* 累積の自転（ラジアン）。巻き戻さない */
     /* 読み込み直後も少しは回す。0 のままだと「ずっと前に止めた」扱いになる */
     let lastMove = performance.now() / 1000;
@@ -177,11 +183,14 @@ export default function SiteCube(
       if (intro > 0) intro = Math.max(0, 1 - t / 1.25);
       const e = intro * intro;                     /* 終わりをなめらかに */
 
-      /* 入りの1.25秒のあとは、スクロールしてから3.5秒だけ回り、1.5秒かけて止まる */
+      /* 最後に動かしてから SPIN_HOLD 秒は回り、SPIN_FADE 秒かけて止まる。
+         入りの演出の間（1.25秒）は、組み上がりと一緒に回していたいので常に全速。 */
       const dt = Math.min(0.05, prev ? (ms - prev) / 1000 : 0);
       prev = ms;
       const since = performance.now() / 1000 - lastMove;
-      const live = intro > 0 ? 1 : Math.max(0, Math.min(1, (5 - since) / 1.5));
+      const live = intro > 0
+        ? 1
+        : Math.max(0, Math.min(1, (SPIN_HOLD + SPIN_FADE - since) / SPIN_FADE));
       idle += dt * 0.035 * live;
 
       sc.setSpread(Math.min(1.6, st.spread + e * 1.5));
