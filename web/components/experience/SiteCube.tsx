@@ -156,7 +156,17 @@ export default function SiteCube(
 
     let intro = still.matches ? 0 : 1;       /* 組み上がる演出の残り */
     let t0 = 0;
+    let prev = 0;
     let raf = 0;
+
+    /* 自分から回り続ける分。スクロールの手が止まったら 5 秒以内に止める。
+       自動で始まって5秒を超えて動き続けるものには止める手段が要る（WCAG 2.2.2）。
+       画面に操作を足したくないので、スクロールを「動かす操作」として扱い、
+       手が止まれば静かに止まる。触ればまた回り出す。 */
+    let idle = 0;              /* 累積の自転（ラジアン）。巻き戻さない */
+    /* 読み込み直後も少しは回す。0 のままだと「ずっと前に止めた」扱いになる */
+    let lastMove = performance.now() / 1000;
+    const onMove = () => { lastMove = performance.now() / 1000; };
 
     const draw = (ms: number) => {
       if (!t0) t0 = ms;
@@ -167,9 +177,16 @@ export default function SiteCube(
       if (intro > 0) intro = Math.max(0, 1 - t / 1.25);
       const e = intro * intro;                     /* 終わりをなめらかに */
 
+      /* 入りの1.25秒のあとは、スクロールしてから3.5秒だけ回り、1.5秒かけて止まる */
+      const dt = Math.min(0.05, prev ? (ms - prev) / 1000 : 0);
+      prev = ms;
+      const since = performance.now() / 1000 - lastMove;
+      const live = intro > 0 ? 1 : Math.max(0, Math.min(1, (5 - since) / 1.5));
+      idle += dt * 0.035 * live;
+
       sc.setSpread(Math.min(1.6, st.spread + e * 1.5));
       /* 止めない（要件 §2「完成させない」）。ゆっくり回り続ける */
-      sc.cube.rotation.set(st.tilt, 0.68 + turnBase + st.turn + t * 0.035 - e * 0.9, 0.04);
+      sc.cube.rotation.set(st.tilt, 0.68 + turnBase + st.turn + idle - e * 0.9, 0.04);
       const k = 1 - e * 0.12;
       sc.cube.scale.setScalar(k);
 
@@ -219,6 +236,7 @@ export default function SiteCube(
       sc.setHighlight(id ?? null);
     };
 
+    addEventListener("scroll", onMove, { passive: true });
     addEventListener("resize", onResize, { passive: true });
     document.addEventListener("visibilitychange", onVisible);
     addEventListener("ligula:piece", onPiece as EventListener);
@@ -227,6 +245,7 @@ export default function SiteCube(
     return () => {
       stop();
       ro.disconnect();
+      removeEventListener("scroll", onMove);
       removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisible);
       removeEventListener("ligula:piece", onPiece as EventListener);
