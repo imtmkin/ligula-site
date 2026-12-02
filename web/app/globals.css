@@ -585,7 +585,12 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .hero__h .line > span{ display:block }
 
 @media (prefers-reduced-motion: no-preference){
-  .hero__h .line{ overflow:clip }
+  /* 縦だけ切る。overflow:clip は横も切るので、和文の行末にぶら下がる読点
+     （「組み合わせは、」の「、」）が落ちる。文字の実寸 735px に対して
+     箱が 634px しかなく、はみ出した「、」だけが消えていた。
+     clip と visible を組み合わせても visible は auto に化けない（hidden との違い）。
+     下から出す演出は縦の切り取りだけで成立する。 */
+  .hero__h .line{ overflow-x:visible; overflow-y:clip }
   .hero__h .line > span{ animation:lineUp 1s var(--ease-out) both }
   .hero__h .line:nth-child(2) > span{ animation-delay:.1s }
   .hero__en   { animation:openIn .9s var(--ease-out) .34s both }
