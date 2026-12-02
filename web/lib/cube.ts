@@ -64,3 +64,21 @@ export function buildPieces(): Piece[] {
   }
   return out;
 }
+
+/* ピースが象徴するもの（要件 §2）。ちょうど9つなので、
+   手前の面（z = 1）の3×3にそのまま割り当てる。
+   画面の格子とキューブの面が1対1で対応するので、
+   どの言葉がどのピースなのかを指し示せる。 */
+export interface Meaning { id: string; ja: string; en: string }
+
+export const MEANINGS: readonly Meaning[] = [
+  { id: "-1,1,1",  ja: "人材",      en: "People" },
+  { id: "0,1,1",   ja: "技術",      en: "Technology" },
+  { id: "1,1,1",   ja: "企業・事業", en: "Business" },
+  { id: "-1,0,1",  ja: "地域",      en: "Region" },
+  { id: "0,0,1",   ja: "アイデア",   en: "Ideas" },
+  { id: "1,0,1",   ja: "経験",      en: "Experience" },
+  { id: "-1,-1,1", ja: "資本",      en: "Capital" },
+  { id: "0,-1,1",  ja: "文化",      en: "Culture" },
+  { id: "1,-1,1",  ja: "可能性",    en: "Possibility" },
+];

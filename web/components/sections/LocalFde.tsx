@@ -11,7 +11,7 @@
 
 export default function LocalFde() {
   return (
-    <section className="sec on-paper fde" aria-labelledby="fde-h">
+    <section className="sec on-paper fde" data-scene="06" aria-labelledby="fde-h">
       <div className="fde__say">
         <p className="mono">Local FDE</p>
         <h2 id="fde-h" className="sec__h fde__h">

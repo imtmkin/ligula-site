@@ -36,7 +36,7 @@ const LINKS = [
 
 export default function Business() {
   return (
-    <section id="business" className="sec on-dark biz" aria-labelledby="biz-h">
+    <section id="business" className="sec on-dark biz sec--open" data-scene="07" aria-labelledby="biz-h">
       <div className="biz__say">
         <p className="mono mono--asis">Build. Operate. Evolve.</p>
         <h2 id="biz-h" className="sec__h">共創から、事業が生まれる。</h2>

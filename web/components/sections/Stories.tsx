@@ -16,16 +16,16 @@ const LIVE = [
 ];
 
 const ENDED = [
-  { when: "2026-08", name: "Ligula広告 20_20", body: "提供終了。契約が残っていた枠は日割りで返金しました。" },
+  { when: "2026-08", name: "Ligula広告 20_20", body: "提供終了。" },
   { when: "2025-12", name: "Spalie", body: "株式会社WASABI のほうが前に進められると判断し、事業譲渡しました。" },
   { when: "—", name: "Ligula ID / Portal", body: "受託に軸を移したため、新しい機能の開発は行っていません。" },
-  { when: "—", name: "LiguRadio / シン・LiguRadio", body: "高校生起業家3人で始めたポッドキャスト。更新を終えました。" },
+  { when: "—", name: "LiguRadio / シン・LiguRadio", body: "気になるトピックをゲストと話し合うポッドキャスト。更新を終えました。" },
   { when: "—", name: "Ligula創研", body: "現場の課題を聞き出すインタビュー記事を発信していたWebメディア。終了。" },
 ];
 
 export default function Stories() {
   return (
-    <section className="sec on-paper st" aria-labelledby="st-h">
+    <section className="sec on-paper st" data-scene="08" aria-labelledby="st-h">
       <div className="st__say">
         <p className="mono">Co-creation Stories</p>
         <h2 id="st-h" className="sec__h">

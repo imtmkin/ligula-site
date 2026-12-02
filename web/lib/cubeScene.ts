@@ -19,6 +19,12 @@ export interface CubeScene {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   cube: THREE.Group;
+  /** ピースごとの定位置。動きの層はここを見て押し出す */
+  pieces: { id: string; mesh: THREE.Mesh; home: THREE.Vector3; dir: THREE.Vector3 }[];
+  /** 0 で組み上がった状態、1 でばらばら。継ぎ目の芯も一緒に縮める */
+  setSpread: (t: number) => void;
+  /** 指し示されたピースだけ明るくする。null で解除 */
+  setHighlight: (id: string | null) => void;
   /** 画素の数を合わせ直して1枚描く。リサイズのたびに呼ぶ */
   resize: () => void;
   render: () => void;
@@ -92,6 +98,7 @@ export function buildCubeScene(canvas: HTMLCanvasElement): CubeScene | null {
   /* ── ピース。形は1つだけ作って共有する ── */
   const geo = new RoundedBoxGeometry(1, 1, 1, 4, CHAMFER);
   const cube = new THREE.Group();
+  const pieces: CubeScene["pieces"] = [];
   for (const p of buildPieces()) {
     const m = new THREE.Mesh(geo, materials[p.finish]);
     const dir = new THREE.Vector3(p.grid[0], p.grid[1], p.grid[2]).normalize();
@@ -104,6 +111,14 @@ export function buildCubeScene(canvas: HTMLCanvasElement): CubeScene | null {
     m.receiveShadow = true;
     m.name = p.id;
     cube.add(m);
+    pieces.push({
+      id: p.id,
+      mesh: m,
+      home: m.position.clone(),
+      /* 中央の軸上にあるピースは方向が短いので、押し出す量が足りない。
+         正規化せずグリッドそのままを使い、長さの差を散らばりに変える。 */
+      dir: new THREE.Vector3(p.grid[0], p.grid[1], p.grid[2]),
+    });
   }
 
   /* 継ぎ目の奥の黒。光を受けない真っ黒を内側に置くと、隙間が黒い線になって
@@ -159,6 +174,48 @@ export function buildCubeScene(canvas: HTMLCanvasElement): CubeScene | null {
   camera.position.set(2.3, 1.25, 9.4);
   camera.lookAt(-0.18, -0.1, 0);
 
+  /* ばらす。押し出す距離はピースごとに少しずつ変える。
+     全部同じ量だと、ただ拡大したように見えて「組み合わせ」にならない。 */
+  const jitter = pieces.map((_, i) => 0.78 + ((i * 37) % 11) / 18);
+  const setSpread = (t: number) => {
+    /* 端をなめらかに。1 を超える指定もあるので、そこから先は素直に伸ばす
+       （smoothstep の式は t>1 で 0 に落ちるため、そのまま使うと組み上がってしまう） */
+    const e = t <= 1 ? t * t * (3 - 2 * t) : t;
+    pieces.forEach((p, i) => {
+      const k = e * jitter[i];
+      p.mesh.position.set(
+        p.home.x + p.dir.x * k,
+        p.home.y + p.dir.y * k,
+        p.home.z + p.dir.z * k
+      );
+    });
+    /* 芯はピースの裏に隠れているだけなので、開いたら縮める。
+       開いたまま残すと真っ黒な塊が中に見える。 */
+    const sc = Math.max(0.001, 1 - e * 1.25);
+    core.scale.setScalar(sc);
+    core.visible = sc > 0.02;
+  };
+
+  /* 指し示し。素材は共有しているので、1個だけ差し替える */
+  const litMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xdce2eb, roughness: 0.5, metalness: 0.1, roughnessMap: rough,
+    emissive: 0x606f8c, emissiveIntensity: 0.55,
+  });
+  const baseMaterial = new Map(pieces.map((p) => [p.id, p.mesh.material as THREE.Material]));
+  let lit: string | null = null;
+  const setHighlight = (id: string | null) => {
+    if (id === lit) return;
+    if (lit) {
+      const prev = pieces.find((p) => p.id === lit);
+      if (prev) prev.mesh.material = baseMaterial.get(lit)!;
+    }
+    lit = id;
+    if (id) {
+      const next = pieces.find((p) => p.id === id);
+      if (next) next.mesh.material = litMaterial;
+    }
+  };
+
   const render = () => renderer.render(scene, camera);
 
   const resize = () => {
@@ -176,10 +233,14 @@ export function buildCubeScene(canvas: HTMLCanvasElement): CubeScene | null {
     (core.material as THREE.Material).dispose();
     rough.dispose();
     Object.values(materials).forEach((m) => m.dispose());
+    litMaterial.dispose();
     env.dispose();
     pmrem.dispose();
     renderer.dispose();
   };
 
-  return { renderer, scene, camera, cube, resize, render, dispose };
+  return {
+    renderer, scene, camera, cube, pieces,
+    setSpread, setHighlight, resize, render, dispose,
+  };
 }

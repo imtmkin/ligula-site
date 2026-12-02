@@ -5,6 +5,7 @@ const GROUPS = [
   {
     title: "事業",
     links: [
+      { label: "サービス", href: "/service/" },
       { label: "Web運営", href: "/service/web/" },
       { label: "イベント受付", href: "/service/event/" },
       { label: "たらればボード", href: "/service/tarareba-board/" },
@@ -14,8 +15,15 @@ const GROUPS = [
     title: "会社",
     links: [
       { label: "会社概要", href: "/company/" },
-      { label: "これまでの事業", href: "/past-projects/" },
+      { label: "思うこと", href: "/thoughts/" },
       { label: "お知らせ", href: "/news/" },
+    ],
+  },
+  {
+    title: "実績",
+    links: [
+      { label: "ワークス", href: "/works/" },
+      { label: "これまでの事業", href: "/past-projects/" },
     ],
   },
   {
@@ -32,7 +40,8 @@ export default function Footer() {
   return (
     <footer className="ftr on-dark">
       <div className="ftr__top">
-        <p className="en ftr__mark">Ligula</p>
+        <img className="ftr__mark" src="/logo-light.png" alt="株式会社Ligula"
+             width={492} height={146} />
         <p className="ftr__say">型を破り、世界を広げる。</p>
       </div>
 

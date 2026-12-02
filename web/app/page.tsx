@@ -1,6 +1,6 @@
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
-import HeroCube from "@/components/experience/HeroCube";
+import SiteCube from "@/components/experience/SiteCube";
 import Pieces from "@/components/sections/Pieces";
 import OurDna from "@/components/sections/OurDna";
 import CoCreation from "@/components/sections/CoCreation";
@@ -14,19 +14,18 @@ import Contact from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
+      <SiteCube />
       <Header />
 
       {/* ── SCENE 01 POSSIBILITIES ──────────────────
           キューブは右で切れる。文字は左。地は #171D29。
           Canvas が落ちても、この節の文章と導線は残る。 */}
-      <section className="hero on-dark" aria-labelledby="hero-h">
-        <div className="hero__cube">
-          <HeroCube />
-        </div>
-
+      <section className="hero on-dark" data-scene="01" aria-labelledby="hero-h">
         <div className="hero__say">
           <h1 id="hero-h" className="hero__h">
-            組み合わせは、<br />無限だ。
+            {/* 行ごとに出す。文字は不透明なまま、自分の行の下から現れる */}
+            <span className="line"><span>組み合わせは、</span></span>
+            <span className="line"><span>無限だ。</span></span>
           </h1>
 
           <p className="en hero__en">Possibilities are endless.</p>

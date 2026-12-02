@@ -46,7 +46,7 @@ const ARC_TO = 5.62;
 
 export default function Builder() {
   return (
-    <section className="sec on-navy bld" aria-labelledby="bld-h">
+    <section className="sec on-navy bld sec--open" data-scene="05" aria-labelledby="bld-h">
       <figure className="bld__fig">
         <svg viewBox="0 0 440 400" role="img" aria-label="現場に入る、課題を見つける、つくる、現場で使い直す、プロダクトにする、次の産業へ、という6つの段階が環になってつながり、繰り返される図">
           <circle cx={CX} cy={CY} r={R} fill="none"
@@ -56,6 +56,7 @@ export default function Builder() {
               180度を超えるので large-arc-flag は 1。 */}
           <path
             d={`M ${at(ARC_FROM, R).x} ${at(ARC_FROM, R).y} A ${R} ${R} 0 1 1 ${at(ARC_TO, R).x} ${at(ARC_TO, R).y}`}
+            className="bld__arc" pathLength={1}
             fill="none" stroke="var(--accent-ink)" strokeWidth="1.5" opacity=".85" />
           <path d={head(ARC_TO)} fill="var(--accent-ink)" />
 

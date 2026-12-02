@@ -4,7 +4,7 @@
 
 export default function CoCreation() {
   return (
-    <section id="co-creation" className="sec on-dark cc" aria-labelledby="cc-h">
+    <section id="co-creation" className="sec on-dark cc sec--open" data-scene="04" aria-labelledby="cc-h">
       <div className="cc__say">
         <p className="mono">Co-creation</p>
         <h2 id="cc-h" className="sec__h">

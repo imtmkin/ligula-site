@@ -2,9 +2,9 @@
    最後にブランド色の面で閉じる。地が変わるので、ここで終わりだと分かる。
    問い合わせ先は info@ligula.jp のみ。電話番号は出さない。 */
 
-export default function Contact() {
+export default function Contact({ scene = "10" }: { scene?: string }) {
   return (
-    <section className="sec contact" aria-labelledby="contact-h">
+    <section className="sec contact" data-scene={scene} aria-labelledby="contact-h">
       <div className="contact__say">
         <p className="mono contact__label">Contact</p>
         <h2 id="contact-h" className="contact__h">

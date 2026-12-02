@@ -23,7 +23,7 @@ const ERAS = [
 
 export default function OurDna() {
   return (
-    <section className="sec on-paper dna" aria-labelledby="dna-h">
+    <section className="sec on-paper dna" data-scene="03" aria-labelledby="dna-h">
       <div className="dna__say">
         <p className="mono">Our DNA</p>
         <h2 id="dna-h" className="sec__h">

@@ -10,7 +10,7 @@ const LINES = [
 
 export default function Beyond() {
   return (
-    <section className="sec on-dark bey" aria-labelledby="bey-h">
+    <section className="sec on-dark bey sec--open" data-scene="09" aria-labelledby="bey-h">
       <div className="bey__say">
         <p className="mono">Beyond</p>
         <h2 id="bey-h" className="sec__h bey__h">可能性は、<br />ここで終わらない。</h2>
