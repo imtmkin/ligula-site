@@ -1186,21 +1186,24 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 
 .shots--pair{
   margin-block:2rem 0; max-inline-size:46rem;
-  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  display:grid; grid-template-columns:var(--pair-cols, 1fr 1fr);
   gap:var(--col-gap); align-items:start;
 }
-/* 縦長2枚は元の縦横比が違う（手元の画面は細長く、結果は正方形に近い）。
-   そのまま並べると丈が倍ちがって、2枚組に見えない。
-   丈をそろえて下を切る。4枚とも大事なものは上にあるので、
-   切れて困るところは無い。 */
-.shots--pair img{
-  block-size:clamp(17rem, 32vh, 24rem);
-  object-fit:cover; object-position:top center;
-}
+/* 縦長2枚は元の縦横比が違うことが多い（細長い手元の画面と、正方形に近い帳票）。
+   半分ずつに割ると丈が倍ちがって、2枚組に見えない。
+
+   丈をそろえて下を切る形にしていたが、やめた。細いほうが上から 37% しか出ず、
+   「書いて送る」の釦まで切れて、画面として未完成に見えた。
+   切る代わりに、**幅を縦横比の逆比で割る**。そうすると丈がそろい、2枚とも全部出る。
+
+   その比は写真ごとに違うので、使う側から --pair-cols で渡す。
+   例: 647×1400 と 1186×1400 なら (1400/1186) ÷ (1400/647) = 0.5455 で
+       style={{ "--pair-cols": "0.5455fr 1fr" }}
+   渡さなければ半分ずつ。縦横比が同じ2枚ならそれで丈がそろう。 */
+.shots--pair img{ block-size:auto }
 @media (max-width:640px){
-  /* 並べる幅が無い。縦に積んで、1枚ずつ丈を戻す */
+  /* 並べる幅が無い。縦に積む。1枚ずつ素の丈で出る */
   .shots--pair{ grid-template-columns:1fr; gap:1.8rem }
-  .shots--pair img{ block-size:auto; object-fit:fill }
 }
 
 /* ── 思うこと ────────────────────────────── */
