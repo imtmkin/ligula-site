@@ -93,7 +93,13 @@ export default function ServiceBoardPage() {
             </li>
           ))}
         </ul>
-        <div className="shots--pair pg__full">
+        {/* --pair-cols は、この2枚の縦横比の逆比。1400/647 と 1400/1186 なので
+            幅を 0.5455 : 1 にすると丈がそろい、どちらも切らずに全体が出る。
+            渡さないと半分ずつになり、手元の画面だけ丈が倍になる。 */}
+        <div
+          className="shots--pair pg__full"
+          style={{ "--pair-cols": "0.5455fr 1fr" } as React.CSSProperties}
+        >
           <figure>
             <img src="/img/works/board-participant.webp" width={647} height={1400} alt="" />
             <figcaption>
