@@ -186,8 +186,13 @@ export default function Header() {
              width={492} height={146} />
       </Link>
       <nav className="hdr__nav" aria-label="メインメニュー">
-        {/* 問い合わせは畳まない。狭い画面でも帯に出したままにする */}
-        <a className="hdr__cta" href="/inquiry/">お問い合わせ</a>
+        {/* 問い合わせは畳まない。狭い画面でも帯に出したままにする。
+            行き先は /inquiry/ ではなく、いま見ているページの最後にある
+            問い合わせの節（Contact の id="say"）。全ページがこの節を持つので、
+            ページを読み込み直さずにその場で下へ飛べる。
+            /inquiry/ は現行サイトから続いている URL なので残してあるが、
+            中身は /#say へ飛ばすだけなので、ここから指すと一度余計に往復する。 */}
+        <a className="hdr__cta" href="#say">お問い合わせ</a>
         {/* 開くボタンは、開く対象のすぐ前に置く。離すとブラウザが
             aria-details を勝手に足す。狭い画面でだけ出す（CSS） */}
         {/* 絵だけにしている。「メニュー」の字を添えると、ロゴ132px +

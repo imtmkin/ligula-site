@@ -2,10 +2,9 @@
    最後にブランド色の面で閉じる。地が変わるので、ここで終わりだと分かる。
    問い合わせ先は info@ligula.jp のみ。電話番号は出さない。
 
-   id="say" を外さない。/inquiry/ は現行サイトでは実ページではなく、
-   /#say へ飛ばすだけの1枚になっている（noindex、0秒の meta refresh）。
-   ヘッダーの「お問い合わせ」も、この節の釦も /inquiry/ を指しているので、
-   この id が無いと、飛んだ先でページの先頭に落ちて問い合わせ先が見えない。 */
+   id="say" を外さない。ヘッダーの「お問い合わせ」はこの id を指している。
+   /inquiry/（現行サイトから続いている URL）の飛び先もここ。
+   id が無いと、飛んだ先でページの先頭に落ちて問い合わせ先が見えない。 */
 
 export default function Contact({ scene = "10" }: { scene?: string }) {
   return (
@@ -20,7 +19,10 @@ export default function Contact({ scene = "10" }: { scene?: string }) {
           いま困っていることを、一行だけ書いて送ってください。
         </p>
         <div className="contact__acts">
-          <a className="btn btn--on-brand" href="/inquiry/">共創の相談をする</a>
+          {/* 釦の行き先はメール。以前は /inquiry/ を指していたが、
+              /inquiry/ は /#say へ飛ばすだけなので、この節の釦がこの節へ
+              戻ってくるだけだった。隣の住所は控える用、釦は送る用。 */}
+          <a className="btn btn--on-brand" href="mailto:info@ligula.jp">共創の相談をする</a>
           <a className="contact__mail en" href="mailto:info@ligula.jp">info@ligula.jp</a>
         </div>
       </div>
