@@ -7,7 +7,7 @@ import SiteCube from "@/components/experience/SiteCube";
 export const metadata: Metadata = {
   title: "思うこと",
   description:
-    "株式会社Ligulaが、どういう考えで仕事をしているか。共創、発注先ではなく共創相手へ、現場に立つこと、終える判断について。",
+    "株式会社Ligulaが、どういう考えで仕事をしているか。持っているものの組み合わせ、順番を決めること、現場に立つこと、終える判断について。",
 };
 
 /* 固有の案件・企業名・現場の具体的な状況は書かない。思想として書く。
@@ -71,7 +71,7 @@ export default function ThoughtsPage() {
       <section className="sec lede on-dark sec--open" data-scene="11" aria-labelledby="th-h">
         <p className="mono th__label">Thoughts</p>
         <h1 id="th-h" className="sec__h lede__h">
-          どういう考えで、<br />やっているか。
+          同じピースで、<br />何を組むか。
         </h1>
         <p className="sec__lead">
           会社の説明では抜け落ちることを、そのまま書いています。
