@@ -1104,6 +1104,58 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   max-width:44ch; word-break:auto-phrase;
 }
 
+/* ── 画面写真（下層ページ用） ──────────────────── */
+/* .tl__shot は年表の行の中に収まる小さい1枚。こちらは節の幅いっぱいに置く図。
+   .shot--band   横長1枚を帯で。<figure><img><figcaption>
+   .shots--pair  縦長2枚を横並び。中に <figure> を2つ
+
+   枠を必ず付ける。画面写真の地が淡いピーチなので、
+   紙の面（#F4F3EF）に直に置くと四辺の輪郭が消えて、
+   写真がページに溶けて見える。枠の色は面のトークンから作るので、
+   紙でも紺でも、地との差が同じだけ残る。 */
+.shot--band,
+.shots--pair > figure{
+  margin:0; display:grid; gap:.7rem; min-inline-size:0;
+}
+.shot--band img,
+.shots--pair img{
+  display:block; inline-size:100%; block-size:auto;
+  border:1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  border-radius:2px;
+  background:color-mix(in srgb, var(--ink) 6%, transparent);
+}
+/* 影は紙の面だけ。紺の上では写真のほうが明るいので、影を足しても見えない */
+.on-paper .shot--band img,
+.on-paper .shots--pair img{
+  box-shadow:0 1px 2px color-mix(in srgb, var(--dark) 7%, transparent),
+             0 10px 28px color-mix(in srgb, var(--dark) 8%, transparent);
+}
+.shot--band figcaption,
+.shots--pair figcaption{
+  font-size:var(--t--1); line-height:1.8; color:var(--ink-quiet);
+  max-width:52ch; word-break:auto-phrase;
+}
+.shot--band{ margin-block:2rem 0; max-inline-size:52rem }
+
+.shots--pair{
+  margin-block:2rem 0; max-inline-size:46rem;
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:var(--col-gap); align-items:start;
+}
+/* 縦長2枚は元の縦横比が違う（手元の画面は細長く、結果は正方形に近い）。
+   そのまま並べると丈が倍ちがって、2枚組に見えない。
+   丈をそろえて下を切る。4枚とも大事なものは上にあるので、
+   切れて困るところは無い。 */
+.shots--pair img{
+  block-size:clamp(17rem, 32vh, 24rem);
+  object-fit:cover; object-position:top center;
+}
+@media (max-width:640px){
+  /* 並べる幅が無い。縦に積んで、1枚ずつ丈を戻す */
+  .shots--pair{ grid-template-columns:1fr; gap:1.8rem }
+  .shots--pair img{ block-size:auto; object-fit:fill }
+}
+
 /* ── 思うこと ────────────────────────────── */
 /* 見出しが左、本文が右。1段組だと右半分が空いて、薄いページに見える */
 .th__essay{ grid-column:1 / -1; display:grid;

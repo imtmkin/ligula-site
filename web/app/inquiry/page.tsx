@@ -18,7 +18,9 @@ import type { Metadata } from "next";
 const TO = "/#say";
 
 export const metadata: Metadata = {
-  title: "お問い合わせ — 株式会社Ligula",
+  /* layout.tsx の title.template が "%s｜株式会社Ligula" を足す。
+     ここで社名まで書くと二重になる */
+  title: "お問い合わせ",
   robots: { index: false, follow: true },
   alternates: { canonical: "https://ligula.jp/#say" },
 };
