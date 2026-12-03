@@ -46,9 +46,13 @@
 .on-navy{ --ground:var(--navy); --ink:var(--steel-light); --ink-strong:var(--white);
   --ink-quiet:var(--steel); --accent-ink:#8E9CB8;
   --rule:color-mix(in srgb, var(--steel) 24%, transparent); }
-/* ペーパー調の補助文字。#707887 は紙の上で 4.00:1 しかないので少し締める。 */
+/* ペーパー調の補助文字。#707887 は紙の上で 4.00:1 しかないので少し締める。
+   --accent-ink も同じ事情。--brand そのままだと紙の上で 4.56:1 しかなく、
+   AA(4.5)を 0.06 上回るだけ。本文中のリンクは14枚すべてに出るので、
+   同じ色相のまま締めて 5.89:1 にする。--brand 自体は変えない
+   （塗りや罫はコーポレートカラーのまま）。 */
 .on-paper{ --ground:var(--paper); --ink:var(--dark); --ink-strong:var(--dark);
-  --ink-quiet:#5E6673; --accent-ink:var(--brand);
+  --ink-quiet:#5E6673; --accent-ink:#4F5D80;
   --rule:color-mix(in srgb, var(--muted) 34%, transparent); }
 
 *,*::before,*::after{ box-sizing:border-box }
