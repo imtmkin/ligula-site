@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
+import SiteCube from "@/components/experience/SiteCube";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
@@ -16,7 +17,11 @@ export const metadata: Metadata = {
    条文は「段落」と「箇条書き」が交互に来る（第5条は 段落→箇条→段落→箇条）。
    before / list / after の3枠では足りないので、ブロックの並びとして持つ。
 
-   キューブは置かない。SiteCube を import していないのは意図。 */
+   キューブは読ませるページ用の場面（23〜26）で出す。show は 0.10〜0.18 と薄く、
+   shiftX 0.50 以上で画面の右端から半分外に出る。本文が乗る on-paper の面は
+   地を敷くので、条文の上にキューブが重なることはない。
+   見出しに .lede__h を使わないのは、あれが text-wrap:nowrap で、
+   長い見出しが画面からはみ出すため。 */
 
 type Block = { p: string } | { ol: readonly string[] };
 
@@ -126,9 +131,10 @@ const ARTICLES: ReadonlyArray<{ h: string; body: readonly Block[] }> = [
 export default function PrivacyPage() {
   return (
     <>
+      <SiteCube turnBase={4.6} />
       <Header />
 
-      <section className="sec lede on-dark sec--open" aria-labelledby="pp-h">
+      <section className="sec lede on-dark sec--open" data-scene="23" aria-labelledby="pp-h">
         <p className="mono">Privacy</p>
         <h1 id="pp-h" className="sec__h">プライバシーポリシー</h1>
         <p className="sec__lead">
@@ -136,7 +142,7 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section className="sec on-paper" aria-label="プライバシーポリシーの全文">
+      <section className="sec on-paper" data-scene="24" aria-label="プライバシーポリシーの全文">
         <div className="pg__full">
           <div className="prose">
             <p>{LEAD}</p>
@@ -168,7 +174,7 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <Contact />
+      <Contact scene="25" />
       <Footer />
     </>
   );

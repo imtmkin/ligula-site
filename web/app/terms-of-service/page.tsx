@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
+import SiteCube from "@/components/experience/SiteCube";
 
 export const metadata: Metadata = {
   title: "利用規約",
@@ -160,9 +161,10 @@ const ARTICLES: readonly Article[] = [
 export default function TermsPage() {
   return (
     <>
+      <SiteCube turnBase={4.2} />
       <Header />
 
-      <section className="sec lede on-dark sec--open" aria-labelledby="tos-h">
+      <section className="sec lede on-dark sec--open" data-scene="23" aria-labelledby="tos-h">
         <p className="mono">Terms</p>
         <h1 id="tos-h" className="sec__h">利用規約</h1>
         <p className="sec__lead">
@@ -170,7 +172,7 @@ export default function TermsPage() {
         </p>
       </section>
 
-      <section className="sec on-paper" aria-label="利用規約の全文">
+      <section className="sec on-paper" data-scene="24" aria-label="利用規約の全文">
         <div className="pg__full">
           <div className="prose">
             <p>{LEAD}</p>
@@ -194,7 +196,7 @@ export default function TermsPage() {
         </div>
       </section>
 
-      <Contact />
+      <Contact scene="25" />
       <Footer />
     </>
   );

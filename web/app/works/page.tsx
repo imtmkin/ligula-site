@@ -151,25 +151,25 @@ export default function WorksPage() {
             何をやめたかが分かるほうが、いま何をやっている会社なのかも伝わると考えています。
           </p>
         </div>
-        <ol className="wk__list">
+        <ol className="tl">
           {OWN.map((o) => (
-            <li key={o.name} className="wk__row">
-              <p className="mono wk__when">{o.when}</p>
+            <li key={o.name} className="tl__row">
+              <p className="mono tl__when">{o.when}</p>
               <div>
-                <h3 className="wk__name">
+                <h3 className="tl__h">
                   {o.name}
-                  <span className="mono wk__state">{o.state}</span>
+                  <span className="mono tl__state">{o.state}</span>
                 </h3>
                 <p>{o.body}</p>
                 {/* 自社で運用しているサイトの、いまのトップ画面。
                     お客さまの画面は許可が要るので、ここには自社のものだけを置く。
                     切り抜かずに丸ごと出す（画面を切ると別のものに見える）。 */}
                 {o.shot ? (
-                  <figure className="wk__shot">
+                  <figure className="tl__shot">
                     <img src={o.shot.src} alt={`${o.name}の画面`}
                          width={o.shot.w} height={o.shot.h}
                          loading="lazy" decoding="async" />
-                    <figcaption className="wk__shot-cap">{o.shot.cap}</figcaption>
+                    <figcaption className="tl__shot-cap">{o.shot.cap}</figcaption>
                   </figure>
                 ) : null}
               </div>

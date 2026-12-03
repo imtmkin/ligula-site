@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
+import SiteCube from "@/components/experience/SiteCube";
 
 export const metadata: Metadata = {
   title: "特定商取引法に基づく表記",
@@ -14,10 +15,11 @@ export const metadata: Metadata = {
    所在地は法定表記として必要なので載せる（本文でブランドの売りにはしない）。
    電話番号は出さない。現行サイトと同じく「請求があれば遅滞なく開示」とする。
 
-   キューブは置かない。条文を追っている脇で立体が回るのは筋が悪く、
-   地の色を動かさないぶん速い。SiteCube を import していないのは意図。
+   キューブは読ませるページ用の場面（23〜26）で出す。show は 0.10〜0.18 と薄く、
+   shiftX 0.50 以上で画面の右端から半分外に出る。本文が乗る on-paper の面は
+   地を敷くので、条文の上にキューブが重なることはない。
    見出しに .lede__h を使わないのは、あれが text-wrap:nowrap で、
-   「特定商取引法に基づく表記」の13字が画面からはみ出すため。 */
+   長い見出しが画面からはみ出すため。 */
 
 const FACTS: ReadonlyArray<readonly [string, React.ReactNode]> = [
   ["法人名", "株式会社Ligula"],
@@ -47,9 +49,10 @@ const FACTS: ReadonlyArray<readonly [string, React.ReactNode]> = [
 export default function LawPage() {
   return (
     <>
+      <SiteCube turnBase={5.0} />
       <Header />
 
-      <section className="sec lede on-dark sec--open" aria-labelledby="law-h">
+      <section className="sec lede on-dark sec--open" data-scene="23" aria-labelledby="law-h">
         <p className="mono">Legal</p>
         <h1 id="law-h" className="sec__h">特定商取引法に基づく表記</h1>
         <p className="sec__lead">
@@ -71,7 +74,7 @@ export default function LawPage() {
         </div>
       </section>
 
-      <Contact />
+      <Contact scene="24" />
       <Footer />
     </>
   );

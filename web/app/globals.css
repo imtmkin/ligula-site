@@ -435,6 +435,109 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 }
 .facts a{ color:var(--accent-ink) }
 
+/* ══════════════════════════════════════════════
+   概算見積りの計算機（/service/event/・/service/tarareba-board/）
+
+   左が入力、右が見積書。見積書は「紙の伝票」として組む。
+   数字は等幅にして、桁を縦に揃える。金額が1桁増えても行が暴れない。
+   リーダー（…………）は飾りではなく、品目と金額を目で結ぶためのもの。
+   画面の狭いところでは縦に積む。
+   ══════════════════════════════════════════════ */
+.est{
+  grid-column:1 / -1;
+  margin-top:clamp(2rem,5vh,3.2rem);
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,22.5rem);
+  gap:clamp(1.8rem,4vw,3rem);
+  align-items:start;
+}
+
+/* ── 入力側 ── */
+.est__form{ display:grid; gap:1.1rem }
+.est__field{
+  display:grid; grid-template-columns:minmax(0,1fr) 7rem 2.6rem;
+  align-items:center; gap:.8rem;
+  padding-block:.7rem; border-bottom:1px solid var(--rule);
+}
+.est__field > span{ font-size:var(--t--1); color:var(--ink) }
+.est__field > i{ font-style:normal; font-size:var(--t--1); color:var(--ink-quiet) }
+.est__field input{
+  font:inherit; font-family:var(--font-mono), monospace;
+  font-size:var(--t-0); text-align:right;
+  inline-size:100%; min-block-size:44px;   /* 指で押せる高さ */
+  padding:.3em .6em;
+  color:var(--ink-strong); background:transparent;
+  border:1px solid var(--rule); border-radius:0;
+  transition:border-color .2s var(--ease-out);
+}
+.est__field input:focus-visible{ outline:none; border-color:var(--brand) }
+
+.est__opts{ list-style:none; margin:.6rem 0 0; padding:0; display:grid; gap:.2rem }
+.est__opt{ padding-block:.55rem; border-bottom:1px solid var(--rule) }
+/* 的を 44px 下回らせない。文字だけだと指で押しにくい */
+.est__opt > label{
+  display:flex; align-items:center; gap:.7rem;
+  min-block-size:44px; cursor:pointer;
+}
+.est__opt input{ inline-size:1.05em; block-size:1.05em; accent-color:var(--brand); flex:none }
+.est__opt > label span{ font-size:var(--t--1); color:var(--ink) }
+.est__opt > p{
+  margin:0 0 .2rem 1.75em;
+  font-size:var(--t--2, var(--t--1)); line-height:1.8; color:var(--ink-quiet);
+  word-break:auto-phrase;
+}
+
+/* ── 見積書 ── */
+.slip{
+  padding:clamp(1.2rem,2.5vw,1.8rem);
+  border:1px solid var(--rule);
+  background:color-mix(in srgb, var(--ink) 4%, transparent);
+  position:sticky; top:calc(var(--hdr-h, 5rem) + 1rem);
+}
+.slip__h{
+  font-size:var(--t--1); letter-spacing:.14em; color:var(--ink-quiet);
+  font-weight:500; margin-bottom:1rem;
+  padding-bottom:.8rem; border-bottom:1px solid var(--rule);
+}
+.slip__row{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .4rem;
+  font-size:var(--t--1); color:var(--ink);
+}
+/* 品目。縮ませない。縮めると「当日のスタッフ」が「当日のスタ／ッフ」になる。
+   入らないときは行を折る（下の flex-wrap）。折り方は文節に任せる。 */
+.slip__row > span:first-child{ word-break:auto-phrase }
+/* 品目と金額を結ぶ線。いちばん先に縮み、入らなければ消える */
+.slip__row > i{
+  flex:1 1 1.5rem; min-inline-size:0; overflow:hidden;
+  font-style:normal; color:var(--rule); white-space:nowrap;
+}
+.slip__row > span:last-child{
+  margin-inline-start:auto;
+  font-family:var(--font-mono), monospace; color:var(--ink-strong);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.slip__qty{
+  margin:.1rem 0 .9rem; font-size:var(--t--2, var(--t--1)); color:var(--ink-quiet);
+}
+.slip__total{
+  display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+  margin-top:.4rem; padding-top:1rem; border-top:1px solid var(--rule);
+  font-size:var(--t-1); color:var(--ink-strong);
+}
+.slip__total > span:last-child{
+  font-family:var(--font-mono), monospace; font-variant-numeric:tabular-nums;
+}
+.slip__notes{
+  list-style:none; margin:1.2rem 0 0; padding:0;
+  font-size:var(--t--2, var(--t--1)); line-height:1.85; color:var(--ink-quiet);
+}
+.slip__notes li{ padding-left:1em; text-indent:-1em }
+.slip__notes li::before{ content:"・" }
+.slip .btn{ margin-top:1.4rem; inline-size:100% }
+.slip__fine{
+  margin-top:.9rem; font-size:var(--t--2, var(--t--1)); line-height:1.8;
+  color:var(--ink-quiet); word-break:auto-phrase;
+}
+
 /* ══════════ 02 PIECES — 3×3 の格子 ══════════ */
 .pieces__say{ grid-column:1 / span 7 }
 .pieces__grid{
@@ -747,43 +850,6 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 .hdr.on-paper .hdr__logo--light{ display:none }
 .hdr.on-paper .hdr__logo--dark{ display:block }
 
-/* ══════════════════════════════════════════════
-   写真。章の幅いっぱいに敷いて、帯として置く。
-   出どころはすべて公開のアーカイブ（伊勢型紙・ジャカード織機・紋紙・穿孔機）で、
-   現行サイトですでに公開しているものだけを使う。
-   Ligula の制作物や顧客の画面ではないので、実績の写真として見せない。
-   表記（CC BY / CC BY-SA）はフッターにまとめてある。
-   ══════════════════════════════════════════════ */
-.fig{
-  grid-column:1 / -1;
-  margin:clamp(3.5rem,8vh,5.5rem) 0 0;
-  display:grid; gap:1rem;
-}
-.fig img{
-  width:100%; height:clamp(15rem,42vh,27rem);
-  object-fit:cover; object-position:center;
-  display:block;
-  /* 地になじませる。枠線は引かない（飾りを足さない） */
-  background:color-mix(in srgb, var(--ink) 8%, transparent);
-}
-.fig__cap{
-  font-size:var(--t--1); line-height:1.8; color:var(--ink-quiet);
-  max-width:46ch; word-break:auto-phrase;
-}
-/* 縦長の一枚は、切り落とさずに高さを与える */
-.fig--tall img{ height:clamp(18rem,58vh,34rem) }
-
-/* フッターの出どころ表記。小さく置くが、読める大きさは保つ */
-.ftr__credit{
-  margin-top:clamp(2.5rem,6vh,3.5rem);
-  max-width:72ch; font-size:var(--t--1); line-height:2;
-  color:var(--ink-quiet); word-break:auto-phrase;
-}
-.ftr__credit a{
-  color:inherit; text-decoration:none;
-  border-bottom:1px solid var(--rule);
-}
-.ftr__credit a:hover{ border-bottom-color:var(--brand); color:var(--ink) }
 
 /* ══════════════════════════════════════════════
    キューブの層。ページに1枚だけ。固定して、章ごとに姿が変わる。
@@ -1001,16 +1067,18 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .wk__kind a:hover{ color:var(--ink-strong) }
 
 .wk__own-say{ grid-column:1 / span 6 }
-.wk__list{ grid-column:1 / -1; list-style:none; padding:0;
+/* 年表。左に時期、右に見出しと本文。/works/・/news/・/past-projects/ で共通。
+   .tl__shot は、いま動いている自社サイトの画面を添えるときだけ使う。 */
+.tl{ grid-column:1 / -1; list-style:none; padding:0;
   margin-top:clamp(2.5rem,6vh,4rem); border-top:1px solid var(--rule) }
-.wk__row{ display:grid; grid-template-columns:11rem minmax(0,1fr); gap:0 var(--col-gap);
+.tl__row{ display:grid; grid-template-columns:11rem minmax(0,1fr); gap:0 var(--col-gap);
   padding-block:1.6rem; border-bottom:1px solid var(--rule) }
-.wk__when{ color:var(--ink-quiet) }
-.wk__name{ font-size:var(--t-1); color:var(--ink-strong); margin-bottom:.5rem;
+.tl__when{ color:var(--ink-quiet) }
+.tl__h{ font-size:var(--t-1); color:var(--ink-strong); margin-bottom:.5rem;
   display:flex; flex-wrap:wrap; align-items:baseline; gap:.9rem }
-.wk__state{ font-size:var(--t--1); color:var(--accent-ink);
+.tl__state{ font-size:var(--t--1); color:var(--accent-ink);
   border:1px solid var(--rule); padding:.15em .7em }
-.wk__row p{ max-width:60ch }
+.tl__row p{ max-width:60ch }
 .wk__more{ grid-column:1 / -1; margin-top:2rem; font-size:var(--t--1) }
 .wk__more a{ color:var(--accent-ink) }
 
@@ -1018,16 +1086,16 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
    切り抜かない（object-fit:cover で切ると、別の画面に見える）。
    細い枠は飾りではなく、どこまでが画面かを示すために要る。
    紙の地に白いトップ画を置くと、境目が消える。 */
-.wk__shot{
+.tl__shot{
   margin:1.3rem 0 0; max-width:38rem;
   display:grid; gap:.7rem;
 }
-.wk__shot img{
+.tl__shot img{
   width:100%; height:auto; display:block;
   border:1px solid var(--rule);
   background:color-mix(in srgb, var(--ink) 6%, transparent);
 }
-.wk__shot-cap{
+.tl__shot-cap{
   font-size:var(--t--1); line-height:1.8; color:var(--ink-quiet);
   max-width:44ch; word-break:auto-phrase;
 }
@@ -1051,11 +1119,15 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   .lede__h{ text-wrap:balance }
   .svc__row{ grid-template-columns:3rem minmax(0,1fr) }
   .svc__does{ grid-column:2; margin-top:1.8rem; border-left:0; padding-left:0 }
-  .wk__row{ grid-template-columns:1fr; gap:.5rem }
+  .tl__row{ grid-template-columns:1fr; gap:.5rem }
   /* 下層ページの共通部品。狭い画面では1列に落とす */
   .pg__say, .pg__body{ grid-column:1 / -1 }
   .pg__body{ margin-top:1.8rem }
   .cards{ grid-template-columns:1fr }
+  /* 計算機。入力の下に見積書を積む。貼り付けると画面を占めるのでやめる */
+  .est{ grid-template-columns:1fr }
+  .slip{ position:static }
+  .est__field{ grid-template-columns:minmax(0,1fr) 6rem 2.4rem }
   .facts{ grid-template-columns:1fr }
   .facts dt{ padding-bottom:0; border-bottom:0 }
   .facts dd{ grid-column:1; padding-top:.3rem }
@@ -1069,7 +1141,7 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   @supports (animation-timeline:view()){
     .lede__h{ animation:rise auto linear both; animation-timeline:view();
       animation-range:entry 0% entry 1% }
-    .svc__row, .wk__row, .th__essay{
+    .svc__row, .tl__row, .th__essay{
       animation:rise auto linear both; animation-timeline:view();
       animation-range:entry 4% entry 46% }
     .wk__kind{ animation:soften auto linear both; animation-timeline:view();

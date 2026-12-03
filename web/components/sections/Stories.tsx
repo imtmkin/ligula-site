@@ -74,17 +74,6 @@ export default function Stories() {
         <a href="/past-projects/">これまでの事業をすべて見る</a>
       </p>
 
-      {/* 紋紙。織り上がった布ではなく、何をどう織ったかが残っている束。
-          「終えた数のほうが多い」章に置く。公開のアーカイブ（CC BY）。 */}
-      <figure className="fig">
-        <img src="/img/india-sights-culture-hand-loom-pattern-cards.webp"
-             alt="織機にかける紋紙の束。穴の開いた厚紙がひも綴じで連なっている"
-             width={1600} height={1200} loading="lazy" decoding="async" />
-        <figcaption className="fig__cap">
-          紋紙。一枚が一段ぶんの指示で、綴じた順に織られていく。
-          外した枚も、綴じ直した枚も、束に残る。
-        </figcaption>
-      </figure>
     </section>
   );
 }

@@ -95,15 +95,6 @@ export default function CompanyPage() {
           <p className="pg__sign">株式会社Ligula　代表取締役　今井 智紀</p>
         </div>
 
-        {/* 社名の由来を字で説明したすぐ下に、型紙そのものを置く。
-            出どころはメトロポリタン美術館（CC0）。表記はフッターにまとめてある。 */}
-        <figure className="fig">
-          <img src="/img/ise-katagami-6.webp" alt="彫り抜かれた伊勢型紙。社名の「型破り」の由来にあたる職人の型"
-               width={1600} height={1067} loading="lazy" decoding="async" />
-          <figcaption className="fig__cap">
-            彫り抜かれた伊勢型紙。社名の「型破り」の由来にあたる職人の型。
-          </figcaption>
-        </figure>
       </section>
 
       <section className="sec on-navy sec--open" data-scene="17" aria-labelledby="co-words">
