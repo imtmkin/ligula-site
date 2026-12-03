@@ -65,6 +65,31 @@ export const SCENES: Record<string, CubeState> = {
   "13": s({ spread: 0.1, scale: 0.8, show: 0.25, turn: 2.4, tilt: -0.36, shiftX: 0.45 }),
   /* 14 下層ページの終わり。収束させるが、回しすぎない */
   "14": s({ spread: 0.04, scale: 0.9, show: 0.4, turn: 3.2, tilt: -0.28, shiftX: 0.36 }),
+
+  /* --- 15〜22 節の多い下層ページ用のひと続き ---------------------------
+     11〜14 は4つしかなく、5節を超えるページだと一周して巻き戻る。
+     turn を 0 から 0.7 ずつ上げた8段。ページの節の数だけ頭から使い、
+     最後の1つを <Contact scene="…" /> に渡すと、終わりまで巻き戻らない。
+     例: 6節のページ → 15・16・17・18・19 を節に、20 を Contact に。
+     隣どうしで spread と scale と tilt を入れ替えて、同じ見え方を続けない。
+     shiftX はどれも 0.24 以上。本文の後ろにキューブを置かず、右へ逃がす。 */
+  "15": s({ spread: 0.10, scale: 0.94, show: 0.85, turn: 0.0, tilt: -0.30, shiftX: 0.24 }),
+  "16": s({ spread: 0.42, scale: 1.02, show: 0.52, turn: 0.7, tilt: -0.14, shiftX: 0.34 }),
+  "17": s({ spread: 0.06, scale: 0.84, show: 0.30, turn: 1.4, tilt: -0.38, shiftX: 0.46 }),
+  "18": s({ spread: 0.60, scale: 1.06, show: 0.60, turn: 2.1, tilt: -0.10, shiftX: 0.30 }),
+  "19": s({ spread: 0.14, scale: 0.90, show: 0.36, turn: 2.8, tilt: -0.32, shiftX: 0.42 }),
+  "20": s({ spread: 0.34, scale: 0.98, show: 0.66, turn: 3.5, tilt: -0.20, shiftX: 0.28 }),
+  "21": s({ spread: 0.08, scale: 0.82, show: 0.28, turn: 4.2, tilt: -0.40, shiftX: 0.48 }),
+  "22": s({ spread: 0.48, scale: 1.00, show: 0.46, turn: 4.9, tilt: -0.16, shiftX: 0.33 }),
+
+  /* --- 23〜26 読ませるページ用（規約・法定表記・長い本文）---------------
+     読む邪魔をしない。show は 0.10〜0.18 で、動いていると気づく手前。
+     scale も小さく、shiftX は 0.50 以上で画面の右端から半分外に出す。
+     turn は 0.6 刻み。短いページ（2〜3節）を想定している。 */
+  "23": s({ spread: 0.05, scale: 0.78, show: 0.18, turn: 0.0, tilt: -0.34, shiftX: 0.50 }),
+  "24": s({ spread: 0.12, scale: 0.80, show: 0.12, turn: 0.6, tilt: -0.26, shiftX: 0.52 }),
+  "25": s({ spread: 0.03, scale: 0.74, show: 0.15, turn: 1.2, tilt: -0.38, shiftX: 0.54 }),
+  "26": s({ spread: 0.09, scale: 0.76, show: 0.10, turn: 1.8, tilt: -0.30, shiftX: 0.50 }),
 };
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
