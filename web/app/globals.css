@@ -361,6 +361,80 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
   word-break:auto-phrase;      /* 文節で折る。未対応なら既定の折り返し */
 }
 
+/* ══════════════════════════════════════════════
+   下層ページの共通部品
+
+   旧サイトの14枚を新しい意匠に作り直すにあたって、2つのチャットで
+   分けて書く。語彙がばらけると同じものに別の class が生えるので、
+   使う型をここに集める。TSX 側はこの語彙だけを使い、
+   ページ専用の class は増やさない（増やすならここに足す）。
+
+   - .pg__say   節の見出し側の列（左5列）
+   - .pg__body  その横の本文列（右6列）。say と対で使う
+   - .pg__full  幅いっぱい。表や一覧はこちら
+   - .prose     長い本文。段落が続くもの（ごあいさつ、規約、お知らせ記事）
+   - .cards     2〜4枚の並び。見出し＋短い本文の組
+   - .facts     語と値の対（会社の情報、特定商取引法に基づく表記）
+   - .pg__sign  署名（差出人の行）
+
+   900px 以下では全部1列に落ちる（下の @media にまとめてある）。
+   ══════════════════════════════════════════════ */
+.pg__say{ grid-column:1 / span 5 }
+.pg__body{ grid-column:7 / -1 }
+.pg__full{ grid-column:1 / -1 }
+
+/* 長い本文。1行を長くしすぎない。段落の間は行間より広く取る */
+.prose{ max-width:52ch }
+.prose > * + *{ margin-top:1.5em }
+.prose p{ line-height:2.05; word-break:auto-phrase }
+.prose a{ color:var(--accent-ink) }
+.prose h3{
+  margin-top:2.4em; font-size:var(--t-0); color:var(--ink-strong);
+  font-weight:500; line-height:1.6;
+}
+.prose ul, .prose ol{ padding-left:1.4em }
+.prose li + li{ margin-top:.7em }
+.prose li{ line-height:2.05 }
+
+/* 差出人。本文の続きだが、字を落として右に寄せる */
+.pg__sign{ margin-top:2.4em; font-size:var(--t--1); color:var(--ink-quiet);
+  text-align:right }
+
+/* 2〜4枚の並び。枚数は --cards で渡す（既定は3） */
+.cards{
+  list-style:none; margin:clamp(2rem,5vh,3.2rem) 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(var(--cards,3), minmax(0,1fr));
+  gap:clamp(1.6rem,3vw,2.6rem) var(--col-gap);
+}
+.card__h{
+  font-size:var(--t-0); color:var(--ink-strong); font-weight:500;
+  line-height:1.5; margin-bottom:.7rem;
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.6rem;
+}
+/* 読み仮名。見出しの横に小さく添える */
+.card__yomi{ font-size:var(--t--1); color:var(--ink-quiet); letter-spacing:.08em }
+.card p{ font-size:var(--t--1); line-height:1.95; color:var(--ink-quiet);
+  word-break:auto-phrase }
+
+/* 語と値の対。罫で区切る。左の語は折り返さない */
+.facts{
+  margin:clamp(2rem,5vh,3.2rem) 0 0;
+  border-top:1px solid var(--rule);
+  display:grid; grid-template-columns:11rem minmax(0,1fr);
+}
+.facts dt{
+  grid-column:1; padding-block:1.1rem;
+  font-family:var(--font-mono), monospace; font-size:var(--t--1);
+  letter-spacing:.08em; color:var(--ink-quiet);
+  border-bottom:1px solid var(--rule);
+}
+.facts dd{
+  grid-column:2; margin:0; padding-block:1.1rem;
+  line-height:1.95; word-break:auto-phrase;
+  border-bottom:1px solid var(--rule);
+}
+.facts a{ color:var(--accent-ink) }
+
 /* ══════════ 02 PIECES — 3×3 の格子 ══════════ */
 .pieces__say{ grid-column:1 / span 7 }
 .pieces__grid{
@@ -978,6 +1052,13 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   .svc__row{ grid-template-columns:3rem minmax(0,1fr) }
   .svc__does{ grid-column:2; margin-top:1.8rem; border-left:0; padding-left:0 }
   .wk__row{ grid-template-columns:1fr; gap:.5rem }
+  /* 下層ページの共通部品。狭い画面では1列に落とす */
+  .pg__say, .pg__body{ grid-column:1 / -1 }
+  .pg__body{ margin-top:1.8rem }
+  .cards{ grid-template-columns:1fr }
+  .facts{ grid-template-columns:1fr }
+  .facts dt{ padding-bottom:0; border-bottom:0 }
+  .facts dd{ grid-column:1; padding-top:.3rem }
   .th__essay{ grid-template-columns:3rem minmax(0,1fr) }
   .th__h{ padding-right:0; margin-bottom:1.4rem }
   .th__say{ grid-column:2 }
