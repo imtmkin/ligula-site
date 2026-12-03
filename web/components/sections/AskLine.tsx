@@ -55,10 +55,18 @@ export default function AskLine() {
           onChange={(e) => setLine(e.target.value)}
           placeholder="例：問い合わせが月1件から増えない"
           aria-label="いま困っていること"
+          /* 置き字は名前の代わりではないので、狭い画面で端が切れても
+             意味は失われない。ただし丸い釦の下に潜るのは見苦しいので、
+             釦が下に降りる幅（CSS の 26rem）で欄の右の余白も戻している。 */
           autoComplete="off"
         />
-        <button className="ask__go" type="submit" aria-label="メールを書く">
-          <span aria-hidden="true">→</span>
+        {/* 広い画面では欄の中に収まる丸い → 、狭い画面では欄の下に出る
+            字つきの釦になる（CSS）。字は常に書いておき、広い画面のときだけ
+            目から隠す。aria-label で名前を足すと、翻訳や文字の拡大が効かない
+            名前になるので、見える字と読み上げる字を同じものにしておく。 */}
+        <button className="ask__go" type="submit">
+          <span className="ask__go-mark" aria-hidden="true">→</span>
+          <span className="ask__go-text">メールを書く</span>
         </button>
       </form>
       <p className="ask__note">

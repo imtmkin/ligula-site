@@ -814,13 +814,45 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 }
 .ask__go:hover{ translate:3px -50% }
 .ask__go:focus-visible{ outline:2px solid var(--dark); outline-offset:2px }
+/* 広い画面では → だけを見せる。字は読み上げに残す */
+.ask__go-text{ position:absolute; inline-size:1px; block-size:1px; padding:0;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
 @media (prefers-reduced-motion:reduce){
   .ask__go{ transition:none }
   .ask__go:hover{ translate:0 -50% }
 }
+
+/* 狭い画面では釦を欄の下へ出し、字を見せる。
+
+   欄の中に丸を置いたままだと、置き字が丸の下に潜る。
+   360px では「例：問い合わせが月1件から増えな…」で切れた
+   （置き字 266px に対して、欄の中に残る幅が 243px）。
+   390px でも余りが 7px しかなく、境界に合わせただけの状態だった。
+
+   置き字を短くして逃げることもできるが、それだと幅の見積もりに
+   寄りかかったままになる。釦を外に出せば、欄の幅は丸に取られない。
+   字つきの釦のほうが、何が起きるかも分かりやすい。 */
+@media (max-width:26rem){
+  .ask__form{ display:grid; gap:.7rem }
+  .ask__line{ padding-inline-end:1.1rem }
+  .ask__go{
+    position:static; translate:none;
+    inline-size:100%; block-size:3rem;
+    border-radius:2px;
+    font-size:var(--t--1); letter-spacing:.06em;
+  }
+  .ask__go:hover{ translate:none }
+  .ask__go-mark{ display:none }
+  .ask__go-text{ position:static; inline-size:auto; block-size:auto;
+    overflow:visible; clip-path:none }
+}
+
 .ask__note{
   margin-top:.9rem; max-inline-size:44ch;
-  font-size:var(--t--1); line-height:1.8; color:var(--ink-quiet);
+  /* 現行サイトの .say__next と同じ 16px。ここを小さくしない。
+     ページで唯一「押すと何が起きるか」を言っている文で、
+     メールソフトが設定されていない環境では、これだけが頼りになる。 */
+  font-size:var(--t-0); line-height:1.9; color:var(--ink-quiet);
   word-break:auto-phrase;
 }
 
