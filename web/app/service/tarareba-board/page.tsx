@@ -14,10 +14,18 @@ export const metadata: Metadata = {
 /* 現行サイトの /service/tarareba-board/ を新しい意匠で組み直す。文は書き換えない。
    概算見積りの単価は Estimate.tsx に集めてある（正本は ligula/pricing.md）。
 
-   現行サイトにある画面写真3枚（会場モニター・来場者の手元・主催者の画面）と、
-   その説明は運んでいない。画像はもう1本のチャットの持ち場。2026-12-03 の写真の全廃で
-   残ったのは実績の画面3枚だけで、そのうち board-monitor.webp は /works/ にある。
-   この3枚をここにも出すかは未決。出すならあちらから。 */
+   画面写真は4枚（現行サイトも4枚。3枚ではない）。すべて自社プロダクトの画面で、
+   中身は架空の「秋のマルシェ 2026」のデモ。実在の催し・顧客・個人に結びつくものは無い
+   （出店名も作り物、属性は区分だけ、メールは example.com、URL は /b/demo）。
+
+   キャプションの決まり: 数字が写っている3枚には「見本である」と1文入れる。
+   モニターの投票数（128/96/74…）、手元の「18件」、結果レポートの 18 / 440 は、
+   要件 §7 が禁じている「架空の数値（利用者数・投稿数…）」そのものの形で、
+   断りが無いと実績として読まれる。ページ下の総括的な断りではこの図には届かない。
+   主催者の画面だけは数字が無いので要らない。
+
+   width / height は必ず入れる。省くと読み込み前に場所を取らず、版面が動く。
+   alt は空。隣の figcaption が同じことを言うので、読み上げが二度になる。 */
 
 const DAY = [
   { h: "置く", body: "会場にQRコードを置きます。アプリは要りません。来場者はスマホで読むだけです。" },
@@ -63,6 +71,13 @@ export default function ServiceBoardPage() {
             </li>
           ))}
         </ul>
+        <figure className="shot--band pg__full">
+          <img src="/img/works/board-monitor.webp" width={1400} height={787} alt="" />
+          <figcaption>
+            会場のモニター。届いた声と、用意した選択肢への投票がそのまま流れます。
+            画面の中身は見本で、実在の催しのものではありません。
+          </figcaption>
+        </figure>
       </section>
 
       <section className="sec on-navy sec--open" data-scene="17" aria-labelledby="sb-use">
@@ -78,9 +93,31 @@ export default function ServiceBoardPage() {
             </li>
           ))}
         </ul>
+        <div className="shots--pair pg__full">
+          <figure>
+            <img src="/img/works/board-participant.webp" width={647} height={1400} alt="" />
+            <figcaption>
+              来場者の手元。QRで開いて、書いて送るまでが1画面に収まります。
+              文言も選択肢も、催しごとに主催者と決めます。画面の中身は見本です。
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="/img/works/board-result.webp" width={1186} height={1400} alt="" />
+            <figcaption>
+              終わったあとに残る1枚。カテゴリ別の件数と、届いた声が並びます。
+              数字も投稿も見本で、実際の集計ではありません。
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <section className="sec on-paper" data-scene="18" aria-labelledby="sb-est">
+        <figure className="shot--band pg__full">
+          <img src="/img/works/board-admin.webp" width={1200} height={836} alt="" />
+          <figcaption>
+            主催者の画面。ボードを作って、参加・モニター・結果の各画面を開きます。
+          </figcaption>
+        </figure>
         <div className="pg__say">
           <p className="mono">Estimate</p>
           <h2 id="sb-est" className="sec__h">概算を出す</h2>
