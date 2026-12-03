@@ -10,7 +10,7 @@ import AskLine from "./AskLine";
 
 export default function Contact({ scene = "10" }: { scene?: string }) {
   return (
-    <section id="say" className="sec contact" data-scene={scene} aria-labelledby="contact-h">
+    <section id="say" className="sec contact on-brand" data-scene={scene} aria-labelledby="contact-h">
       <div className="contact__say">
         <p className="mono contact__label">Contact</p>
         <h2 id="contact-h" className="contact__h">

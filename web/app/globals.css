@@ -127,13 +127,17 @@ a:focus-visible,button:focus-visible{
 .hdr[data-pinned="true"][data-open="true"]{
   background:var(--page-ground, var(--dark));
 }
-/* ブランド色の面に乗ったときのヘッダー用。.contact を流用すると
-   章のレイアウト（padding や grid）まで付いてくるので、トークンだけ別に持つ。
-   白の 94% にしているのは、ブランド色の上で 4.5:1 を保つため
-   （78% だと 3.79:1 で割る）。 */
+/* ブランド色の面。ヘッダーがこの面に乗ったときと、Contact の節の両方が使う。
+   以前は Contact が .contact の中で同じトークンを別に書いていて、
+   --ink-quiet だけ書き漏らし、濃色の面の #A7B2C5 が降りて 2.37:1 になっていた。
+   同じ色の面を2通りに書くと、片方だけ直す事故が起きる。ここ1か所にする。
+   .contact は余白と並びだけを持ち、色はこの class から取る。 */
 .on-brand{
   --ground:var(--brand); --ink:var(--white); --ink-strong:var(--white);
-  --ink-quiet:color-mix(in srgb, var(--white) 94%, transparent);
+  /* 控えめな字も白のまま。94% でも 4.62:1 で通るが、この面に出るのは
+     「押すとメールソフトが開きます」のような、押す前に読んでほしい字なので、
+     色を落とさず大きさで差を付ける（白なら 5.06:1）。 */
+  --ink-quiet:var(--white);
   --accent-ink:var(--white);
   --rule:color-mix(in srgb, var(--white) 34%, transparent);
 }
@@ -748,15 +752,10 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 }
 
 /* ══════════ 10 CONTACT — ブランド色の面 ══════════ */
+/* 色は .on-brand が持つ（Contact.tsx が両方の class を付ける）。
+   ここは余白だけ。色をここにも書くと、また2か所になる。 */
 .contact{
-  background:var(--brand); color:var(--white);
-  --ink:var(--white); --ink-strong:var(--white);
-  /* --ink-quiet も上書きする。書かないと、ひとつ上の面（紺や濃色）の
-     #A7B2C5 がそのまま降りてきて、ブランド色の上で 2.37:1 になる。
-     この面に出る控えめな字は、下の「押すとメールソフトが開きます」のように
-     押す前に読んでほしいものなので、白のまま小さくして差を付ける（5.06:1）。 */
-  --ink-quiet:var(--white);
-  --rule:color-mix(in srgb, var(--white) 34%, transparent);
+  background:var(--ground); color:var(--ink);
   padding-block:clamp(6rem,16vh,12rem);
 }
 .contact__say{ grid-column:1 / span 8 }
@@ -771,10 +770,6 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 }
 .contact__acts{ display:flex; flex-wrap:wrap; align-items:center; gap:1.4rem 2rem;
   margin-top:clamp(2.2rem,5vh,3.2rem) }
-.btn--on-brand{
-  background:var(--white); color:var(--dark); border-color:var(--white);
-}
-.btn--on-brand:hover{ background:var(--dark); color:var(--white); border-color:var(--dark) }
 .contact__mail{
   font-size:var(--t-1); text-decoration:none;
   border-bottom:1px solid color-mix(in srgb, var(--white) 50%, transparent);
