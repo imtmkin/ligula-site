@@ -91,7 +91,7 @@ export default function ServiceWebPage() {
       <Header />
 
       <section className="sec lede on-dark sec--open" data-scene="15" aria-labelledby="sw-h">
-        <p className="mono">Web Operations</p>
+        <p className="mono">Web Build &amp; Operations</p>
         <h1 id="sw-h" className="sec__h lede__h">
           ホームページから、<br />次の事業をつくる。
         </h1>
