@@ -392,6 +392,13 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
   font-size:var(--t-3); font-weight:500; line-height:1.38;
   color:var(--ink-strong);
 }
+/* **見出しを格子の1列に落とさない。**`.sec` は12列の格子なので、
+   grid-column を持たない子は1列ぶん（1440 で約 86px）に押し込まれる。
+   見出しの字は約 40px あるので、1行1文字の縦書きになる。
+   2026-12-05、「引き受けている仕事」がそうなっていた（今井さんの指摘）。
+   節ごとに書き足すと、また書き忘れる。既定を幅いっぱいにしておく。
+   狭くしたい節は、あとから自分で上書きする（.svc__why-say など）。 */
+.sec > .sec__h{ grid-column:1 / -1 }
 .sec__lead{
   margin-top:1.6rem;
   max-width:46ch; line-height:2.05;
