@@ -1366,6 +1366,9 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   vector-effect:non-scaling-stroke; stroke-linecap:square;
 }
 .fig__accent{ fill:var(--brand); stroke:none }
+/* 画面の図で使う塗りの塊。見出しの帯、写真の枠、サムネイル。
+   線で囲むと「箱」に見えるので、面で置く。地に溶ける濃さにする。 */
+.fig__fill{ fill:color-mix(in srgb, currentColor 16%, transparent); stroke:none }
 /* 差し色を「線」で当てるとき。.fig__accent は塗りしか持たないので、
    折れ線に当てると形が潰れる。構造の線より1段太くして前に出す。 */
 .fig__trace{
