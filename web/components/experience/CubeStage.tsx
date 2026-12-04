@@ -29,7 +29,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import {
-  buildModularCube, applyPartial, commit, outwardSlot,
+  buildModularCube, applyPartial, commit, outwardSlot, uprightTurns,
   type Move, type CubeScene,
 } from "@/lib/modularCube";
 import { PIECE_WORKS } from "@/content/copy/cube";
@@ -159,6 +159,11 @@ export default function CubeStage() {
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
           const slot = outwardSlot(p, Y);
+          /* 立てて貼る。ピースは commit を重ねて向きが入れ替わっているので、
+             そのまま貼ると9枚のうち何枚かが90度寝る（実測で確認した）。
+             PROJECTS の面を見るときの全体の向きで測って、直角の数だけ回す。 */
+          tex.center.set(0.5, 0.5);
+          tex.rotation = (uprightTurns(p, slot, STOPS[6].quat) * Math.PI) / 2;
           const m = p.mats[slot];
           m.map = tex;
           m.color.set(0xffffff);

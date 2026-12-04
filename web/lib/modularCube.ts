@@ -259,6 +259,28 @@ const FACE_SLOT: ReadonlyArray<{ n: THREE.Vector3; slot: number }> = [
   { n: new THREE.Vector3(0, 0, -1), slot: 5 },
 ];
 
+/* 面の「上」。箱の UV の決まりで、札の上がどちらを向くかは面ごとに違う。
+   ±Y の面だけ Z 方向、ほかの4面は +Y 方向。
+   これを知らずに貼ると、9枚のうち何枚かが90度寝る。 */
+const FACE_UP: ReadonlyArray<THREE.Vector3> = [
+  new THREE.Vector3(0, 1, 0),   /* +X */
+  new THREE.Vector3(0, 1, 0),   /* -X */
+  new THREE.Vector3(0, 0, -1),  /* +Y */
+  new THREE.Vector3(0, 0, 1),   /* -Y */
+  new THREE.Vector3(0, 1, 0),   /* +Z */
+  new THREE.Vector3(0, 1, 0),   /* -Z */
+];
+
+/** その面の札を立てて見せるのに要る直角の数。`view` は見るときの全体の向き。 */
+export function uprightTurns(p: Piece, slot: number, view: THREE.Quaternion): number {
+  const up = FACE_UP[slot].clone()
+    .applyQuaternion(p.baseQuat)
+    .applyQuaternion(view);
+  /* 画面の上（+Y）からどれだけ傾いているか。すべて直角なので丸めて整数にする。 */
+  const a = Math.atan2(up.x, up.y);
+  return ((Math.round(a / (Math.PI / 2)) % 4) + 4) % 4;
+}
+
 /** そのピースで、いま world の `dir` を向いている面の番号を返す。 */
 export function outwardSlot(p: Piece, dir: THREE.Vector3): number {
   let best = 0;
