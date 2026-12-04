@@ -1,3 +1,5 @@
+import ServiceFigure from "@/components/figures/ServiceFigure";
+
 /* SCENE 07 — BUILD / OPERATE / EVOLVE
    価値創造の連続したプロセスとして見せる。独立したサービスの羅列にしない（要件 §4）。
    カードの箱にはしない。1本の罫の上に段階を置き、文字だけで読ませる。
@@ -28,11 +30,14 @@ const STAGES = [
   },
 ];
 
+/* 2026-12-05 今井の指示で、文字だけだった4つの行に図を足した。
+   図はサービスページと同じ部品を使う。同じ事業に別の絵を描くと、
+   どちらが本物か分からなくなるため。 */
 const LINKS = [
-  { label: "ホームページの開設・改修・運営", href: "/service/web/", note: "つくるところから、毎月動かすところまで" },
-  { label: "システム開発", href: "/service/#system", note: "業務に合わせて仕組みをつくる" },
-  { label: "イベント受付代行", href: "/service/event/", note: "受付の設計から当日、報告まで" },
-  { label: "イベントアンケートボード", href: "/service/tarareba-board/", note: "来場者の声をその場で集める" },
+  { label: "ホームページの開設・改修・運営", href: "/service/web/", note: "つくるところから、毎月動かすところまで", fig: "web" as const },
+  { label: "システム開発", href: "/service/#system", note: "業務に合わせて仕組みをつくる", fig: "system" as const },
+  { label: "イベント受付代行", href: "/service/event/", note: "受付の設計から当日、報告まで", fig: "event" as const },
+  { label: "イベントアンケートボード", href: "/service/tarareba-board/", note: "来場者の声をその場で集める", fig: "board" as const },
 ];
 
 export default function Business() {
@@ -85,6 +90,7 @@ export default function Business() {
         {LINKS.map((l) => (
           <li key={l.href}>
             <a href={l.href}>
+              <ServiceFigure of={l.fig} className="biz__fig" />
               <span className="biz__link-label">{l.label}</span>
               <span className="biz__link-note">{l.note}</span>
             </a>

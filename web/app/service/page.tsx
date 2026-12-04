@@ -3,6 +3,7 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
+import ServiceFigure from "@/components/figures/ServiceFigure";
 
 export const metadata: Metadata = {
   title: "サービス",
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
 
 type Work = {
   no: string;
+  /* 右の列に置く図。4つとも components/figures/ServiceFigure.tsx にある。 */
+  fig: "web" | "system" | "event" | "board";
   /** ページ内リンクの行き先。詳細ページが無い行をトップとフッターから指すために使う。 */
   id?: string;
   ja: string;
@@ -35,6 +38,7 @@ type Work = {
 const WORK: ReadonlyArray<Work> = [
   {
     no: "01",
+    fig: "web" as const,
     ja: "ホームページの開設・改修・運営",
     en: "Web Build & Operations",
     lead: "つくるところから、毎月動かすところまで。必要な仕組みは自分たちでつくります。",
@@ -47,6 +51,7 @@ const WORK: ReadonlyArray<Work> = [
   },
   {
     no: "02",
+    fig: "system" as const,
     id: "system",
     ja: "システム開発",
     en: "Software Development",
@@ -61,6 +66,7 @@ const WORK: ReadonlyArray<Work> = [
   },
   {
     no: "03",
+    fig: "event" as const,
     ja: "イベント受付代行",
     en: "Event Operations",
     lead: "受付の流れを設計して、当日は現地に立ちます。",
@@ -73,6 +79,7 @@ const WORK: ReadonlyArray<Work> = [
   },
   {
     no: "04",
+    fig: "board" as const,
     ja: "イベントアンケートボード",
     en: "Tarareba Board",
     lead: "来場者の声を、その場で集めます。道具の名前は「たらればボード」です。",
@@ -120,9 +127,12 @@ export default function ServicePage() {
                   </a>
                 ) : null}
               </div>
-              <ul className="svc__does">
-                {w.does.map((d) => <li key={d}>{d}</li>)}
-              </ul>
+              <div className="svc__side">
+                <ServiceFigure of={w.fig} />
+                <ul className="svc__does">
+                  {w.does.map((d) => <li key={d}>{d}</li>)}
+                </ul>
+              </div>
             </li>
           ))}
         </ol>

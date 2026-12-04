@@ -4,13 +4,13 @@
 
    ── トンマナ（これが全部の決まり）──────────────────────
    1. 枠は 400×240 でそろえる。どの図も同じ大きさ・同じ余白。
-   2. 線は1本の太さだけ（1.5）。vector-effect で拡大しても太さが変わらない。
+   2. 線は1本の太さだけ（1.5）。vector-effect で、どの大きさに置いても太さが変わらない。
    3. 角丸なし、影なし、グラデーションなし、斜めの立体なし。
       背景の3Dキューブが斜めの立体なので、図は平らな正面図にして役割を分ける。
-   4. 色は2つだけ。構造の線は currentColor（地に応じて変わる文字色）、
-      差し色は var(--accent-ink) を1か所にだけ置く。ブランド色をベタで広く塗らない。
+   4. 色は2つだけ。構造の線は地に応じた文字色、差し色は
+      「その図がいちばん言いたい1つのこと」にだけ当てる。塗りを広く敷かない。
    5. 構図は左から右へ流れる。入口が左、出口が右。
-   6. アイコンにしない。その事業の「仕組み」を描く。
+   6. アイコンにしない。その事業の仕組みを描く。
       何が入って、途中で何が起きて、何が出るか。
 
    生成画像は使っていない。要件 v2.0 §7 で「実績と誤認させる生成画像」が禁止なので、
@@ -18,31 +18,34 @@
 
    02 の穴の列は、会社概要の「紋紙（織る順番を穴で記した紙）」と同じ考えから来ている。
    ただし 2026-12-03 に型紙・穿孔機・紋紙の写真は全廃したので、写真には戻していないし、
-   公開ページの本文にも「紋紙」とは書かない。図の中の形としてだけ残している。 */
+   公開ページの本文にも「紋紙」とは書かない。図の中の形としてだけ残している。
 
-type Props = { of: "web" | "system" | "event" | "board"; className?: string };
+   色の指定は globals.css の「事業の図」の節にある。ここでは形だけを決める。 */
+
+type Kind = "web" | "system" | "event" | "board";
+type Props = { of: Kind; className?: string };
 
 const BOX = { viewBox: "0 0 400 240", xmlns: "http://www.w3.org/2000/svg" } as const;
 
 /* 01 ホームページの開設・改修・運営
-   毎月、同じ面が差し替わる。追う数字はひとつだけで、それが伸びていく。 */
+   毎月、同じ版面が差し替わる。追う数字はひとつだけで、それが月ごとに伸びていく。
+   差し色＝伸びていく数字。 */
 function Web() {
   const months = [0, 1, 2, 3];
   return (
     <svg {...BOX} className="fig" aria-hidden="true">
       <g className="fig__line">
         {months.map((m) => (
-          <rect key={m} x={28 + m * 92} y={34} width={68} height={150} />
+          <rect key={m} x={30 + m * 92} y={36} width={68} height={148} />
         ))}
-        {/* 版面の下の地面。4か月が同じ土台に乗っていることを示す */}
-        <path d="M20 200 H380" />
+        <path d="M18 200 H382" />
       </g>
-      <g className="fig__fill">
-        {/* 追う数字。ひと月にひとつだけ、だんだん伸びる */}
+      <g className="fig__accent">
         {months.map((m) => {
-          const h = 26 + m * 34;
-          return <rect key={m} x={46} y={0} width={32} height={h}
-                       transform={`translate(${m * 92} ${184 - h})`} />;
+          const h = 24 + m * 34;
+          return (
+            <rect key={m} x={48 + m * 92} y={184 - h} width={32} height={h} />
+          );
         })}
       </g>
     </svg>
@@ -51,35 +54,30 @@ function Web() {
 
 /* 02 システム開発
    業務の流れを、手で持つところと機械に渡すところに分ける。
-   上は等間隔の穴（機械が読む）、下は不揃いな短い棒（人がやる）。最後にまた1本に戻る。 */
+   上の枝は等間隔の穴（機械が読む順番）、下の枝は不揃いな短い棒（人がやること）。
+   最後にまた1本に戻る。差し色＝機械に渡した最初のひと手。 */
 function System() {
   const holes = [0, 1, 2, 3, 4, 5, 6];
-  const hands = [0, 18, 46, 60];
+  const hands = [0, 22, 54, 70];
   return (
     <svg {...BOX} className="fig" aria-hidden="true">
       <g className="fig__line">
-        {/* 入口の1本 */}
-        <path d="M18 120 H110" />
-        {/* 分岐 */}
-        <path d="M110 120 C140 120 140 74 170 74 H250" />
-        <path d="M110 120 C140 120 140 166 170 166 H250" />
-        {/* 合流して出口の1本 */}
-        <path d="M250 74 C280 74 280 120 310 120 H382" />
-        <path d="M250 166 C280 166 280 120 310 120" />
-        {/* 下の枝＝人の手。不揃いな間隔の短い棒 */}
+        <path d="M18 120 H102" />
+        <path d="M102 120 C140 120 140 54 178 54 H250" />
+        <path d="M102 120 C140 120 140 186 178 186 H250" />
+        <path d="M250 54 C288 54 288 120 326 120 H382" />
+        <path d="M250 186 C288 186 288 120 326 120" />
         {hands.map((d) => (
-          <path key={d} d={`M${182 + d} 154 V178`} />
+          <path key={d} d={`M${188 + d} 186 V216`} />
         ))}
       </g>
-      <g className="fig__line fig__hole">
-        {/* 上の枝＝機械が読む穴。等間隔 */}
+      <g className="fig__punch">
         {holes.map((i) => (
-          <circle key={i} cx={182 + i * 11} cy={74} r={3.5} />
+          <circle key={i} cx={188 + i * 13} cy={54} r={5} />
         ))}
       </g>
-      <g className="fig__fill">
-        {/* 1か所だけ差し色。ここが「機械に渡した」最初の1手 */}
-        <circle cx={182} cy={74} r={3.5} />
+      <g className="fig__accent">
+        <circle cx={188} cy={54} r={5} />
       </g>
     </svg>
   );
@@ -87,73 +85,78 @@ function System() {
 
 /* 03 イベント受付代行
    ばらばらに来た人が、ひとつの受付を通って、並んだ状態で出ていく。
-   設計するのは、この真ん中の1本。 */
+   設計して当日立つのは、この真ん中の1本。差し色＝受付の台。 */
 function Event() {
-  const loose: Array<[number, number]> = [
-    [26, 52], [58, 96], [22, 140], [66, 176], [44, 28],
-    [86, 58], [92, 134], [60, 198], [104, 96],
+  const loose: ReadonlyArray<readonly [number, number]> = [
+    [28, 54], [62, 98], [24, 142], [70, 178], [46, 26],
+    [92, 60], [98, 136], [64, 206], [112, 98],
   ];
   const tidy: Array<[number, number]> = [];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) tidy.push([282 + c * 34, 74 + r * 44]);
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) tidy.push([288 + c * 34, 76 + r * 44]);
+  }
   return (
     <svg {...BOX} className="fig" aria-hidden="true">
       <g className="fig__line">
         {loose.map(([x, y]) => <circle key={`l${x}-${y}`} cx={x} cy={y} r={5} />)}
         {tidy.map(([x, y]) => <circle key={`t${x}-${y}`} cx={x} cy={y} r={5} />)}
-        {/* 受付。縦の2本が導線の壁 */}
-        <path d="M168 18 V222" />
-        <path d="M208 18 V222" />
-        {/* 通り抜ける1本 */}
-        <path d="M120 120 H168" />
-        <path d="M208 120 H262" />
+        <path d="M168 20 V220" />
+        <path d="M212 20 V220" />
+        <path d="M128 120 H168" />
+        <path d="M212 120 H258" />
       </g>
-      <g className="fig__fill">
-        {/* 受付の台。ここに人が立つ */}
-        <rect x={168} y={108} width={40} height={24} />
+      <g className="fig__accent">
+        <rect x={168} y={108} width={44} height={24} />
       </g>
     </svg>
   );
 }
 
 /* 04 イベントアンケートボード
-   会場に置いた小さな印から声が集まって、1枚の面に積もる。
-   左の格子はQRコードそのものではなく、印を表す図。 */
+   会場に置いた小さな印から声が集まって、会場のモニターに積もる。
+   左の格子はQRコードそのものではなく、印を表す図。
+   差し色＝たったいま届いて、いちばん上に乗った2本。 */
 function Board() {
   const mark: Array<[number, number]> = [];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-    if ((r + c) % 2 === 0) mark.push([30 + c * 20, 150 + r * 20]);
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      if ((r + c) % 2 === 0) mark.push([32 + c * 20, 150 + r * 20]);
+    }
   }
   const voices = [0, 1, 2, 3, 4];
-  const stack = [0, 1, 2, 3, 4, 5];
+  const stack = [0, 1, 2, 3];
   return (
     <svg {...BOX} className="fig" aria-hidden="true">
       <g className="fig__line">
-        <rect x={24} y={144} width={66} height={66} />
-        {/* 集まっていく声。細い線が右上の面へ向かう */}
+        <rect x={26} y={144} width={66} height={66} />
         {voices.map((i) => (
-          <path key={i} d={`M96 ${176 - i * 6} C160 ${150 - i * 20} 180 ${120 - i * 16} 232 ${150 - i * 24}`} />
+          <path
+            key={i}
+            d={`M98 ${178 - i * 7} C160 ${152 - i * 18} 184 ${124 - i * 14} 234 ${146 - i * 22}`}
+          />
         ))}
-        {/* 会場のモニター */}
-        <rect x={232} y={30} width={146} height={148} />
-        <path d="M274 178 V206 H336 V178" />
+        <rect x={234} y={30} width={144} height={148} />
+        <path d="M276 178 V206 H336 V178" />
       </g>
-      <g className="fig__line fig__row">
-        {/* 積もった声。下から溜まっていく */}
-        {stack.map((i) => (
-          <path key={i} d={`M248 ${164 - i * 20} H${362 - (i % 2) * 26}`} />
-        ))}
-      </g>
-      <g className="fig__fill">
-        {/* 届いたばかりの2本だけ差し色 */}
-        <rect x={248} y={42} width={88} height={5} />
-        <rect x={248} y={62} width={114} height={5} />
+      <g className="fig__punch">
         {mark.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width={20} height={20} />)}
+      </g>
+      <g className="fig__row">
+        {stack.map((i) => (
+          <path key={i} d={`M250 ${162 - i * 20} H${362 - (i % 2) * 28}`} />
+        ))}
+      </g>
+      <g className="fig__accent">
+        <rect x={250} y={78} width={86} height={5} />
+        <rect x={250} y={58} width={112} height={5} />
       </g>
     </svg>
   );
 }
 
-const FIGS = { web: Web, system: System, event: Event, board: Board } as const;
+const FIGS: Record<Kind, () => React.JSX.Element> = {
+  web: Web, system: System, event: Event, board: Board,
+};
 
 export default function ServiceFigure({ of, className }: Props) {
   const F = FIGS[of];

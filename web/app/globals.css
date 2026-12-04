@@ -743,6 +743,17 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
   border-top:1px solid var(--rule); text-decoration:none;
   transition:border-color .25s var(--ease-out);
 }
+/* 2026-12-05 リンクに事業の図を足した。文字だけの行だったので。
+   罫のすぐ下に図、その下に名前。4つが同じ高さでそろう。
+   こちらは枠を付けない。4つ並ぶと枠が4つ並んで、箱のカードに見えてしまうため
+   （要件 §7 でカードの羅列にしないことになっている）。 */
+.biz__fig{ margin-bottom:.9rem }
+/* トップの事業欄は背景の3Dキューブが透けて見える節（.sec--open）の中にある。
+   控えめな --ink-quiet のままだと、キューブの明るい面の上で線が消えた
+   （2026-12-05 実測）。ここだけ本文と同じ明るさにする。 */
+.biz__fig .fig{ color:var(--ink) }
+.biz__links a:hover .fig{ color:var(--ink-strong) }
+.fig{ transition:color .25s var(--ease-out) }
 .biz__links a:hover{ border-color:var(--brand) }
 .biz__link-label{ font-size:var(--t-1); color:var(--ink-strong) }
 .biz__link-note{ font-size:var(--t--1); color:var(--ink-quiet) }
@@ -1146,8 +1157,10 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 /* ── サービス ────────────────────────────── */
 .svc__rows{ grid-column:1 / -1; list-style:none; padding:0; margin:0;
   border-top:1px solid var(--rule) }
+/* 2026-12-05 右の列に事業の図を置いたので 13rem では狭い。18rem に広げる。
+   本文は max-width:50ch で止まっているので、こちらを広げても行長は変わらない。 */
 .svc__row{
-  display:grid; grid-template-columns:4rem minmax(0,1fr) 13rem;
+  display:grid; grid-template-columns:4rem minmax(0,1fr) minmax(0,18rem);
   gap:0 var(--col-gap);
   padding-block:clamp(2.4rem,6vh,4rem);
   border-bottom:1px solid var(--rule);
@@ -1162,6 +1175,15 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .svc__link{ display:inline-block; margin-top:1.6rem; color:var(--accent-ink);
   text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:.15em }
 .svc__link:hover{ color:var(--ink-strong) }
+/* 図と「やること」をまとめる右の列 */
+.svc__side{ display:grid; gap:1.6rem; align-content:start }
+/* 図を細い枠に収める。このサイトは画面写真にも同じ細枠を当てていて、
+   「ここからここまでが1枚の図」を示す既存の作法がある。
+   枠が無いと線だけが宙に浮いて、余白との境目が読めなかった（2026-12-05 実測）。 */
+.svc__side .figbox{
+  border:1px solid var(--rule); padding:1.1rem 1rem;
+  background:color-mix(in srgb, var(--ink) 4%, transparent);
+}
 .svc__does{ list-style:none; margin:0; display:grid; gap:.55rem;
   align-content:start; font-size:var(--t--1); color:var(--ink-quiet);
   /* 本文との間が空きすぎるので、罫でつなぐ */
@@ -1202,6 +1224,35 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .tl__row p{ max-width:60ch }
 .wk__more{ grid-column:1 / -1; margin-top:2rem; font-size:var(--t--1) }
 .wk__more a{ color:var(--accent-ink) }
+
+/* ── 事業の図 ────────────────────────────
+   2026-12-05 今井の指示「事業内容のところも全部イラストを入れて欲しい。
+   文字だけだと味気ない。トンマナは合わせて」。
+   形は components/figures/ServiceFigure.tsx、色はここで決める。
+
+   構造の線は地に応じた文字色の控えめなほう。差し色は図ごとに1か所だけ。
+   面・罫はブランド色そのものを使う（文字のときだけ明るくする）という
+   既存の決まりに合わせてあるので、暗い地でも紙の地でも同じ強さで出る。 */
+.figbox{ display:block }
+.fig{ display:block; width:100%; height:auto; color:var(--ink-quiet) }
+
+/* 線の太さは2。非スケールにしてあるので、288px の枠でも 180px の枠でも同じ太さで出る。
+   1.5 で描いたら細すぎて「文字だけと変わらない」見え方になった（2026-12-05 に実測）。 */
+.fig__line{
+  fill:none; stroke:currentColor; stroke-width:2;
+  vector-effect:non-scaling-stroke; stroke-linecap:square;
+}
+/* 穴。地の色で抜くので、線の上に開いているように見える */
+.fig__punch{
+  fill:var(--ground); stroke:currentColor; stroke-width:2;
+  vector-effect:non-scaling-stroke;
+}
+/* 積もった行。構造より一段弱くして、差し色の2本を立てる */
+.fig__row{
+  fill:none; stroke:var(--rule); stroke-width:2;
+  vector-effect:non-scaling-stroke; stroke-linecap:square;
+}
+.fig__accent{ fill:var(--brand); stroke:none }
 
 /* ── ワークスの一覧（格子） ─────────────────
    2026-12-04 今井の指示で、/works/ の「自社でつくったもの」を年表から格子にした。
@@ -1343,7 +1394,10 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   .lede{ padding-block:clamp(7.5rem,18vh,10rem) clamp(3rem,7vh,5rem) }
   .lede__h{ text-wrap:balance }
   .svc__row{ grid-template-columns:3rem minmax(0,1fr) }
-  .svc__does{ grid-column:2; margin-top:1.8rem; border-left:0; padding-left:0 }
+  .svc__side{ grid-column:2; margin-top:1.8rem }
+  .svc__does{ border-left:0; padding-left:0 }
+  /* 図は本文の下で全幅になると大きすぎる。半分に抑える */
+  .svc__side .figbox{ max-width:22rem }
   .tl__row{ grid-template-columns:1fr; gap:.5rem }
   /* 下層ページの共通部品。狭い画面では1列に落とす */
   .pg__say, .pg__body{ grid-column:1 / -1 }
