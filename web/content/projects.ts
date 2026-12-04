@@ -58,7 +58,10 @@ const ALL: readonly Project[] = [
     tags: ["ホームページ改修"],
     status: "続いている",
     summary: "京都府長岡京市の眼科。ホームページの改修を引き受けました。",
-    thumbnail: { src: "/img/works/hotta-top.webp", w: 800, h: 537 },
+    /* 画面の写しは 2026-12-05 に外した。今井さんの「消す」による。
+       **社名と、改修を引き受けた事実、リンクは掲載可。**写しだけが許可前だった。
+       画像は docs/pending-assets/hotta-top.webp。許可が下りたら thumbnail を戻す。
+       そのときは maimai_os/ligula/web/publication-control.md の行も直す。 */
     href: "https://www.hottaganka.com/",
     featured: true,
     approved: true,
