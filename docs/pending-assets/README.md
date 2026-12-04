@@ -6,7 +6,7 @@
 | ファイル | 中身 | いつ外したか | 戻す条件 |
 | --- | --- | --- | --- |
 | `n-match.webp` | N-Match の画面（入居者一覧と手元の画面） | 2026-12-05 | 今井さんが掲載の許可を取ったら。`web/content/projects.ts` の `n-match` を `approved: true` にして、この画像を `web/public/img/works/` に戻し、`thumbnail` を書く |
-| `hotta-top.webp` | ほった眼科のホームページ（先方の公開ページの写し） | 2026-12-05 | **先方に一言入れて可否をもらったら。**`web/public/img/works/` に戻して `web/content/projects.ts` の `hotta` に `thumbnail: { src: "/img/works/hotta-top.webp", w: 800, h: 537 }` を書く。**社名・改修を引き受けた事実・リンクは掲載可。**外したのは写しだけ |
+| `hotta-top.webp` | ほった眼科のホームページ（先方の公開ページの写し） | 2026-12-05 | **いまのところ戻さない。**写しの可否を確かめる前に、**案件ごと出さない判断になった**（今井さん「結構前の案件で、クオリティもそこそこ」）。気が変わったら `web/content/projects.ts` の `hotta` を `approved: true` にして、この画像を `web/public/img/works/` に戻し `thumbnail` を書く |
 
 **戻す先は `web/content/projects.ts` の1か所だけ。**トップのキューブも実績ページも
 そこを読んでいるので、片方だけ戻ることはない。

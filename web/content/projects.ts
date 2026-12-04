@@ -45,12 +45,19 @@ export type Project = {
   href?: string;
   /** トップのキューブに乗せるか（指示書 §7.04 の目安は3〜6件） */
   featured: boolean;
-  /** 掲載の許可。偽のものは公開データから外す */
+  /** 公開してよいか。**許可が無いものと、今井さんが出さないと決めたものは偽。**
+      偽のものは公開データから外す（CSS で隠さない。要件 §9.7） */
   approved: boolean;
 };
 
 /* 並び順がそのまま一覧の順になる。動いているものから先に置く。 */
 const ALL: readonly Project[] = [
+  /* ほった眼科は 2026-12-05 に公開データから外した。
+     **理由は許可ではなく今井さんの判断。**「結構前の案件で、クオリティもそこそこだから
+     出さなくてよい」。先に画面の写しだけを下げたが、そのあと案件ごと取り下げになった。
+     行は消さない。戻すときの材料（社名・リンク・区分）がここにしか無いため。
+     戻すなら `approved: true` に。画像は docs/pending-assets/hotta-top.webp。
+     そのときは maimai_os/ligula/web/publication-control.md の行も直す。 */
   {
     id: "hotta",
     title: "ほった眼科",
@@ -58,13 +65,9 @@ const ALL: readonly Project[] = [
     tags: ["ホームページ改修"],
     status: "続いている",
     summary: "京都府長岡京市の眼科。ホームページの改修を引き受けました。",
-    /* 画面の写しは 2026-12-05 に外した。今井さんの「消す」による。
-       **社名と、改修を引き受けた事実、リンクは掲載可。**写しだけが許可前だった。
-       画像は docs/pending-assets/hotta-top.webp。許可が下りたら thumbnail を戻す。
-       そのときは maimai_os/ligula/web/publication-control.md の行も直す。 */
     href: "https://www.hottaganka.com/",
     featured: true,
-    approved: true,
+    approved: false,
   },
   {
     id: "yume",
