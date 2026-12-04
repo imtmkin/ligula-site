@@ -30,7 +30,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import {
   buildModularCube, applyPartial, commit, outwardSlot, uprightTurns,
-  type Move, type CubeScene,
+  type Move, type CubeScene, type Piece,
 } from "@/lib/modularCube";
 import { PIECE_WORKS } from "@/content/copy/cube";
 
@@ -165,6 +165,8 @@ export default function CubeStage() {
     type Stuck = {
       mesh: THREE.Mesh;
       m: THREE.MeshPhysicalMaterial;
+      piece: Piece;
+      slot: number;
       src: string;
       tex: THREE.Texture | null;        /* まだ届いていなければ null */
       want: 0 | 1;
@@ -194,6 +196,18 @@ export default function CubeStage() {
 
     /* 毎フレーム、混ざり具合を行き先へ寄せる。
        消え切ったものは材質を元に戻して捨てる。 */
+    /* 札を立て直す。**毎フレーム測る。**
+       貼った時点の向きを覚えておくと、そのあと層が回ったぶんだけずれる。
+       ピースは commit のたびに向きが入れ替わるので、覚えた値はすぐ古くなる。
+       直角単位に丸めるので、回っている間も札がくるくる回ることはない。 */
+    const upright = (view: THREE.Quaternion) => {
+      for (const r of stuck) {
+        if (!r.tex || r.k <= 0) continue;
+        const t = (uprightTurns(r.piece, r.slot, view) * Math.PI) / 2;
+        if (r.tex.rotation !== t) r.tex.rotation = t;
+      }
+    };
+
     const fade = (dt: number) => {
       if (!stuck.length) return;
       const step = still.matches ? 1 : dt / FADE_MS;
@@ -255,7 +269,7 @@ export default function CubeStage() {
            1つの材質に2つの札が乗らないよう、記録は材質ごとに1つに保つ。 */
         const again = stuck.find((r) => r.m === m);
         const rec: Stuck = again ?? {
-          mesh: p.mesh, m, src: w.src, tex: null, want: 1, k: 0,
+          mesh: p.mesh, m, piece: p, slot, src: w.src, tex: null, want: 1, k: 0,
           base: { color: m.color.getHex(), rough: m.roughness, metal: m.metalness },
         };
         rec.want = 1;
@@ -265,10 +279,18 @@ export default function CubeStage() {
         /* 立てて貼る。ピースは commit を重ねて向きが入れ替わっているので、
            そのまま貼ると9枚のうち何枚かが90度寝る（実測で確認した）。
            PROJECTS の面を見るときの全体の向きで測って、直角の数だけ回す。 */
-        const turns = uprightTurns(p, slot, STOPS[6].quat);
         const ready = (tex: THREE.Texture) => {
           tex.center.set(0.5, 0.5);
-          tex.rotation = (turns * Math.PI) / 2;
+          /* **真ん中を正方形に切り出す。**ピースの面は正方形だが、元の画像は
+             横長も縦長もある（比 1.44〜1.78）。そのまま貼ると、画像ごとに
+             違う潰れ方をして縦横がばらばらに見える（今井さんの指摘）。
+             `repeat` は回す前の画像の軸にかかるので、回転の向きによらず
+             同じ式でよい。面が正方形だから、切り出す形も回転で変わらない。 */
+          const img = tex.image as { width?: number; height?: number } | undefined;
+          if (img?.width && img.height) {
+            const a = img.width / img.height;
+            tex.repeat.set(a > 1 ? 1 / a : 1, a < 1 ? a : 1);
+          }
           rec.tex = tex;
           p.mesh.userData.work = w.name;  /* 押したときに使う */
           /* 行き先。実績ごとの単独ページは無いので、一覧の中のその1枚まで降りる。
@@ -351,6 +373,7 @@ export default function CubeStage() {
       if (idx >= 3) warm();
       if (idx === 5 || idx === 6) stick(done); else unstick();
       fade(now - last);
+      upright(group.quaternion);
       last = now;
 
       /* 押されたピースが手前へ出て、画面いっぱいになったら移る */
