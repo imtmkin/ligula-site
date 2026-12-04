@@ -116,6 +116,10 @@ function seatRank(p: Piece): number {
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t: number) => t * t * (3 - 2 * t);
 
+/** 節のうち、キューブを止めておく割合。残りで次の停留所まで動かす。
+    0 にすると節いっぱいで回り、真ん中で層が 45°ねじれる（＝崩れて見える）。 */
+const HOLD = 0.5;
+
 /* 地の色はここでは触らない。GroundWatch が持っている。
    WebGL が無い端末やタブが裏にあるときも色が変わるようにするため。 */
 
@@ -384,14 +388,26 @@ export default function CubeStage() {
       while (done < idx && done < MOVES.length) { commit(pieces, MOVES[done]); done++; }
       while (done > idx) { done--; commit(pieces, MOVES[done], true); }
 
+      /* ── 止まっている時間をつくる ───────────────────────
+         前は節いっぱい（p の 0→1）を使って層を回していた。そうすると
+         **節の真ん中、ちょうど文章を読む位置で、層が 45°ねじれて止まる。**
+         キューブが崩れたまま置いてあるように見えた（2026-12-05 今井さんの指摘）。
+
+         節に入ったところで止めておき、**次の節に近づいてから動かす。**
+         読んでいる間は揃ったキューブ、スクロールし始めると回る、という順になる。
+         継ぎ目は合っている: p→1 で t→1（90°）になった直後に commit が
+         その 90°を焼き込み、次の手が t=0 から始まる。 */
+      const t = ease(clamp01((p - HOLD) / (1 - HOLD)));
+
       /* いま回っている層 */
       const move = MOVES[idx] ?? null;
-      applyPartial(pieces, still.matches ? null : move, (p * Math.PI) / 2);
+      applyPartial(pieces, still.matches ? null : move, (t * Math.PI) / 2);
 
-      /* 全体の向き・位置・大きさ */
+      /* 全体の向き・位置・大きさ。層と同じ t で動かす。
+         別々の進み方にすると、層が揃ったあとも全体が回り続けて落ち着かない。 */
       const a = STOPS[Math.min(idx, STOPS.length - 1)];
       const b = STOPS[Math.min(idx + 1, STOPS.length - 1)];
-      const f = still.matches ? (p > 0.5 ? 1 : 0) : ease(p);
+      const f = still.matches ? (p > 0.5 ? 1 : 0) : t;
       q.copy(a.quat).slerp(b.quat, f);
       group.quaternion.copy(q);
       const s = a.scale + (b.scale - a.scale) * f;
