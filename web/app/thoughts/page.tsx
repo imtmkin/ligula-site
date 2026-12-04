@@ -7,7 +7,7 @@ import SiteCube from "@/components/experience/SiteCube";
 export const metadata: Metadata = {
   title: "思うこと",
   description:
-    "Webをつくる話から始めて、商売の形が変わるところまで一緒に組む会社です。株式会社Ligulaが、どういう考えで仕事をしているか。",
+    "Webをつくる話から始めて、事業の形が変わるところまで一緒に組む会社です。株式会社Ligulaが、どういう考えで仕事をしているか。",
 };
 
 /* 固有の案件・企業名・現場の具体的な状況は書かない。思想として書く。
@@ -81,7 +81,7 @@ export default function ThoughtsPage() {
           同じピースで、<br />何を組むか。
         </h1>
         <p className="sec__lead">
-          Webをつくる話から始めて、商売の形が変わるところまで一緒に組みます。
+          Webをつくる話から始めて、事業の形が変わるところまで一緒に組みます。
           読んで、合いそうだと思ったら声をかけてください。
         </p>
       </section>
