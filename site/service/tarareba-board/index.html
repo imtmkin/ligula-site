@@ -123,13 +123,13 @@
         <div class="est__num">
         <label><span>来場者数の見込み</span><input type="number" name="guests" value="300" min="0" max="100000" step="50" inputmode="numeric" data-unit="人"><i>人</i></label>
         <label><span>開催日数</span><input type="number" name="days" value="1" min="1" max="14" step="1" inputmode="numeric" data-unit="日"><i>日</i></label>
-        <label><span>会場モニターの台数（主催者ご用意）</span><input type="number" name="monitors" value="1" min="1" max="10" step="1" inputmode="numeric" data-unit="台"><i>台</i></label>
         </div>
         <div class="est__opts">
-        <label class="sw"><input type="checkbox" name="onsite"><span class="sw__box" aria-hidden="true"></span><span class="sw__txt"><b>当日の設置と運用を任せる</b><em>人が現地に入り、設置から撤収までを持ちます</em></span></label>
-        <label class="sw"><input type="checkbox" name="copy"><span class="sw__box" aria-hidden="true"></span><span class="sw__txt"><b>文言と選択肢を作る</b><em>何を聞くかから一緒に決めます</em></span></label>
-        <label class="sw"><input type="checkbox" name="report"><span class="sw__box" aria-hidden="true"></span><span class="sw__txt"><b>事後レポート</b><em>集まった声と投票を1枚にまとめます</em></span></label>
-        <label class="sw"><input type="checkbox" name="exhibitor"><span class="sw__box" aria-hidden="true"></span><span class="sw__txt"><b>出展者に渡す結果ページ</b><em>出展者や協賛先にそのまま渡せる形にします</em></span></label>
+        <p class="note" style="margin:0">プランを選びます（どれか1つ）。</p>
+        <label class="sw"><input type="radio" name="plan" value="self" checked><span class="sw__box" aria-hidden="true"></span><span class="sw__txt"><b>セルフ — 自分で作って、自分で回す</b><em>ボード1つ、14日間。たられば・ファン投票・スナップ写真の全機能と、結果レポートとCSV。設定も当日も主催者さまご自身で。カード決済で、お申し込みのその場から使えます</em></span></label>
+        <label class="sw"><input type="radio" name="plan" value="managed"><span class="sw__box" aria-hidden="true"></span><span class="sw__txt"><b>おまかせ — 打ち合わせから当日まで任せる</b><em>30分の打ち合わせ、問いかけとカテゴリの作成、設定の代行、QRポップのデザイン、当日の見守り、事後の結果レポート</em></span></label>
+        <label class="sw"><input type="radio" name="plan" value="pass"><span class="sw__box" aria-hidden="true"></span><span class="sw__txt"><b>セルフ年間パス — 年に何度でも</b><em>年に2回以上やる主催者さま向け。回数の制限はありません。おまかせへの切り替えはいつでも</em></span></label>
+        <label class="sw"><input type="checkbox" name="onsite"><span class="sw__box" aria-hidden="true"></span><span class="sw__txt"><b>当日の現地運用を足す</b><em>人が会場に入り、設置から撤収までを持ちます。おまかせへの加算です</em></span></label>
         </div>
       </form>
 

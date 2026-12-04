@@ -26,6 +26,14 @@ def sw(name, title, note, on=False):
             % (name, " checked" if on else "", title, note))
 
 
+def pick(name, value, title, note, on=False):
+    """どれか1つを選ぶ行。見た目はスイッチと同じで、中身はラジオ。"""
+    return ('        <label class="sw"><input type="radio" name="%s" value="%s"%s>'
+            '<span class="sw__box" aria-hidden="true"></span>'
+            '<span class="sw__txt"><b>%s</b><em>%s</em></span></label>\n'
+            % (name, value, " checked" if on else "", title, note))
+
+
 def estimator(kind, fields, options):
     return '''
   <section class="est field" id="estimate">
@@ -60,13 +68,20 @@ def estimator(kind, fields, options):
 
 
 # ---------------------------------------------------------------- たらればボード
+# 料金はプラン制（2026-12-04 改定）。金額は site/estimate.js の RATE にだけ置く。
+# ここに数字を書くと二重管理になるので、文言では金額を言わない。
 board_fields = (num("guests", "来場者数の見込み", 300, "人", 0, 100000, 50)
-                + num("days", "開催日数", 1, "日", 1, 14)
-                + num("monitors", "会場モニターの台数（主催者ご用意）", 1, "台", 1, 10))
-board_opts = (sw("onsite", "当日の設置と運用を任せる", "人が現地に入り、設置から撤収までを持ちます")
-              + sw("copy", "文言と選択肢を作る", "何を聞くかから一緒に決めます")
-              + sw("report", "事後レポート", "集まった声と投票を1枚にまとめます")
-              + sw("exhibitor", "出展者に渡す結果ページ", "出展者や協賛先にそのまま渡せる形にします"))
+                + num("days", "開催日数", 1, "日", 1, 14))
+board_opts = ('        <p class="note" style="margin:0">プランを選びます（どれか1つ）。</p>\n'
+              + pick("plan", "self", "セルフ — 自分で作って、自分で回す",
+                   "ボード1つ、14日間。たられば・ファン投票・スナップ写真の全機能と、結果レポートとCSV。"
+                   "設定も当日も主催者さまご自身で。カード決済で、お申し込みのその場から使えます", True)
+              + pick("plan", "managed", "おまかせ — 打ち合わせから当日まで任せる",
+                     "30分の打ち合わせ、問いかけとカテゴリの作成、設定の代行、QRポップのデザイン、"
+                     "当日の見守り、事後の結果レポート")
+              + pick("plan", "pass", "セルフ年間パス — 年に何度でも",
+                     "年に2回以上やる主催者さま向け。回数の制限はありません。おまかせへの切り替えはいつでも")
+              + sw("onsite", "当日の現地運用を足す", "人が会場に入り、設置から撤収までを持ちます。おまかせへの加算です"))
 
 board = HEAD.format(
     path="/service/tarareba-board/",

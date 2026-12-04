@@ -1,22 +1,26 @@
 /* 概算見積り — たらればボード / イベント受付
    単価はすべてここに集めてある。変えるときはこの RATE だけを触る。
-   単価は 2026-11-08 に確定（正本は maimai_os/ligula/pricing.md）。片方だけ直すとずれる。 */
+   正本は maimai_os/ligula/pricing.md。片方だけ直すとずれる。
+
+   たらればボードは 2026-12-04 にプラン制へ作り直した（今井）。
+   積み上げ式（基本料＋規模加算＋レポート）は廃止。
+   考え方: ソフトだけなら原価はほぼゼロで、人が動く分が原価。
+   だから自分で回す「セルフ」を安く切り出し、人が動く「おまかせ」は下げない。
+   ボードの数字の出どころはアプリの Liguri_board/src/lib/plans.ts（LP・申し込み・Stripe が見る）。
+   受付の単価は 2026-11-08 に確定。 */
 
 var RATE = {
   board: {
-    base: 20000,          /* 1日・表示1画面・来場300人まで（モニターは主催者ご用意。貸し出しはしない。2026-11-04 に 30,000 から改定） */
-    guests: [             /* 来場者数の段 */
-      { upto: 300,  add: 0,      label: '来場300人まで' },
-      { upto: 1000, add: 20000,  label: '来場1,000人まで' },
-      { upto: 3000, add: 50000,  label: '来場3,000人まで' },
-      { upto: 1e9,  add: 100000, label: '来場3,001人以上' }
-    ],
-    day: 15000,           /* 2日目以降 1日あたり */
-    monitor: 8000,        /* 表示を増やす設定 2画面目以降 1画面あたり（機材は主催者ご用意） */
-    onsite: 25000,        /* 当日の設置と運用 1日あたり */
-    copy: 15000,          /* 文言と選択肢の作成 */
-    report: 20000,        /* 事後レポート */
-    exhibitor: 15000      /* 出展者に渡す結果ページ */
+    self: 9800,           /* セルフ 1イベント・14日間。全機能。カード決済で即日発行 */
+    selfDays: 14,         /* セルフで受付が開いている日数（表示と結果レポートは過ぎても残る） */
+    pass: 29800,          /* セルフ年間パス 1年・回数の制限なし */
+    managed: 48000,       /* おまかせ 1イベント。打ち合わせ・設定代行・QRポップ・当日の見守り・結果レポート */
+    onsite: 25000,        /* 当日の現地運用 1日あたり。おまかせへの加算 */
+    guests: [             /* 規模の加算。人が動く分なので、おまかせにだけかかる */
+      { upto: 1000, add: 0,     label: '来場1,000人まで' },
+      { upto: 3000, add: 10000, label: '来場1,000人超' },
+      { upto: 1e9,  add: 30000, label: '来場3,000人超' }
+    ]
   },
   event: {
     design: 40000,        /* 受付の流れの設計 */
@@ -24,7 +28,7 @@ var RATE = {
     over: 2500,           /* 8時間を超えた分 1人1時間あたり */
     photo: 25000,         /* 写真の記録 1日あたり */
     report: 20000,        /* 事後レポート */
-    board: 20000,         /* たらればボードを付ける。ボードの基本料と同額にそろえる */
+    board: 9800,          /* たらればボードを付ける。セルフの単価にそろえる（2026-12-04。受付の日は人がすでに現地にいるので、足すのはソフトの分だけ） */
     gear: 15000           /* 受付机まわりの手配 1日あたり。画面(サイネージ)は含まない。2026-11-08 に「サイネージ」を外した */
   }
 };
@@ -36,6 +40,7 @@ function readForm(form) {
   var v = {};
   Array.prototype.forEach.call(form.querySelectorAll('input'), function (el) {
     if (el.type === 'checkbox') { v[el.name] = el.checked; }
+    else if (el.type === 'radio') { if (el.checked) { v[el.name] = el.value; } }
     else {
       var n = parseInt(el.value, 10);
       if (isNaN(n) || n < 0) { n = parseInt(el.getAttribute('min'), 10) || 0; }
@@ -50,28 +55,37 @@ function readForm(form) {
 /* 明細を組む。戻り値は { rows: [{name, qty, amount}], total, notes: [] } */
 var BUILD = {
   board: function (v) {
-    var r = RATE.board, rows = [], step = null, i;
-    rows.push({ name: '基本料', qty: '1日・表示1画面', amount: r.base });
+    var r = RATE.board, rows = [], notes = [], step = null, i;
 
-    for (i = 0; i < r.guests.length; i++) {
-      if (v.guests <= r.guests[i].upto) { step = r.guests[i]; break; }
-    }
-    if (step && step.add > 0) {
-      rows.push({ name: '規模の加算', qty: step.label, amount: step.add });
-    }
-    if (v.days > 1) {
-      rows.push({ name: '開催日の追加', qty: (v.days - 1) + '日', amount: r.day * (v.days - 1) });
-    }
-    if (v.monitors > 1) {
-      rows.push({ name: '表示を増やす設定', qty: (v.monitors - 1) + '画面', amount: r.monitor * (v.monitors - 1) });
-    }
-    if (v.onsite)    { rows.push({ name: '当日の設置と運用', qty: v.days + '日', amount: r.onsite * v.days }); }
-    if (v.copy)      { rows.push({ name: '文言と選択肢の作成', qty: '一式', amount: r.copy }); }
-    if (v.report)    { rows.push({ name: '事後レポート', qty: '1本', amount: r.report }); }
-    if (v.exhibitor) { rows.push({ name: '出展者に渡す結果ページ', qty: '1本', amount: r.exhibitor }); }
+    if (v.plan === 'pass') {
+      rows.push({ name: 'セルフ年間パス', qty: '1年・回数の制限なし', amount: r.pass });
+      notes.push('年に2回以上やる主催者さま向けです。期間中は回数の制限がありません。おまかせへの切り替えは、いつでも承ります。');
+    } else if (v.plan === 'managed') {
+      rows.push({ name: 'おまかせ', qty: '1イベント', amount: r.managed });
 
-    var notes = ['モニターは主催者のご用意が前提です。機材の貸し出しも手配の代行もしていませんが、何をどこで借りればよいかのご相談には、費用をいただかずにお答えします。'];
-    if (v.onsite) { notes.push('現地までの交通費は実費で別途いただきます。'); }
+      for (i = 0; i < r.guests.length; i++) {
+        if (v.guests <= r.guests[i].upto) { step = r.guests[i]; break; }
+      }
+      if (step && step.add > 0) {
+        rows.push({ name: '規模の加算', qty: step.label, amount: step.add });
+      }
+      if (v.onsite) {
+        rows.push({ name: '当日の現地運用', qty: v.days + '日', amount: r.onsite * v.days });
+        notes.push('現地までの交通費は実費で別途いただきます。');
+      }
+      notes.push('30分の打ち合わせから始めます。問いかけとカテゴリの作成、設定の代行、QRポップのデザイン、当日の見守り、事後の結果レポートまで含みます。');
+    } else {
+      rows.push({ name: 'セルフ', qty: '1イベント・' + r.selfDays + '日間', amount: r.self });
+      notes.push('お申し込みのその場でお使いいただけます。' + r.selfDays + '日を過ぎると受付が閉じますが、会場での表示と結果レポートは残ります。');
+      if (v.onsite) {
+        notes.push('当日の現地運用は人が入るご依頼ですので、「おまかせ」で承ります。上のプランを切り替えてください。');
+      }
+      if (v.guests > 1000) {
+        notes.push('セルフはカード決済の定額で、規模の加算はかかりません。');
+      }
+    }
+
+    notes.push('モニターは主催者さまでのご用意が前提です。機材の貸し出しも手配の代行もしていませんが、何をどこで借りればよいかのご相談には、費用をいただかずにお答えします。');
     return { rows: rows, notes: notes };
   },
 
@@ -142,6 +156,7 @@ function estimate() {
       Array.prototype.forEach.call(form.querySelectorAll('input'), function (el) {
         if (!(el.name in saved)) { return; }
         if (el.type === 'checkbox') { el.checked = !!saved[el.name]; }
+        else if (el.type === 'radio') { el.checked = (saved[el.name] === el.value); }
         else { el.value = saved[el.name]; }
       });
     }
@@ -164,6 +179,7 @@ function estimate() {
       var label = el.closest('label');
       var name = label ? (label.querySelector('b') || label.querySelector('span')).textContent.trim() : el.name;
       if (el.type === 'checkbox') { lines.push('・' + name + '：' + (el.checked ? 'はい' : 'いいえ')); }
+      else if (el.type === 'radio') { if (el.checked) { lines.push('・プラン：' + name); } }
       else { lines.push('・' + name + '：' + el.value + (el.dataset.unit || '')); }
     });
 
