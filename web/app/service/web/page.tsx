@@ -7,7 +7,7 @@ import SiteCube from "@/components/experience/SiteCube";
 export const metadata: Metadata = {
   title: "ホームページの開設・改修・運営",
   description:
-    "ホームページの開設と改修から、毎月の運営とSNSまで。必要な仕組みは自分たちでつくります。運営は月額で、追う数字をひとつ決め、効いていなければやめます。",
+    "ホームページの開設と改修から、毎月の運営とSNSまで。必要な仕組みは自分たちでつくります。追う数字をひとつ決め、効いていなければやめます。",
 };
 
 /* 現行サイトの /service/web/ を新しい意匠で組み直す。文は書き換えない。
@@ -97,7 +97,7 @@ export default function ServiceWebPage() {
         </h1>
         <p className="sec__lead">
           ホームページの開設と改修から、毎月の運営とSNSまで。必要な仕組みは自分たちでつくります。
-          運営は月額で、追う数字をひとつ決め、効いていなければやめます。
+          追う数字をひとつ決め、効いていなければやめます。
         </p>
       </section>
 
