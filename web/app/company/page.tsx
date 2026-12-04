@@ -7,7 +7,7 @@ import SiteCube from "@/components/experience/SiteCube";
 export const metadata: Metadata = {
   title: "会社概要",
   description:
-    "株式会社Ligula の会社概要です。社名はラテン語で「型破り」。小さな会社の「決める」を引き受けています。2022年設立。",
+    "株式会社Ligula の会社概要です。社名はラテン語で「型破り」。地域の事業者と一緒に伸びる形で、Webと催しの現場から仕事をしています。2022年設立。",
 };
 
 /* 中身は現行サイトの /company/ をそのまま運ぶ。
@@ -59,7 +59,7 @@ export default function CompanyPage() {
         </h1>
         <p className="sec__lead">
           株式会社Ligula の会社概要です。社名はラテン語で「型破り」。
-          小さな会社の「決める」を引き受けています。2022年設立。
+          地域の事業者と一緒に伸びる形で、Webと催しの現場から仕事をしています。2022年設立。
         </p>
       </section>
 
