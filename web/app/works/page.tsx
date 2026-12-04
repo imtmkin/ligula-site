@@ -218,9 +218,10 @@ export default function WorksPage() {
 
       <section className="sec lede on-dark sec--open" data-scene="11" aria-labelledby="wk-h">
         <p className="mono wk__label">Works</p>
-        <h1 id="wk-h" className="sec__h lede__h">
-          つくったもの、<br />直したもの。
-        </h1>
+        {/* 2026-12-05 今井さんの指示で「つくったもの、直したもの。」から替えた。
+            トップの CTA も「実績を見る」、キューブの注記も「その実績に移ります」なので、
+            サイトの中で使っている言葉に合わせる。 */}
+        <h1 id="wk-h" className="sec__h lede__h">実績</h1>
         <p className="sec__lead">
           お客さまから引き受けた開発と改修。自社で立ち上げて運用してきた事業。
           続いているものだけでなく、終えたものも同じ場所に置いています。
