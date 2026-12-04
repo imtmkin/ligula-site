@@ -1366,6 +1366,12 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   vector-effect:non-scaling-stroke; stroke-linecap:square;
 }
 .fig__accent{ fill:var(--brand); stroke:none }
+/* 差し色を「線」で当てるとき。.fig__accent は塗りしか持たないので、
+   折れ線に当てると形が潰れる。構造の線より1段太くして前に出す。 */
+.fig__trace{
+  fill:none; stroke:var(--brand); stroke-width:3;
+  vector-effect:non-scaling-stroke; stroke-linecap:square; stroke-linejoin:miter;
+}
 
 /* ── ワークスの一覧（格子） ─────────────────
    2026-12-04 今井の指示で、/works/ の「自社でつくったもの」を年表から格子にした。

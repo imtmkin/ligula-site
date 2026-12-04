@@ -28,25 +28,54 @@ type Props = { of: Kind; className?: string };
 const BOX = { viewBox: "0 0 400 240", xmlns: "http://www.w3.org/2000/svg" } as const;
 
 /* 01 ホームページの開設・改修・運営
-   毎月、同じ版面が差し替わる。追う数字はひとつだけで、それが月ごとに伸びていく。
-   差し色＝伸びていく数字。 */
+   本文の順番どおりに描く。**追う数字をひとつ決める → そこから打ち手を組む →
+   効かなければやめる。**
+   左＝測れるものはたくさんあるが、決めるのはひとつ（差し色＝その1マス）。
+   右＝そこから組んだ打ち手。下の1本は薄くして斜線を引いた＝やめたもの。
+
+   2026-12-05、2度描き直した。
+   1度目は「月ごとに伸びる棒グラフ」。本文が「効いていなければやめます」と
+   言っているのに、図は**毎月かならず伸びると言っていた**
+   （今井さんの「書いてある文章と乖離している」）。
+   2度目は折れ線に替えたが、288px の枠では線だけが目に入り、
+   結局ただの右肩上がりのグラフに見えた（実測）。
+   **伸びを描くのをやめた。**この事業で他と違うのは、伸ばすことではなく
+   「ひとつに絞る」と「やめる」の2つなので、その2つだけを描く。 */
 function Web() {
-  const months = [0, 1, 2, 3];
+  const cells = [0, 1, 2];
+  /* 打ち手。true = 続けた、false = やめた。 */
+  const plans = [true, true, false];
   return (
     <svg {...BOX} className="fig" aria-hidden="true">
       <g className="fig__line">
-        {months.map((m) => (
-          <rect key={m} x={30 + m * 92} y={36} width={68} height={148} />
-        ))}
-        <path d="M18 200 H382" />
+        {/* 測れるもの一覧 */}
+        <rect x={18} y={66} width={104} height={108} />
+        {cells.map((r) =>
+          cells.map((c) => (
+            <rect key={`${r}-${c}`} x={26 + c * 32} y={74 + r * 32} width={24} height={24} />
+          )),
+        )}
+        {/* 決めたひとつから、打ち手を組む */}
+        {[62, 118, 174].map((y) => <path key={y} d={`M122 118 L236 ${y}`} />)}
+        {plans.map((kept, i) =>
+          kept ? <rect key={`p${i}`} x={236} y={48 + i * 56} width={146} height={28} /> : null,
+        )}
+        {/* やめたものには斜線 */}
+        {plans.map((kept, i) =>
+          kept ? null : (
+            <path key={`x${i}`} d={`M236 ${76 + i * 56} L382 ${48 + i * 56}`} />
+          ),
+        )}
+      </g>
+      <g className="fig__row">
+        {plans.map((kept, i) =>
+          kept ? null : (
+            <rect key={`q${i}`} x={236} y={48 + i * 56} width={146} height={28} />
+          ),
+        )}
       </g>
       <g className="fig__accent">
-        {months.map((m) => {
-          const h = 24 + m * 34;
-          return (
-            <rect key={m} x={48 + m * 92} y={184 - h} width={32} height={h} />
-          );
-        })}
+        <rect x={58} y={106} width={24} height={24} />
       </g>
     </svg>
   );
