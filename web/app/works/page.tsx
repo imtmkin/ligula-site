@@ -7,102 +7,148 @@ import SiteCube from "@/components/experience/SiteCube";
 export const metadata: Metadata = {
   title: "ワークス",
   description:
-    "株式会社Ligulaがつくってきたもの。自社で立ち上げて運用し、終えてきた事業と、引き受けているWebサイトの制作・運営、イベントの受付。",
+    "株式会社Ligulaがつくってきたもの。自社で立ち上げて運用し、終えてきた事業と、引き受けているホームページの開設・改修・運営、システム開発、イベント受付代行、イベントアンケートボード。",
 };
 
 /* お客さまの案件は、掲載の許可をいただいたものから載せる。
    名前・写真・画面・導入した事実は、許可の前にここへ書かない。
-   いま書けるのは「どういう仕事を引き受けているか」と「自社でつくったもの」だけ。 */
+   いま書けるのは「どういう仕事を引き受けているか」と「自社でつくったもの」だけ。
+
+   2026-12-04 今井の指示で年表から一覧（格子）に変えた。
+   「kayac.com/service/client や uds-net.co.jp/project/ のように一覧で見たい」。
+   あの2つはタグで絞る大きな格子だが、成立しているのは実績の数と写真の量で、
+   カヤックは数百件ある。こちらは顧客の案件を載せないと決めている（plan.md:55、2026-11-03）ので、
+   格子に入るのは自社の8件だけ。絞り込みは付けない（8件に絞り込みは要らない）。
+
+   画面があるのは動いている3件だけ。終えた5件には無い。
+   そこで段を2つに分けた。画面の有無で分かれるのは都合ではなく、
+   このページの言いたいことそのもの（動いているものには画面があり、終えたものには無い）。 */
+
+/* 引き受けている仕事。2026-12-04 にサービスが4つになったので、ここも4つにそろえた。
+   以前は3つで、名前も古いまま（「イベントの受付と記録」「来場者の声を集める仕組み」）だった。 */
 const KINDS = [
   {
     ja: "ホームページの開設・改修・運営",
-    body: "開設と改修から、公開したあとの運営とSNS、必要な仕組みの開発まで。つくって終わりにしません。",
+    body: "開設と改修から、公開したあとの運営とSNSまで。つくって終わりにしません。",
     href: "/service/web/",
   },
   {
-    ja: "イベントの受付と記録",
-    body: "受付の流れを設計して、当日は現地に立ちます。写真の記録と、終わったあとの報告まで。",
+    ja: "システム開発",
+    body: "業務に合わせて仕組みをつくります。既製品に業務を合わせません。",
+    href: "/service/#system",
+  },
+  {
+    ja: "イベント受付代行",
+    body: "受付の流れを設計して、当日は現地に立ちます。終わったあとの報告まで。",
     href: "/service/event/",
   },
   {
-    ja: "来場者の声を集める仕組み",
-    body: "会場にQRコードを置いて、集まった声を会場のモニターに出します。終わったあとは1枚で残ります。",
+    ja: "イベントアンケートボード",
+    body: "会場にQRコードを置いて、集まった声を会場のモニターに出します。",
     href: "/service/tarareba-board/",
   },
 ];
 
 /* 自社でつくって運用してきたもの。現行サイトの「これまでの事業」に出ている事実だけ。 */
 type Own = {
-  when: string;
+  /* 期間。終わった時期が記録に無いものは出さない。
+     「〜更新終了」のように状態と同じ語を二度置くと、札が二枚並んで読めない。 */
+  when?: string;
   name: string;
   state: string;
   body: string;
+  /* 行き先。自社で運用しているものは、その現物へ。
+     終えたものは、当時出したお知らせへ（旧サイトのページが同じ場所に残っている）。 */
+  href?: string;
   /* いま動いているサイトだけが持つ。終えた事業には画面がない */
-  shot?: { src: string; w: number; h: number; cap: string };
+  shot?: { src: string; w: number; h: number };
 };
 
-const OWN: Own[] = [
+const LIVE: ReadonlyArray<Own> = [
   {
     when: "2022〜",
     name: "Liguee（リグイー）",
     state: "続いている",
     body: "「一歩踏み出したい人のためのブースター」を掲げたアパレル。糸の鳥がトレードマークです。受注生産で公式ショップを続けています。",
-    shot: {
-      src: "/img/works/liguee-top.webp", w: 784, h: 499,
-      cap: "liguee.net のいまのトップ。",
-    },
+    href: "https://liguee.net/",
+    shot: { src: "/img/works/liguee-top.webp", w: 784, h: 499 },
   },
   {
     when: "2022〜",
     name: "夢を語る会",
     state: "続いている",
-    body: "月に一度、自分のやりたいことや将来を語り合う集まり。2026年8月に専用のツールを公開しました。",
-    shot: {
-      src: "/img/works/yume-top.webp", w: 784, h: 499,
-      cap: "yume.liguee.net。申し込みから当日の受付までを1か所にまとめている。",
-    },
+    body: "月に一度、自分のやりたいことや将来を語り合う集まり。2026年8月に、申し込みから当日の受付までをまとめた専用のツールを公開しました。",
+    href: "https://yume.liguee.net/",
+    shot: { src: "/img/works/yume-top.webp", w: 784, h: 499 },
   },
   {
     when: "2026〜",
     name: "たらればボード",
     state: "続いている",
     body: "イベント当日に来場者の声を集めて、会場のモニターに出す仕組み。自社でつくって、自分たちで現地に持ち込んでいます。",
-    shot: {
-      src: "/img/works/board-monitor.webp", w: 1400, h: 787,
-      cap: "会場のモニターに出る画面。内容は見本で、実在のイベントのものではない。",
-    },
+    href: "/service/tarareba-board/",
+    shot: { src: "/img/works/board-monitor.webp", w: 1400, h: 787 },
   },
+];
+
+const ENDED: ReadonlyArray<Own> = [
   {
     when: "2026-02〜2026-08",
     name: "Ligula広告 20_20",
     state: "提供終了",
     body: "月額300円から看板を掲載できる広告プラットフォーム。事業方針の見直しにともない、2026年8月13日に提供を終了しました。",
+    href: "/20_20_se/",
   },
   {
     when: "〜2025-12",
     name: "Spalie（スペイリー）",
     state: "事業譲渡",
     body: "「地球と自分の未来を考える」を掲げたアパレルブランド。株式会社WASABI のほうが前に進められると判断し、2025年12月16日に事業を譲渡しました。",
+    href: "/spalie_ma/",
   },
   {
     when: "〜2026",
     name: "Ligula ID / Ligula Portal",
     state: "開発終了",
     body: "各サービスをひとつのアカウントでつなぐ共通IDとポータル。受託に軸を移したため、新しい機能の開発は行っていません。",
+    href: "/ligula_id_pr/",
   },
   {
-    when: "〜更新終了",
     name: "LiguRadio / シン・LiguRadio",
     state: "更新終了",
-    body: "気になるトピックをゲストと話し合うポッドキャスト。更新を終えました。",
+    body: "気になるトピックをゲストと話し合うポッドキャスト。高校生起業家3人で始め、のちに代表がひとりで発信する形に変えて続けました。",
   },
   {
-    when: "〜終了",
     name: "Ligula創研",
     state: "終了",
-    body: "現場の課題を聞き出すインタビュー記事を発信していたWebメディア。終了しました。",
+    body: "現場の課題を聞き出すインタビュー記事を発信していたWebメディア。LiguRadio のサイト内で運営していました。",
   },
 ];
+
+/* タイル1枚。名前のリンクが面いっぱいに広がるので、タイルのどこを押しても行ける。
+   リンクの無いものは名前がそのまま見出しになる。 */
+function Tile({ o }: { o: Own }) {
+  const name = o.href ? <a href={o.href}>{o.name}</a> : o.name;
+  return (
+    <li className={o.href ? "wkc wkc--hit" : "wkc"}>
+      {o.shot ? (
+        <div className="wkc__shot">
+          {/* 切り抜かない。画面を切ると別の画面に見えるので、枠の中に丸ごと収める。
+              横長と4:3が混ざるが、ずれるのは上下の余白だけで、文字の行はそろう。 */}
+          <img src={o.shot.src} alt={`${o.name}の画面`}
+               width={o.shot.w} height={o.shot.h}
+               loading="lazy" decoding="async" />
+        </div>
+      ) : null}
+      <p className="mono wkc__meta">
+        {o.when ? <span>{o.when}</span> : null}
+        <span className="wkc__state">{o.state}</span>
+      </p>
+      <h3 className="wkc__h">{name}</h3>
+      <p className="wkc__body">{o.body}</p>
+    </li>
+  );
+}
 
 export default function WorksPage() {
   return (
@@ -113,11 +159,11 @@ export default function WorksPage() {
       <section className="sec lede on-dark sec--open" data-scene="11" aria-labelledby="wk-h">
         <p className="mono wk__label">Works</p>
         <h1 id="wk-h" className="sec__h lede__h">
-          つくったものを、<br />順に置きます。
+          つくったものを、<br />一枚に並べます。
         </h1>
         <p className="sec__lead">
-          お客さまから引き受けた仕事と、自社で立ち上げて運用してきた事業。
-          始めたものだけでなく、終えたものも同じ場所に並べています。
+          お客さまから引き受けている仕事が4つ。自社で立ち上げて運用してきた事業が8つ。
+          続いているものだけでなく、終えたものも同じ場所に置いています。
         </p>
       </section>
 
@@ -151,31 +197,17 @@ export default function WorksPage() {
             何をやめたかが分かるほうが、いま何をやっている会社なのかも伝わると考えています。
           </p>
         </div>
-        <ol className="tl">
-          {OWN.map((o) => (
-            <li key={o.name} className="tl__row">
-              <p className="mono tl__when">{o.when}</p>
-              <div>
-                <h3 className="tl__h">
-                  {o.name}
-                  <span className="mono tl__state">{o.state}</span>
-                </h3>
-                <p>{o.body}</p>
-                {/* 自社で運用しているサイトの、いまのトップ画面。
-                    お客さまの画面は許可が要るので、ここには自社のものだけを置く。
-                    切り抜かずに丸ごと出す（画面を切ると別のものに見える）。 */}
-                {o.shot ? (
-                  <figure className="tl__shot">
-                    <img src={o.shot.src} alt={`${o.name}の画面`}
-                         width={o.shot.w} height={o.shot.h}
-                         loading="lazy" decoding="async" />
-                    <figcaption className="tl__shot-cap">{o.shot.cap}</figcaption>
-                  </figure>
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ol>
+
+        <h3 className="wkg__band">いま動いているもの<span className="mono wkg__count">3</span></h3>
+        <ul className="wkg">
+          {LIVE.map((o) => <Tile key={o.name} o={o} />)}
+        </ul>
+
+        <h3 className="wkg__band">終えたもの、譲ったもの<span className="mono wkg__count">5</span></h3>
+        <ul className="wkg wkg--past">
+          {ENDED.map((o) => <Tile key={o.name} o={o} />)}
+        </ul>
+
         <p className="wk__more">
           終えた事業のくわしい経緯は <a href="/past-projects/">これまでの事業</a> に残しています。
         </p>

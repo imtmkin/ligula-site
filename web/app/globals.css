@@ -1176,8 +1176,11 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 
 /* ── ワークス ────────────────────────────── */
 .wk__say{ grid-column:1 / span 6 }
+/* 2026-12-04 に引き受けている仕事が4つになった。1列のままだと右の帯が縦に伸びて、
+   左の説明文と高さが合わなくなるので2列にする。 */
 .wk__kinds{ grid-column:8 / -1; list-style:none; padding:0; margin:0;
-  display:grid; gap:2rem; align-content:start }
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2rem var(--col-gap); align-content:start }
 .wk__kind-h{ font-size:var(--t-1); color:var(--ink-strong); margin-bottom:.6rem }
 .wk__kind p{ font-size:var(--t--1); color:var(--ink-quiet) }
 .wk__kind a{ display:inline-block; margin-top:.7rem; font-size:var(--t--1);
@@ -1200,22 +1203,71 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .wk__more{ grid-column:1 / -1; margin-top:2rem; font-size:var(--t--1) }
 .wk__more a{ color:var(--accent-ink) }
 
+/* ── ワークスの一覧（格子） ─────────────────
+   2026-12-04 今井の指示で、/works/ の「自社でつくったもの」を年表から格子にした。
+   「kayac.com/service/client や uds-net.co.jp/project/ のように一覧で見たい」。
+   年表は1画面に2件しか入らず、何をやってきた会社かが一度に見えなかった。
+
+   絞り込みは付けない。参考の2つは数百件あるから要るのであって、8件には要らない。
+   段を2つに分けるのは、画面があるのが動いている3件だけだから。
+   画面の無い5件を同じ列に混ぜると、空き箱が並んだ格子に見える。 */
+.wkg{
+  grid-column:1 / -1; list-style:none; padding:0;
+  margin:clamp(1.4rem,3vh,2rem) 0 0;
+  display:grid; grid-template-columns:repeat(var(--wkg,3), minmax(0,1fr));
+  gap:clamp(2.2rem,4vw,3.2rem) var(--col-gap);
+}
+/* 終えたものも3列。5件なので4列にすると最後の1件が次の行に取り残される。
+   画面が無いぶん背が低いので、3列でも間延びしない。 */
+.wkg--past{ margin-bottom:0 }
+
+/* 段の見出し。節の見出しより小さく、罫で区切って一覧の始まりを示す */
+.wkg__band{
+  grid-column:1 / -1; margin-top:clamp(3rem,6vh,4.5rem);
+  padding-bottom:.9rem; border-bottom:1px solid var(--rule);
+  font-size:var(--t-0); font-weight:500; color:var(--ink-strong);
+  display:flex; align-items:baseline; gap:.9rem;
+}
+.wkg__count{ font-size:var(--t--1); color:var(--ink-quiet) }
+
+.wkc{ position:relative; display:grid; gap:.55rem; align-content:start }
+
 /* 自社サイトのいまの画面。実績の写真ではなく、運営しているものの現況として置く。
    切り抜かない（object-fit:cover で切ると、別の画面に見える）。
-   細い枠は飾りではなく、どこまでが画面かを示すために要る。
-   紙の地に白いトップ画を置くと、境目が消える。 */
-.tl__shot{
-  margin:1.3rem 0 0; max-width:38rem;
-  display:grid; gap:.7rem;
-}
-.tl__shot img{
-  width:100%; height:auto; display:block;
+   枠は飾りではなく、どこまでが画面かを示すために要る。
+   紙の地に白いトップ画を直に置くと、境目が消える。
+   横長と4:3が混ざるので、同じ枠の中に丸ごと収める。余る分は地の色で埋まる。 */
+.wkc__shot{
+  margin:0 0 .5rem; aspect-ratio:16 / 10;
   border:1px solid var(--rule);
   background:color-mix(in srgb, var(--ink) 6%, transparent);
 }
-.tl__shot-cap{
-  font-size:var(--t--1); line-height:1.8; color:var(--ink-quiet);
-  max-width:44ch; word-break:auto-phrase;
+.wkc__shot img{
+  width:100%; height:100%; display:block;
+  object-fit:contain; object-position:center;
+}
+
+.wkc__meta{
+  font-size:var(--t--1); color:var(--ink-quiet);
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.8rem;
+}
+.wkc__state{ color:var(--accent-ink); border:1px solid var(--rule); padding:.15em .7em }
+.wkc__h{ font-size:var(--t-0); font-weight:500; line-height:1.5; color:var(--ink-strong) }
+.wkc__h a{ color:inherit; text-decoration:none }
+/* タイルのどこを押しても行けるようにする。押せる面を名前の大きさに留めない。 */
+.wkc--hit .wkc__h a::after{ content:""; position:absolute; inset:0 }
+.wkc--hit:hover .wkc__h{ color:var(--accent-ink) }
+.wkc--hit:hover .wkc__shot{ border-color:var(--accent-ink) }
+.wkc__h a:focus-visible{ outline:none }
+.wkc--hit:has(.wkc__h a:focus-visible){
+  outline:2px solid var(--accent-ink); outline-offset:.7rem;
+}
+.wkc__body{ font-size:var(--t--1); line-height:1.95; color:var(--ink-quiet);
+  word-break:auto-phrase }
+
+@media (max-width:1180px){
+  .wkg{ --wkg:2 }
+  .wkg--past{ --wkg:2 }
 }
 
 /* ── 画面写真（下層ページ用） ──────────────────── */
@@ -1307,6 +1359,16 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   .th__essay{ grid-template-columns:3rem minmax(0,1fr) }
   .th__h{ padding-right:0; margin-bottom:1.4rem }
   .th__say{ grid-column:2 }
+  /* ワークス。狭い画面でも半分の幅のままだったので、全幅に落とす。
+     一覧は1列、終えたもの（背が低い）だけ2列で残す。 */
+  .wk__say, .wk__own-say{ grid-column:1 / -1 }
+  .wk__kinds{ grid-column:1 / -1; grid-template-columns:1fr; margin-top:2rem }
+  .wkg{ --wkg:1 }
+  .wkg--past{ --wkg:2 }
+}
+
+@media (max-width:560px){
+  .wkg--past{ --wkg:1 }
 }
 
 /* 下層ページの動き。行ごとに順に立てる */
@@ -1317,7 +1379,7 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
     .svc__row, .tl__row, .th__essay{
       animation:rise auto linear both; animation-timeline:view();
       animation-range:entry 4% entry 46% }
-    .wk__kind{ animation:soften auto linear both; animation-timeline:view();
+    .wk__kind, .wkc{ animation:soften auto linear both; animation-timeline:view();
       animation-range:entry 8% entry 52% }
   }
 }
