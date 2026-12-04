@@ -30,8 +30,9 @@ const STAGES = [
 
 const LINKS = [
   { label: "ホームページの開設・改修・運営", href: "/service/web/", note: "つくるところから、毎月動かすところまで" },
-  { label: "イベント受付", href: "/service/event/", note: "受付の設計から当日、報告まで" },
-  { label: "たらればボード", href: "/service/tarareba-board/", note: "来場者の声をその場で集める" },
+  { label: "システム開発", href: "/service/#system", note: "業務のほうに合わせて仕組みをつくる" },
+  { label: "イベント受付代行", href: "/service/event/", note: "受付の設計から当日、報告まで" },
+  { label: "イベントアンケートボード", href: "/service/tarareba-board/", note: "来場者の声をその場で集める" },
 ];
 
 export default function Business() {

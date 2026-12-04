@@ -7,8 +7,9 @@ const GROUPS = [
     links: [
       { label: "サービス", href: "/service/" },
       { label: "ホームページの開設・改修・運営", href: "/service/web/" },
-      { label: "イベント受付", href: "/service/event/" },
-      { label: "たらればボード", href: "/service/tarareba-board/" },
+      { label: "システム開発", href: "/service/#system" },
+      { label: "イベント受付代行", href: "/service/event/" },
+      { label: "イベントアンケートボード", href: "/service/tarareba-board/" },
     ],
   },
   {

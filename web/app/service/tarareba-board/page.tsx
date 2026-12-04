@@ -6,7 +6,7 @@ import SiteCube from "@/components/experience/SiteCube";
 import Estimate from "@/components/estimate/Estimate";
 
 export const metadata: Metadata = {
-  title: "たらればボード",
+  title: "イベントアンケートボード",
   description:
     "QRで読んで、スマホから書いて、会場のモニターに出す。催しが終わったら、集まった声と投票をまとめた1枚が残ります。",
 };

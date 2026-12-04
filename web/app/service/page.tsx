@@ -7,12 +7,32 @@ import SiteCube from "@/components/experience/SiteCube";
 export const metadata: Metadata = {
   title: "サービス",
   description:
-    "株式会社Ligulaが引き受けている仕事。ホームページの開設・改修・運営とSNS、催しの日の受付、来場者の声を集めるたらればボード。つくって終わらせず、現場に入って直し続けます。",
+    "株式会社Ligulaが引き受けている仕事。ホームページの開設・改修・運営、システム開発、イベント受付代行、来場者の声を集めるイベントアンケートボード。つくって終わらせず、現場に入って直し続けます。",
 };
 
-/* いま実際に引き受けている3つ。現行サイトの詳細ページに書いてある内容だけを使う。
-   3列のカードにはしない（要件 §7）。番号を大きく振った行で、1本の罫の上に並べる。 */
-const WORK = [
+/* いま実際に引き受けている4つ。現行サイトの詳細ページに書いてある内容だけを使う。
+   3列のカードにはしない（要件 §7）。番号を大きく振った行で、1本の罫の上に並べる。
+
+   2026-12-04 今井の指示で4つに組み替えた。「システム開発もできる」→ 02 として独立。
+   以降は 03 イベント受付代行、04 イベントアンケートボード。
+   **02 には詳細ページがまだ無い。**値段が案件ごとなので、料金の考え方の整理（`pricing.md`）が
+   済むまで作らない。リンクは href のある行だけ出す。
+   04 の名前は事業の名前。道具の名前「たらればボード」はリードの中に残している。
+   URL（/service/tarareba-board/）は変えない（既存URLを壊さない）。 */
+
+type Work = {
+  no: string;
+  /** ページ内リンクの行き先。詳細ページが無い行をトップとフッターから指すために使う。 */
+  id?: string;
+  ja: string;
+  en: string;
+  lead: string;
+  body: string;
+  does: readonly string[];
+  time: string;
+  href?: string;
+};
+const WORK: ReadonlyArray<Work> = [
   {
     no: "01",
     ja: "ホームページの開設・改修・運営",
@@ -27,7 +47,21 @@ const WORK = [
   },
   {
     no: "02",
-    ja: "催しの日の受付",
+    id: "system",
+    ja: "システム開発",
+    en: "Software Development",
+    lead: "業務のほうに合わせて、仕組みをつくります。",
+    body:
+      "既製のサービスに業務を合わせると、使わない機能の分だけ手順が増えます。" +
+      "そこで業務の流れを先に整理して、必要なところだけをつくります。" +
+      "催しの受付も、来場者の声を集めるボードも、自分たちで作って自分たちで現場に持ち込んだものです。" +
+      "つくるところと動かすところを同じで持つので、現場で見つかった不便をそのまま直せます。",
+    does: ["業務の流れの整理", "仕組みの設計と開発", "公開したあとの改修", "自社プロダクトの開発・提供"],
+    time: "範囲が案件ごとに違うので、まずお見積もりします",
+  },
+  {
+    no: "03",
+    ja: "イベント受付代行",
     en: "Event Operations",
     lead: "受付の流れを設計して、当日は現地に立ちます。",
     body:
@@ -38,10 +72,10 @@ const WORK = [
     href: "/service/event/",
   },
   {
-    no: "03",
-    ja: "たらればボード",
+    no: "04",
+    ja: "イベントアンケートボード",
     en: "Tarareba Board",
-    lead: "来場者の声を、その場で集めます。",
+    lead: "来場者の声を、その場で集めます。道具の名前は「たらればボード」です。",
     body:
       "会場にQRコードを置くだけ。アプリは要りません。届いた声が会場のモニターに流れるので、" +
       "読まれているのが見えて、次の人がまた書きます。終わったあとは、集まった声と投票結果が1枚で残ります。",
@@ -63,7 +97,7 @@ export default function ServicePage() {
           技術をつくる。<br />事業を、共につくる。
         </h1>
         <p className="sec__lead">
-          引き受けているのは3つです。どれも、つくって納めて終わりにしません。
+          引き受けているのは4つです。どれも、つくって納めて終わりにしません。
           現場に入って、実際に業務を担って、そこで見つけた課題を技術で直すところまでを仕事にしています。
         </p>
       </section>
@@ -72,7 +106,7 @@ export default function ServicePage() {
         <h2 id="svc-list-h" className="sr">引き受けている仕事</h2>
         <ol className="svc__rows">
           {WORK.map((w) => (
-            <li key={w.no} className="svc__row">
+            <li key={w.no} id={w.id} className="svc__row">
               <p className="mono svc__no">{w.no}</p>
               <div className="svc__say">
                 <h3 className="svc__name">{w.ja}</h3>
@@ -80,9 +114,11 @@ export default function ServicePage() {
                 <p className="svc__lead">{w.lead}</p>
                 <p className="svc__body">{w.body}</p>
                 <p className="svc__time">{w.time}</p>
-                <a className="svc__link" href={w.href}>
-                  {w.ja}のくわしい話<span aria-hidden="true"> →</span>
-                </a>
+                {w.href ? (
+                  <a className="svc__link" href={w.href}>
+                    {w.ja}のくわしい話<span aria-hidden="true"> →</span>
+                  </a>
+                ) : null}
               </div>
               <ul className="svc__does">
                 {w.does.map((d) => <li key={d}>{d}</li>)}

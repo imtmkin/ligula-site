@@ -702,10 +702,16 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 .biz__bpo-body{ grid-column:7 / -1; display:grid; gap:1.3rem; line-height:2.05;
   max-width:48ch; word-break:auto-phrase }
 
+/* 事業の4つ。2026-12-04 にシステム開発が増えて4件になった。
+   3列のままだと4件目が次の行にひとりで落ちるので4列にする。
+   1件目（ホームページの開設・改修・運営）だけ2行に折れるが、上の罫はそろう。 */
 .biz__links{
   grid-column:1 / -1; margin-top:clamp(3rem,6vh,4rem);
   padding:0; list-style:none;
-  display:grid; grid-template-columns:repeat(3,1fr); gap:var(--col-gap);
+  display:grid; grid-template-columns:repeat(4,1fr); gap:var(--col-gap);
+}
+@media (max-width:1180px){
+  .biz__links{ grid-template-columns:repeat(2,1fr) }
 }
 .biz__links a{
   display:grid; gap:.35rem; padding-block:1.1rem;

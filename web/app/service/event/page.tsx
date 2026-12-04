@@ -6,7 +6,7 @@ import SiteCube from "@/components/experience/SiteCube";
 import Estimate from "@/components/estimate/Estimate";
 
 export const metadata: Metadata = {
-  title: "イベント受付",
+  title: "イベント受付代行",
   description:
     "受付の流れを設計して、当日は現地に立ちます。写真の記録と、終わったあとの報告まで引き受けます。",
 };
