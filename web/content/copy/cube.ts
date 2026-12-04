@@ -135,12 +135,14 @@ export const contact = {
 
 /* キューブのピースに貼る実績の画像。
    公開台帳で承認済みのものだけ。架空の実績もロゴも作らない（§5）。
-   9枚に満たないぶんは、抽象的な地のままにする。 */
+   9枚に満たないぶんは、抽象的な地のままにする。
+
+   2026-12-05、N-Match を外した。今井さんの「許可前なので下げて」による。
+   承認が下りたら、この並びに戻す（画像は docs/pending-assets/ にある）。 */
 export const PIECE_WORKS: ReadonlyArray<{ src: string; name: string }> = [
   { src: "/img/works/hotta-top.webp", name: "ほった眼科" },
   { src: "/img/works/liguee-top.webp", name: "Liguee" },
   { src: "/img/works/yume-top.webp", name: "夢を語る会" },
-  { src: "/img/works/n-match.webp", name: "N-Match" },
   { src: "/img/works/board-monitor.webp", name: "たらればボード" },
   { src: "/img/works/ad2020-cover.webp", name: "Ligula広告 20_20" },
   { src: "/img/works/spalie-art.webp", name: "Spalie" },
