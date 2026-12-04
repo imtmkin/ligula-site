@@ -2,7 +2,7 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import SiteCube from "@/components/experience/SiteCube";
 import Pieces from "@/components/sections/Pieces";
-import OurDna from "@/components/sections/OurDna";
+import Mission from "@/components/sections/Mission";
 import CoCreation from "@/components/sections/CoCreation";
 import Builder from "@/components/sections/Builder";
 import LocalFde from "@/components/sections/LocalFde";
@@ -47,7 +47,7 @@ export default function Home() {
       {/* 02–10。地はダークとペーパーを物語で切り替える。
           隣り合う章で組み方を変える（要件 §7 の「全セクション同じレイアウト」禁止）。 */}
       <Pieces />      {/* 02 navy  — 3×3 の格子       */}
-      <OurDna />      {/* 03 paper — 2段組＋年表      */}
+      <Mission />     {/* 03 paper — ミッション1枚      */}
       <CoCreation />  {/* 04 dark  — 対比の2枚        */}
       <Builder />     {/* 05 navy  — 図が左、文字が右 */}
       <LocalFde />    {/* 06 paper — 1段組の広い版面  */}
