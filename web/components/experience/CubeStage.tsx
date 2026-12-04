@@ -32,19 +32,16 @@ import {
   buildModularCube, applyPartial, commit, outwardSlot, uprightTurns,
   type Move, type CubeScene, type Piece,
 } from "@/lib/modularCube";
-import { PIECE_WORKS } from "@/content/copy/cube";
+import { FEATURED, anchorOf } from "@/content/projects";
 
 /* 停留所ごとの手。全部ちがう層にする。同じ層を続けて回すと
    「さっきと同じ動き」に見えて、パズルが動いている感じが出ない。 */
 const MOVES: Move[] = [
-  { axis: "y", layer: 1, dir: 1 },    /* hero → about */
-  { axis: "x", layer: -1, dir: -1 },  /* about → development */
-  { axis: "z", layer: 1, dir: 1 },    /* development → local fde */
-  { axis: "y", layer: -1, dir: -1 },  /* local fde → operations */
-  { axis: "x", layer: 1, dir: 1 },    /* operations → products */
-  { axis: "z", layer: -1, dir: -1 },  /* products → projects */
-  { axis: "y", layer: 0, dir: 1 },    /* projects → vision */
-  { axis: "x", layer: 0, dir: -1 },   /* vision → contact */
+  { axis: "y", layer: 1, dir: 1 },    /* hero → business */
+  { axis: "x", layer: -1, dir: -1 },  /* business → about */
+  { axis: "z", layer: 1, dir: 1 },    /* about → works */
+  { axis: "y", layer: -1, dir: -1 },  /* works → vision */
+  { axis: "x", layer: 1, dir: 1 },    /* vision → contact */
 ];
 
 const X = new THREE.Vector3(1, 0, 0);
@@ -71,21 +68,50 @@ type Stop = {
 };
 
 const STOPS: Stop[] = [
-  /* hero — 真ん中。画面の高さの 6 割ほどを占める大きさ。
+  /* 01 HERO — 真ん中。画面の高さの 6 割ほどを占める大きさ。
      はじめは「手前の面が大きく写るぶん右に寄って見える」と考えて 5% 左へ
-     戻していたが、1440 で測ると**輪郭そのものが左に 4% ずれていた**。
+     戻していたが、1440 で測ると輪郭そのものが左に 4% ずれていた。
      目の錯覚ではなく、ただ左に寄っていた。2026-12-05、今井さんの指摘で
      真ん中（offX: 0）に戻した。ここを動かすときは、本番で輪郭を測ること。 */
   { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.32, 0.62, 0.05)), offX: 0, scale: 1 },
-  { quat: facing(0, 0), offX: 0.17, scale: 0.78 },    /* ABOUT */
-  { quat: facing(-1, 0), offX: -0.17, scale: 0.78 },  /* DEVELOPMENT */
-  { quat: facing(-1, 0, 1), offX: 0.17, scale: 0.78 },/* LOCAL FDE — 同じ面を回して見せる */
-  { quat: facing(2, 0), offX: -0.17, scale: 0.78 },   /* OPERATIONS */
-  { quat: facing(1, 0), offX: 0.17, scale: 0.78 },    /* PRODUCTS */
-  { quat: facing(0, 1), offX: 0.2, scale: 0.9 },      /* PROJECTS — 実績の面。文字は左 */
-  { quat: facing(0, -1), offX: -0.17, scale: 0.78 },  /* VISION */
+
+  /* 02 BUSINESS — 角から見る。3つの面が同時に見える位置。
+     3つの事業が3面に対応していることが、回さなくても伝わるようにする。
+     文章の量が多い節なので、キューブは右に逃がして小さくする。 */
+  { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.46, 0.78, 0.02)), offX: 0.3, scale: 0.6 },
+
+  /* 03 ABOUT — 文字は右、キューブは左 */
+  { quat: facing(0, 0), offX: -0.17, scale: 0.76 },
+
+  /* 04 WORKS — 実績の面。+Y にプロジェクトの画像が乗る。文字は左 */
+  { quat: facing(0, 1), offX: 0.2, scale: 0.9 },
+
+  /* 05 VISION — 文字は右、キューブは左 */
+  { quat: facing(0, -1), offX: -0.17, scale: 0.76 },
+
+  /* 06 CONTACT — 小さく引いて、問い合わせの文字を立てる */
   { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.28, -0.5, -0.04)), offX: 0, scale: 0.62 },
 ];
+
+
+/* WORKS の停留所。STOPS の並びと同じ番号。ここを動かすと札を貼る場所も動く。 */
+const WORKS_AT = 3;
+
+/* キューブに乗せる画像。正本（content/projects.ts）の featured から作る。 */
+const SHOTS = FEATURED.filter((p) => p.thumbnail).map((p) => ({
+  src: p.thumbnail!.src,
+  name: p.title,
+  href: `/works/#${anchorOf(p)}`,
+}));
+
+/* 上の面の席順。四隅 → 真ん中 → 辺。 */
+function seatRank(p: Piece): number {
+  const x = Math.abs(Math.round(p.c.x));
+  const z = Math.abs(Math.round(p.c.z));
+  if (x === 1 && z === 1) return 0;   /* 四隅 */
+  if (x === 0 && z === 0) return 1;   /* 真ん中 */
+  return 2;                            /* 辺 */
+}
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -234,13 +260,13 @@ export default function CubeStage() {
       stuckAt = -1;
     };
 
-    /* 画像は近づいた時点で先に取りに行く。PROJECTS に着いてから
-       読み始めると、9枚がばらばらの順で遅れて現れる。 */
+    /* 画像は近づいた時点で先に取りに行く。WORKS に着いてから
+       読み始めると、ばらばらの順で遅れて現れる。 */
     let warmed = false;
     const warm = () => {
       if (warmed) return;
       warmed = true;
-      for (const w of PIECE_WORKS) {
+      for (const w of SHOTS) {
         if (cache.has(w.src)) continue;
         loader.load(w.src, (tex) => {
           tex.colorSpace = THREE.SRGBColorSpace;
@@ -256,12 +282,17 @@ export default function CubeStage() {
       stuckAt = at;
       for (const r of stuck) r.want = 0;  /* 前の顔ぶれは消えていく */
 
-      /* PROJECTS の面は +Y。いま上にいる9個に貼る。
+      /* WORKS の面は +Y。いま上にいる9個のうち、**角から順に**貼る。
+         トップに出すのは代表的なものだけ（指示書 §7.04 の目安は3〜6件）なので、
+         9マスは埋まらない。端から詰めると歯抜けに見えるが、四隅に置けば
+         空きが意図に見える。4枚を超えたら真ん中、そのあと辺。
          ピースが回れば札もいっしょに回る。本物の貼り紙と同じ。 */
-      const top = pieces.filter((p) => Math.round(p.c.y) === 1);
+      const top = pieces
+        .filter((p) => Math.round(p.c.y) === 1)
+        .sort((a, b) => seatRank(a) - seatRank(b));
       top.forEach((p, i) => {
-        const w = PIECE_WORKS[i];
-        if (!w) return;                   /* 9枚に満たなければ地のまま（§5） */
+        const w = SHOTS[i];
+        if (!w) return;                   /* 残りは地のまま */
         const slot = outwardSlot(p, Y);
         const m = p.mats[slot];
 
@@ -293,10 +324,9 @@ export default function CubeStage() {
           }
           rec.tex = tex;
           p.mesh.userData.work = w.name;  /* 押したときに使う */
-          /* 行き先。実績ごとの単独ページは無いので、一覧の中のその1枚まで降りる。
-             錨の名前は works/page.tsx が画像のファイル名から作っているものと同じ。 */
-          p.mesh.userData.href =
-            "/works/#w-" + (w.src.split("/").pop() ?? "").replace(".webp", "");
+          /* 行き先。プロジェクトごとの単独ページは無いので、一覧の中のその1枚まで降りる。
+             錨の名前は content/projects.ts が持っている。両方が同じ正本を見ている。 */
+          p.mesh.userData.href = w.href;
         };
 
         const had = cache.get(w.src);
@@ -370,8 +400,8 @@ export default function CubeStage() {
 
       /* 実績の面に近づいている間だけ札を貼る。離れたら剥がす。
          貼る相手は「いま上にいる9個」なので、層が回るたびに貼り直す。 */
-      if (idx >= 3) warm();
-      if (idx === 5 || idx === 6) stick(done); else unstick();
+      if (idx >= WORKS_AT - 1) warm();
+      if (idx === WORKS_AT - 1 || idx === WORKS_AT) stick(done); else unstick();
       fade(now - last);
       upright(group.quaternion);
       last = now;

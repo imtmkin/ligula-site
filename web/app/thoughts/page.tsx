@@ -5,7 +5,7 @@ import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
 
 export const metadata: Metadata = {
-  title: "フィロソフィー",
+  title: "私たちについて",
   description:
     "Webをつくる話から始めて、事業の形が変わるところまで一緒に組む会社です。株式会社Ligulaが、どういう考えで仕事をしているか。",
 };
@@ -76,7 +76,7 @@ export default function ThoughtsPage() {
       <Header />
 
       <section className="sec lede on-dark sec--open" data-scene="11" aria-labelledby="th-h">
-        <p className="mono th__label">Philosophy</p>
+        <p className="mono th__label">About</p>
         <h1 id="th-h" className="sec__h lede__h">
           同じピースで、<br />何を組むか。
         </h1>
@@ -87,7 +87,7 @@ export default function ThoughtsPage() {
       </section>
 
       <section className="sec on-paper th" data-scene="13" aria-labelledby="th-list-h">
-        <h2 id="th-list-h" className="sr">フィロソフィー</h2>
+        <h2 id="th-list-h" className="sr">私たちの考え方</h2>
         {ESSAYS.map((e) => (
           <article key={e.no} className="th__essay">
             <p className="mono th__no">{e.no}</p>
@@ -99,14 +99,32 @@ export default function ThoughtsPage() {
         ))}
       </section>
 
-      <section className="sec on-navy sec--open th__end" data-scene="12" aria-labelledby="th-end-h">
-        <h2 id="th-end-h" className="sec__h th__end-h">
-          可能性は、<br />ここで終わらない。
+      {/* 人材育成の考え方。2026-12-05 追加。
+          **これは事業ではない**ので、事業紹介には並べない（指示書 §3）。
+          文面は 2026-12-05 の指示書で承認済みのものをそのまま使っている。
+          共同事業先の社名、始める時期、提供する内容、人材プールの話は書かない。 */}
+      <section className="sec on-navy sec--open th__fde" data-scene="12" aria-labelledby="th-fde-h">
+        <p className="mono">Local FDE</p>
+        <h2 id="th-fde-h" className="sec__h">
+          技術と対話力を、<br />地域の力に。
         </h2>
         <p className="sec__lead">
-          テクノロジーで、時間を。事業で、幸福を。資本で、未来を。
-          長期の構想であって、いま提供している事業ではありません。
+          地域の企業と直接対話し、課題の発見から技術の実装までを担う。
+          技術力とコミュニケーション能力を兼ね備えたローカルFDE人材の育成に取り組みます。
         </p>
+        <p className="sec__lead">共同事業構想「hatch up」として準備しています。</p>
+      </section>
+
+      {/* 会社概要と沿革への線。指示書 §8「会社概要はAboutページ内から
+          アクセスできるようにする」による。ナビから COMPANY を外したので、
+          ここが唯一の入口になる。消さない。 */}
+      <section className="sec on-paper sec--open th__links" data-scene="14" aria-labelledby="th-more-h">
+        <h2 id="th-more-h" className="sec__h">もっと知る</h2>
+        <ul className="th__more-list">
+          <li><a className="lnk" href="/company/">会社概要</a></li>
+          <li><a className="lnk" href="/past-projects/">これまでの事業（沿革）</a></li>
+          <li><a className="lnk" href="/vision/">長期ビジョン</a></li>
+        </ul>
       </section>
 
       <Contact scene="14" />

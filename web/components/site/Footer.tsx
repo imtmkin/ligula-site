@@ -6,13 +6,23 @@
    リンクのほうはページの名前そのもので、
    「ホームページの開設・改修・運営」や「特定商取引法に基づく表記」を
    英語にすると何のページか分からなくなるので和文のまま。 */
+/* 2026-12-05、情報設計の指示書に合わせて並べ直した。
+   事業名と個別プロジェクト名を同列に並べない（§8）。
+   BUSINESS には3つの事業だけを置き、個別のサービスページはその下に続ける。 */
 const GROUPS = [
   {
     title: "BUSINESS",
     links: [
-      { label: "サービス", href: "/service/" },
+      { label: "事業紹介", href: "/service/" },
+      { label: "開発事業", href: "/service/#build" },
+      { label: "業務支援事業", href: "/service/#operate" },
+      { label: "新規事業開発", href: "/service/#create" },
+    ],
+  },
+  {
+    title: "SERVICE",
+    links: [
       { label: "ホームページの開設・改修・運営", href: "/service/web/" },
-      { label: "システム開発", href: "/service/#system" },
       { label: "イベント受付代行", href: "/service/event/" },
       { label: "イベントアンケートボード", href: "/service/tarareba-board/" },
     ],
@@ -20,15 +30,16 @@ const GROUPS = [
   {
     title: "COMPANY",
     links: [
+      { label: "私たちについて", href: "/thoughts/" },
+      { label: "長期ビジョン", href: "/vision/" },
       { label: "会社概要", href: "/company/" },
-      { label: "フィロソフィー", href: "/thoughts/" },
       { label: "お知らせ", href: "/news/" },
     ],
   },
   {
-    title: "WORKS",
+    title: "PROJECTS",
     links: [
-      { label: "実績", href: "/works/" },
+      { label: "共創プロジェクト", href: "/works/" },
       { label: "これまでの事業", href: "/past-projects/" },
     ],
   },
@@ -41,6 +52,7 @@ const GROUPS = [
     ],
   },
 ];
+
 
 export default function Footer() {
   return (

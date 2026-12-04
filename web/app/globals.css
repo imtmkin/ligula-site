@@ -1712,3 +1712,133 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   /* 狭い画面では文字の箱ごとに地を敷いているので、面の流しは要らない */
   .st--face::before{ background:none }
 }
+
+/* ── 事業の節（02 BUSINESS）──────────────────────
+   2026-12-05 追加。3つの事業を**同時に**見せる節。
+   前はこれが3つの別々の面に散っていて、どれが事業でどれが考え方なのか
+   区別が付かなかった。ここで3つ並べて、違いを一目で分かるようにする。
+
+   キューブの角からも3面が同時に見える（CubeStage の STOPS[1]）。
+   ただし**キューブを回さなくても読める。**文章とリンクはここに全部ある。 */
+/* 3つが1画面に収まることを優先する。「一目で分かる」が要件なので、
+   3つ目を見るのにスクロールが要る時点で成立しない。余白を詰めてある。 */
+.st--biz{ align-content:center; row-gap:clamp(1.4rem, 3vh, 2.2rem) }
+.st.st--biz{ padding-block:clamp(5rem, 9vh, 6.5rem) }
+.st--biz .st__say{ grid-column:1 / span 7 }
+
+.biz{
+  grid-column:1 / span 8;
+  display:grid; gap:0;
+  margin:0; padding:0; list-style:none;
+  pointer-events:auto;
+  counter-reset:none;
+}
+.biz__i{
+  padding-block:clamp(.9rem, 1.8vh, 1.35rem);
+  border-top:1px solid var(--rule);
+}
+.biz__i:last-child{ border-bottom:1px solid var(--rule) }
+
+.biz__head{
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem .9rem;
+  line-height:1.4;
+}
+.biz__no{ font-size:var(--t--1); letter-spacing:.16em; color:var(--ink-quiet) }
+.biz__en{ font-size:var(--t--1); letter-spacing:.16em; color:var(--accent-ink) }
+.biz__h{ margin:0; font-size:var(--t-1); font-weight:500;
+  line-height:1.4; color:var(--ink-strong) }
+/* リンクは右端へ逃がす。事業名のすぐ横だと、名前の一部に見える。 */
+.biz__act{ margin-inline-start:auto }
+.biz__body{ margin-top:.45rem; max-width:46em; line-height:1.8;
+  font-size:var(--t-0); word-break:auto-phrase }
+
+/* 引き受ける仕事。事業の中身が一目で分かるように、短い語を横に並べる。
+   見出しを付けない（「提供領域」という内部資料の語を画面に出さない）。 */
+.biz__does{
+  display:flex; flex-wrap:wrap; gap:.4rem .45rem;
+  margin:.65rem 0 0; padding:0; list-style:none;
+}
+.biz__does li{
+  font-size:var(--t--1); line-height:1.6; color:var(--ink-quiet);
+  padding:.28em .7em; border:1px solid var(--rule); border-radius:999px;
+}
+
+/* 文中のリンク。ボタンほど強くしない。事業が3つ並ぶので、
+   ボタンを3つ置くと、どれを押せばいいのか分からなくなる。 */
+.lnk{
+  font-size:var(--t-0); text-decoration:none; color:var(--ink-strong);
+  border-bottom:1px solid var(--brand); padding-bottom:.18em;
+}
+.lnk:hover{ border-bottom-color:var(--ink-strong) }
+.lnk::after{ content:" →"; color:var(--accent-ink); letter-spacing:.04em }
+
+/* 見出しの大きさは情報の重さに合わせる。全部を巨大にしない。
+   BUSINESS は節の見出しなので、面の見出しより一段小さくする。 */
+.st__h--mid{ font-size:var(--t-2) }
+
+/* ファーストビューの本文。ここだけは「何をしている会社か」そのものなので、
+   ほかの本文より一段大きく置く。 */
+.st__body--lead{ font-size:var(--t-1); line-height:1.9; max-width:34em }
+
+/* ボタンが並ぶとき。ファーストビューに2つ置いている。 */
+.st__act{ display:flex; flex-wrap:wrap; gap:.7rem 1rem; align-items:center }
+
+@media (max-width:900px){
+  .st--biz .st__say, .biz{ grid-column:1 / -1 }
+  /* 文字が立体の上に乗るので、地を薄く敷いて読めるようにする。
+     .st--face と同じ考え方。ここは箱が縦に長いので、全面に敷く。
+     見出しの側にも敷く。敷かないと「3つの形で支援します。」がキューブの
+     明るい面に重なって読めない（390px で実測）。 */
+  .st--biz .st__say, .biz{
+    background:color-mix(in srgb, var(--page-ground, var(--dark)) 86%, transparent);
+    backdrop-filter:blur(3px);
+    padding-inline:1rem; margin-inline:-1rem;
+    border-radius:.6rem;
+  }
+}
+
+/* 事業の節を下層ページでも使う（/service/）。
+   トップの `.st--biz` は停留所の上に乗るが、こちらは普通の節の中なので
+   grid の列指定だけ付け替える。見た目の決まりは `.biz*` を共有する。 */
+.biz-sec .sec__h{ grid-column:1 / -1 }
+.biz--page{ grid-column:1 / -1; margin-top:2rem }
+.biz--page .biz__h{ font-size:var(--t-2) }
+
+/* ── プロジェクトの絞り込み（/works/）─────────────────
+   2026-12-05 追加。JavaScript を使わない。
+   ラジオボタンの状態を `:has()` で拾い、選ばれた区分以外を隠す。
+   既定は「すべて」。JS が動かない環境でも全件が出る。
+
+   見えないのはラジオ本体だけで（`.sr`）、札は本物の label なので、
+   Tab で移動でき、左右キーで切り替えられる（ラジオの既定の動き）。 */
+.wkf{
+  grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.5rem .6rem;
+  margin:0 0 2.2rem; padding:0; border:0;
+}
+.wkf__l{
+  display:inline-flex; align-items:baseline; gap:.5rem;
+  padding:.42em 1em; border:1px solid var(--rule); border-radius:999px;
+  font-size:var(--t--1); line-height:1.6; color:var(--ink-quiet); cursor:pointer;
+}
+.wkf__l:hover{ border-color:var(--brand); color:var(--ink-strong) }
+.wkf__n{ font-size:.85em; opacity:.7 }
+.wkf__r:checked + .wkf__l{
+  background:var(--brand); border-color:var(--brand); color:var(--white);
+}
+/* キーボードで移動していることが見えるようにする。 */
+.wkf__r:focus-visible + .wkf__l{ outline:2px solid var(--accent-ink); outline-offset:2px }
+
+.wkbox:has(#f-build:checked)   .wkc:not([data-cat="build"]),
+.wkbox:has(#f-operate:checked) .wkc:not([data-cat="operate"]),
+.wkbox:has(#f-create:checked)  .wkc:not([data-cat="create"]),
+.wkbox:has(#f-past:checked)    .wkc:not([data-cat="past"]){ display:none }
+
+/* 区分の札。状態（続いている／提供終了）と見分けが付くよう、色を分ける。 */
+.wkc__cat{ color:var(--ink-quiet); border:1px solid var(--rule); padding:.15em .7em }
+
+/* 私たちについて の末尾。会社概要・沿革・長期ビジョンへの入口。
+   ナビから COMPANY を外したので、ここが唯一の入口になる。 */
+.th__links .sec__h, .th__more-list{ grid-column:1 / -1 }
+.th__more-list{ display:flex; flex-wrap:wrap; gap:1rem 2rem;
+  margin:1.6rem 0 0; padding:0; list-style:none }
+.th__fde p, .th__fde h2{ grid-column:1 / span 7 }

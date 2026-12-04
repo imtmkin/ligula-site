@@ -3,270 +3,112 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
+import { PROJECTS, FILTERS, CATEGORY_JA, anchorOf, type Project } from "@/content/projects";
 
 export const metadata: Metadata = {
-  title: "実績",
+  title: "共創プロジェクト",
   description:
-    "株式会社Ligulaがつくってきたもの。自社で立ち上げて運用し、終えてきた事業と、引き受けているホームページの開設・改修・運営、システム開発、イベント受付代行、イベントアンケートボード。",
+    "株式会社Ligulaが手がけてきたプロジェクト。お客さまから引き受けた開発と改修、自社で立ち上げて運用してきた事業を、区分ごとに見られます。",
 };
 
-/* お客さまの案件は、掲載の許可をいただいたものから載せる。
-   名前・写真・画面・導入した事実は、許可の前にここへ書かない。
-   いま書けるのは「どういう仕事を引き受けているか」と「自社でつくったもの」だけ。
+/* プロジェクト一覧。2026-12-05、情報設計の指示書 §7.04 に沿って組み直した。
 
-   2026-12-04 今井の指示で年表から一覧（格子）に変えた。
-   「kayac.com/service/client や uds-net.co.jp/project/ のように一覧で見たい」。
-   あの2つはタグで絞る大きな格子だが、成立しているのは実績の数と写真の量で、
-   カヤックは数百件ある。こちらは顧客の案件を載せないと決めている（plan.md:55、2026-11-03）ので、
-   格子に入るのは自社の8件だけ。絞り込みは付けない（8件に絞り込みは要らない）。
+   ── 前の形から変えたところ ──────────────────────────
+   前は「引き受けた案件」「いま動いているもの」「終えたもの、譲ったもの」の
+   3つの段に分かれていて、段ごとに件数を手で書いていた。増えるたびに手が要る。
+   いまは**1つの格子**にして、区分で絞り込む。件数も数えて出す。
 
-   画面があるのは動いている3件だけ。終えた5件には無い。
-   そこで段を2つに分けた。画面の有無で分かれるのは都合ではなく、
-   このページの言いたいことそのもの（動いているものには画面があり、終えたものには無い）。 */
+   ── 絞り込みに JavaScript を使っていない ──────────────
+   ラジオボタンと CSS だけで作ってある（`.wkbox:has(#f-build:checked)`）。
+   静的書き出しのサイトなので、JS を足すとそのぶん読み込みが増える。
+   JS が動かない環境でも、既定の「すべて」で全件が出る。
 
-/* 引き受けている仕事。2026-12-04 にサービスが4つになったので、ここも4つにそろえた。
-   以前は3つで、名前も古いまま（「イベントの受付と記録」「来場者の声を集める仕組み」）だった。 */
-const KINDS = [
-  {
-    ja: "ホームページの開設・改修・運営",
-    body: "開設と改修から、公開したあとの運営とSNSまで。つくって終わりにしません。",
-    href: "/service/web/",
-  },
-  {
-    ja: "システム開発",
-    body: "業務に合わせて仕組みをつくります。既製品に業務を合わせません。",
-    href: "/service/#system",
-  },
-  {
-    ja: "イベント受付代行",
-    body: "受付の流れを設計して、当日は現地に立ちます。終わったあとの報告まで。",
-    href: "/service/event/",
-  },
-  {
-    ja: "イベントアンケートボード",
-    body: "会場にQRコードを置いて、集まった声を会場のモニターに出します。",
-    href: "/service/tarareba-board/",
-  },
-];
-
-/* 自社でつくって運用してきたもの。現行サイトの「これまでの事業」に出ている事実だけ。 */
-type Own = {
-  /* 期間。終わった時期が記録に無いものは出さない。
-     「〜更新終了」のように状態と同じ語を二度置くと、札が二枚並んで読めない。 */
-  when?: string;
-  name: string;
-  state: string;
-  body: string;
-  /* 行き先。自社で運用しているものは、その現物へ。
-     終えたものは、当時出したお知らせへ（旧サイトのページが同じ場所に残っている）。 */
-  href?: string;
-  /* いま動いているサイトだけが持つ。終えた事業には画面がない */
-  shot?: { src: string; w: number; h: number };
-};
-
-/* お客さまから引き受けた案件。掲載の許可をいただいたものだけを置く。
-
-   2026-12-05 今井の指示で ほった眼科 を追加した。
-   **要確認: 掲載の許可を取れているか。**`publication-control.md` の決まりでは、
-   会社名・施設名・画面・写真を出すには先方の許可が要る。許可が未確認のあいだは本番に出さない。
-   改修の時期と範囲、画面を載せてよいかも記録が無いので、ここには書いていない。 */
-const CLIENT: ReadonlyArray<Own> = [
-  {
-    name: "ほった眼科",
-    state: "ホームページ改修",
-    body: "京都府長岡京市の眼科。ホームページの改修を引き受けました。",
-    href: "https://www.hottaganka.com/",
-    /* 2026-12-05 今井の指示でトップの画面を入れた。掲載許可は取れている（2026-12-05 本人確認）。
-       公開中のサイトをそのまま写したもので、加工していない。 */
-    shot: { src: "/img/works/hotta-top.webp", w: 800, h: 537 },
-  },
-];
-
-const LIVE: ReadonlyArray<Own> = [
-  {
-    when: "2022〜",
-    name: "Liguee（リグイー）",
-    state: "続いている",
-    body: "「一歩踏み出したい人のためのブースター」を掲げたアパレル。糸の鳥がトレードマークです。受注生産で公式ショップを続けています。",
-    href: "https://liguee.net/",
-    shot: { src: "/img/works/liguee-top.webp", w: 784, h: 499 },
-  },
-  {
-    when: "2022〜",
-    name: "夢を語る会",
-    state: "続いている",
-    body: "月に一度、自分のやりたいことや将来を語り合う集まり。2026年8月に、申し込みから当日の受付までをまとめた専用のツールを公開しました。",
-    href: "https://yume.liguee.net/",
-    shot: { src: "/img/works/yume-top.webp", w: 784, h: 499 },
-  },
-  /* N-Match は 2026-12-05 に外した。今井さんの「許可前なので下げて」による。
-     承認が下りたら、ここに戻す。文面と画像は git に残っている（この1つ前の版）。
-     画像の置き場所は docs/pending-assets/n-match.webp。 */
-  {
-    when: "2026〜",
-    name: "たらればボード",
-    state: "続いている",
-    body: "イベント当日に来場者の声を集めて、会場のモニターに出す仕組み。自社でつくって、自分たちで現地に持ち込んでいます。",
-    href: "/service/tarareba-board/",
-    shot: { src: "/img/works/board-monitor.webp", w: 1400, h: 787 },
-  },
-];
-
-const ENDED: ReadonlyArray<Own> = [
-  {
-    when: "2026-02〜2026-08",
-    name: "Ligula広告 20_20",
-    state: "提供終了",
-    body: "月額300円から看板を掲載できる広告プラットフォーム。事業方針の見直しにともない、2026年8月13日に提供を終了しました。",
-    href: "/20_20_se/",
-    /* 当時の案内資料の表紙。資料の中では「Ligula型広告」と書いてあるが、
-       提供終了のお知らせに合わせて、ここでの名前は「Ligula広告 20_20」にそろえる。 */
-    shot: { src: "/img/works/ad2020-cover.webp", w: 1440, h: 810 },
-  },
-  {
-    when: "〜2025-12",
-    name: "Spalie（スペイリー）",
-    state: "事業譲渡",
-    body: "「地球と自分の未来を考える」を掲げたアパレルブランド。株式会社WASABI のほうが前に進められると判断し、2025年12月16日に事業を譲渡しました。",
-    href: "/spalie_ma/",
-    /* ブランドの絵。元の画像は Spalie と Liguee を左右に並べたもので、
-       右半分には人物の顔が写っている。**左半分だけを使う。**
-       本人の許可が確認できていない写真は出さない。
-       そのうえで横長に切った。縦長のまま枠（16:10）に収めると左右が大きく空き、
-       となりの9枚と並んだときに1枚だけ小さく見えるため。絵なので切っても別物に見えない。 */
-    shot: { src: "/img/works/spalie-art.webp", w: 960, h: 600 },
-  },
-  {
-    when: "〜2026",
-    name: "Ligula ID / Ligula Portal",
-    state: "開発終了",
-    body: "各サービスをひとつのアカウントでつなぐ共通IDとポータル。受託に軸を移したため、新しい機能の開発は行っていません。",
-    href: "/ligula_id_pr/",
-    /* **仮の画像。**ポータルそのもののトップ画面が手元に残っていなかったので、
-       ポータルで提供していたアプリの1つ（やりたいことメーカー）の画面を当てている。
-       ポータルの画面が出てきたら差し替える。 */
-    shot: { src: "/img/works/ligula-app.webp", w: 1440, h: 900 },
-  },
-  {
-    name: "LiguRadio / シン・LiguRadio",
-    state: "更新終了",
-    body: "気になるトピックをゲストと話し合うポッドキャスト。高校生起業家3人で始め、のちに代表がひとりで発信する形に変えて続けました。",
-    shot: { src: "/img/works/liguradio-top.webp", w: 960, h: 540 },
-  },
-  {
-    name: "Ligula創研",
-    state: "終了",
-    body: "現場の課題を聞き出すインタビュー記事を発信していたWebメディア。LiguRadio のサイト内で運営していました。",
-    /* LiguRadio のサイト内の記事一覧。本文にあるとおり、独立したサイトではない。 */
-    shot: { src: "/img/works/soken-top.webp", w: 960, h: 540 },
-  },
-];
+   ── 中身の正本 ─────────────────────────────────
+   プロジェクトの文章と画像は content/projects.ts にある。
+   トップのキューブも同じファイルを読んでいるので、片方だけずれることがない。
+   掲載の許可が下りていないものは、そちらで公開データから外している。 */
 
 /* タイル1枚。名前のリンクが面いっぱいに広がるので、タイルのどこを押しても行ける。
    リンクの無いものは名前がそのまま見出しになる。
 
-   2026-12-05 今井の指示で、実績はすべて新しいタブで開く。
+   外部のサイトは新しいタブで開く（2026-12-05 今井さんの指示）。
    一覧を見ている途中でこのページを失わないようにするため。
    rel に noopener を付ける。これが無いと、開いた先の画面から
-   こちらのタブを別のページに差し替えられる（window.opener 経由）。 */
-function Tile({ o }: { o: Own }) {
-  const name = o.href
-    ? <a href={o.href} target="_blank" rel="noopener noreferrer">{o.name}</a>
-    : o.name;
-  /* 錨。トップのキューブのピースを押すと、その実績の位置まで降りてくる。
-     名前は画像のファイル名からそのまま作る。キューブ側（content/copy/cube.ts）が
-     同じ画像を指しているので、片方を替えてももう片方とずれない。 */
-  const anchor = o.shot
-    ? "w-" + (o.shot.src.split("/").pop() ?? "").replace(".webp", "")
-    : undefined;
+   こちらのタブを別のページに差し替えられる（window.opener 経由）。
+   サイト内のリンクは同じタブのままにする。 */
+function Tile({ p }: { p: Project }) {
+  const external = !!p.href && p.href.startsWith("http");
+  const name = p.href
+    ? (
+      <a href={p.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        {p.title}
+      </a>
+    )
+    : p.title;
   return (
-    <li id={anchor} className={o.href ? "wkc wkc--hit" : "wkc"}>
-      {o.shot ? (
+    <li id={anchorOf(p)} data-cat={p.category} className={p.href ? "wkc wkc--hit" : "wkc"}>
+      {p.thumbnail ? (
         <div className="wkc__shot">
-          {/* 切り抜かない。画面を切ると別の画面に見えるので、枠の中に丸ごと収める。
-              横長と4:3が混ざるが、ずれるのは上下の余白だけで、文字の行はそろう。 */}
-          <img src={o.shot.src} alt={`${o.name}の画面`}
-               width={o.shot.w} height={o.shot.h}
+          {/* 切り抜かない。画面を切ると別の画面に見えるので、枠の中に丸ごと収める。 */}
+          <img src={p.thumbnail.src} alt={`${p.title}の画面`}
+               width={p.thumbnail.w} height={p.thumbnail.h}
                loading="lazy" decoding="async" />
         </div>
       ) : null}
       <p className="mono wkc__meta">
-        {o.when ? <span>{o.when}</span> : null}
-        <span className="wkc__state">{o.state}</span>
+        {p.when ? <span>{p.when}</span> : null}
+        <span className="wkc__cat">{CATEGORY_JA[p.category]}</span>
+        <span className="wkc__state">{p.status}</span>
       </p>
       <h3 className="wkc__h">{name}</h3>
-      <p className="wkc__body">{o.body}</p>
+      <p className="wkc__body">{p.summary}</p>
     </li>
   );
 }
 
 export default function WorksPage() {
+  const count = (key: string) =>
+    key === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.category === key).length;
+  /* 件数が 0 の区分は札を出さない。押しても何も起きない札を置かない。 */
+  const tabs = FILTERS.filter((f) => count(f.key) > 0);
+
   return (
     <>
       <SiteCube turnBase={2.1} />
       <Header />
 
       <section className="sec lede on-dark sec--open" data-scene="11" aria-labelledby="wk-h">
-        <p className="mono wk__label">Works</p>
-        {/* 2026-12-05 今井さんの指示で「つくったもの、直したもの。」から替えた。
-            トップの CTA も「実績を見る」、キューブの注記も「その実績に移ります」なので、
-            サイトの中で使っている言葉に合わせる。 */}
-        <h1 id="wk-h" className="sec__h lede__h">実績</h1>
+        <p className="mono wk__label">Projects</p>
+        <h1 id="wk-h" className="sec__h lede__h">共創プロジェクト</h1>
         <p className="sec__lead">
-          お客さまから引き受けた開発と改修。自社で立ち上げて運用してきた事業。
+          私たちが手がけてきたプロジェクトをご紹介します。
           続いているものだけでなく、終えたものも同じ場所に置いています。
         </p>
       </section>
 
-      <section className="sec on-navy sec--open wk" data-scene="12" aria-labelledby="wk-kind-h">
-        <div className="wk__say">
-          <p className="mono">Commissioned</p>
-          <h2 id="wk-kind-h" className="sec__h">引き受けている仕事</h2>
-          <p className="sec__lead">
-            掲載の許可をいただいたものから順に載せています。
-            許可をいただく前に、会社名も、施設名も、画面も、写真も出しません。
-          </p>
-        </div>
-        <ul className="wk__kinds">
-          {KINDS.map((k) => (
-            <li key={k.ja} className="wk__kind">
-              <h3 className="wk__kind-h">{k.ja}</h3>
-              <p>{k.body}</p>
-              <a href={k.href}>くわしい話<span aria-hidden="true"> →</span></a>
-            </li>
+      <section className="sec on-paper wkbox" data-scene="13" aria-labelledby="wk-list-h">
+        <h2 id="wk-list-h" className="sr">プロジェクト一覧</h2>
+
+        <fieldset className="wkf">
+          <legend className="sr">区分でしぼる</legend>
+          {tabs.map((f) => (
+            <span key={f.key} className="wkf__i">
+              <input className="sr wkf__r" type="radio" name="cat" id={`f-${f.key}`}
+                     defaultChecked={f.key === "all"} />
+              <label className="wkf__l" htmlFor={`f-${f.key}`}>
+                {f.ja}<span className="mono wkf__n">{count(f.key)}</span>
+              </label>
+            </span>
           ))}
-        </ul>
+        </fieldset>
 
-        <h3 className="wkg__band">
-          引き受けた案件<span className="mono wkg__count">{CLIENT.length}</span>
-        </h3>
         <ul className="wkg">
-          {CLIENT.map((o) => <Tile key={o.name} o={o} />)}
-        </ul>
-      </section>
-
-      <section className="sec on-paper wk__own" data-scene="13" aria-labelledby="wk-own-h">
-        <div className="wk__own-say">
-          <p className="mono">In-house</p>
-          <h2 id="wk-own-h" className="sec__h">自社でつくったもの</h2>
-          <p className="sec__lead">
-            2022年の創業から、いくつも始めて、いくつも終えてきました。
-            何をやめたかが分かるほうが、いま何をやっている会社なのかも伝わると考えています。
-          </p>
-        </div>
-
-        <h3 className="wkg__band">いま動いているもの<span className="mono wkg__count">3</span></h3>
-        <ul className="wkg">
-          {LIVE.map((o) => <Tile key={o.name} o={o} />)}
-        </ul>
-
-        <h3 className="wkg__band">終えたもの、譲ったもの<span className="mono wkg__count">5</span></h3>
-        <ul className="wkg wkg--past">
-          {ENDED.map((o) => <Tile key={o.name} o={o} />)}
+          {PROJECTS.map((p) => <Tile key={p.id} p={p} />)}
         </ul>
 
         <p className="wk__more">
           終えた事業のくわしい経緯は <a href="/past-projects/">これまでの事業</a> に残しています。
+          掲載の許可をいただいたものから順に載せています。
         </p>
       </section>
 

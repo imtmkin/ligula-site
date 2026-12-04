@@ -4,9 +4,10 @@ import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
 import ServiceFigure from "@/components/figures/ServiceFigure";
+import { BUSINESS } from "@/content/copy/cube";
 
 export const metadata: Metadata = {
-  title: "サービス",
+  title: "事業紹介",
   description:
     "株式会社Ligulaが引き受けている仕事。ホームページの開設・改修・運営、システム開発、イベント受付代行、来場者の声を集めるイベントアンケートボード。つくって終わらせず、現場に入って直し続けます。",
 };
@@ -99,18 +100,41 @@ export default function ServicePage() {
       <Header />
 
       <section className="sec lede on-dark sec--open" data-scene="11" aria-labelledby="svc-h">
-        <p className="mono svc__label">Service</p>
+        <p className="mono svc__label">Business</p>
         <h1 id="svc-h" className="sec__h lede__h">
           技術をつくる。<br />事業を、共につくる。
         </h1>
         <p className="sec__lead">
-          引き受けているのは4つです。どれも、つくって納めて終わりにしません。
+          事業は3つです。どれも、つくって納めて終わりにしません。
           現場に入って、実際に業務を担って、そこで見つけた課題を技術で直すところまでを仕事にしています。
         </p>
       </section>
 
+      {/* 3つの事業。2026-12-05 追加（情報設計の指示書 §4）。
+          トップとフッターの「開発事業について」などがここの錨を指している。
+          **id を変えない。**build / operate / create の3つ。
+          下の「引き受けている仕事」は、この3事業の中身にあたる。 */}
+      <section className="sec on-navy biz-sec" data-scene="12" aria-labelledby="svc-biz-h">
+        <h2 id="svc-biz-h" className="sec__h">私たちの事業</h2>
+        <ol className="biz biz--page">
+          {BUSINESS.map((b) => (
+            <li key={b.en} id={b.en.toLowerCase()} className="biz__i">
+              <div className="biz__head">
+                <span className="mono biz__no">{b.no}</span>
+                <span className="mono biz__en">{b.en}</span>
+                <h3 className="biz__h">{b.ja}</h3>
+              </div>
+              <p className="biz__body">{b.body}</p>
+              <ul className="biz__does">
+                {b.does.map((d) => <li key={d}>{d}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="sec on-paper svc" data-scene="13" aria-labelledby="svc-list-h">
-        <h2 id="svc-list-h" className="sr">引き受けている仕事</h2>
+        <h2 id="svc-list-h" className="sec__h">引き受けている仕事</h2>
         <ol className="svc__rows">
           {WORK.map((w) => (
             <li key={w.no} id={w.id} className="svc__row">

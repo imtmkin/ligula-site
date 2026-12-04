@@ -32,12 +32,23 @@ import { useEffect, useRef } from "react";
    「LIGULA」になってしまう（表記は 株式会社Ligula）。
    同じ仕掛けをナビに使うと、直すときに事故の種が1つ増える。
 
-   行き先の URL は変えていない。/thoughts/ もそのまま。 */
+   2026-12-05、情報設計の指示書に合わせて中身を入れ替えた。
+   前は SERVICE / WORKS / PHILOSOPHY / COMPANY で、**事業と会社と思想が
+   同じ重さで並んでいた。**いまは「私たちについて・事業紹介・プロジェクト・
+   ビジョン・お問い合わせ」の5つ（指示書 §8）。会社概要は COMPANY を
+   独立させず、私たちについて（/thoughts/）の中から行けるようにする。
+
+   札の言葉は英語のまま（2026-12-05 今井さんの指示）。指示書は和文で
+   書いてあるが、あれは**並びの指定**であって言葉の指定ではないと読んだ。
+   和文に戻すなら ABOUT→私たちについて の順で置き換えるだけでよい。
+
+   行き先の URL は既存のものを使う（§8「既存URLは可能な限り維持する」）。
+   VISION だけ新しい（/vision/）。 */
 const NAV = [
-  { label: "SERVICE", href: "/service/" },
-  { label: "WORKS", href: "/works/" },
-  { label: "PHILOSOPHY", href: "/thoughts/" },
-  { label: "COMPANY", href: "/company/" },
+  { label: "ABOUT", href: "/thoughts/" },
+  { label: "BUSINESS", href: "/service/" },
+  { label: "PROJECTS", href: "/works/" },
+  { label: "VISION", href: "/vision/" },
 ];
 
 /* 面の class から、ヘッダーに当てる地の class を引く。

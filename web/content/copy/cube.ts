@@ -1,151 +1,168 @@
-/* トップページの掲載コピー。指示書（緊急修正版）§6 の指定文章をそのまま写したもの。
-   2026-12-05 作成。
+/* トップページの掲載コピー。2026-12-05、情報設計の指示書に沿って組み直した。
 
-   ── 触り方の決まり（§7）────────────────────────────
-   - **指定文章を言い換えない。**独自の比喩も説明も足さない。
+   ── 前の形から変えたところ ──────────────────────────
+   前は7つの面（ABOUT / DEVELOPMENT / LOCAL FDE / OPERATIONS / PRODUCTS /
+   PROJECTS / VISION）を同じ大きさで並べていた。事業も、文化も、人材の話も、
+   将来構想も、同じ見出しの大きさで出ていたので、何をしている会社か分からなかった。
+
+   いまは6節。**事業を1つの節にまとめ、思想と将来構想は下層へ送った。**
+     01 HERO     何をしている会社か
+     02 BUSINESS 3つの事業
+     03 ABOUT    共創という考え方（詳しくは下層）
+     04 WORKS    代表的なプロジェクト
+     05 VISION   長期ビジョンの入口
+     06 CONTACT  問い合わせ
+
+   Local FDE、Everyone is a Builder.、hatch up は**事業ではない**ので、
+   トップの事業一覧に並べない。下層（私たちについて／新規事業開発）で紹介する。
+
+   ── 触り方の決まり ─────────────────────────────
+   - 指定文章を言い換えない。独自の比喩も説明も足さない。
    - 自社を卑下しない。他社や従来の開発会社を否定しない。
    - 終えた事業をトップで強調しない。
-   - 内部向けの注意書きを公開文章にしない（注意書きはこのコメントに書く）。
    - 未承認の企業名や実績は出さない。
+   - 同じ理念を複数の節で繰り返さない。
 
-   ── 改行の決まり（§8）────────────────────────────
+   ── 改行の決まり ──────────────────────────────
    指定文章の改行は **そのまま HTML に入れない。**
    本文は1つの段落につなぐ。見出しだけ、意味のまとまりで切る。
-   切り方は `headline` の配列で持つ。1要素が広い画面での1行。
-
-   ── 面の割り当て ──────────────────────────────
-   キューブは6面。指示書 §4 の6つがそれぞれ1面を持つ。
-   LOCAL FDE は §4 の6面に入っていないが §6 に文章がある。
-   7つ目の面は無いので、**DEVELOPMENT と同じ面を、面の中で90度回して見せる。**
-   人を育てる話は、開発の話の裏側にあるものなので、別の面にしない。
-
-   ── 面の札について ───────────────────────────
-   2026-12-05、今井さんの指摘で差し替えた。指示書 §4 の面の名前をそのまま
-   札にしていたが、見出しと噛み合っていなかった。
-     LOCAL FDE  → LOCAL TALENT   FDE が何を指すか、札だけでは伝わらない
-     OPERATIONS → ON SITE        「現場にいるから」の面。運用部門の名前に読めた
-     PRODUCTS   → WHAT'S NEXT    見出しは製品ではなく次の可能性の話
-     PROJECTS   → WORKS          ナビと実績ページの言い方に揃えた
-   **id は変えていない。**URL の錨（#projects など）と data 属性が見ている。
-
-   ── hatch up の名称について ───────────────────────
-   公開台帳（maimai_os/ligula/web/publication-control.md）は、この取り組みを
-   「人材育成の社会的意義と思想のみ。開始時期・提供内容・実績は不可」としていた。
-   2026-12-05 の指示書で今井さんが「hatch up は共同事業構想として紹介します。
-   人材プールや内部の事業戦略は掲載しません。共同事業先の名称は掲載承認後に追加します」
-   と明記したので、**名称と「共同事業構想である」ことまでを出す。**
-   相手の社名、始める時期、提供する内容、人材プールの話は出さない。 */
+   切り方は `headline` の配列で持つ。1要素が広い画面での1行。 */
 
 export type Ground = "dark" | "navy" | "paper" | "brand";
 
-export type Face = {
-  /** URL と data 属性で使う名前 */
+export type Cta = { label: string; href: string };
+
+export type Section = {
+  /** URL と data 属性で使う名前。既存の錨を壊さない */
   id: string;
   /** 画面に出る英語の札 */
   label: string;
-  /** 見出し。1要素が広い画面での1行 */
   headline: readonly string[];
-  /** 狭い画面で切り方を変えるときだけ */
   headlineNarrow?: readonly string[];
-  /** 本文。指定文章を1段落につないだもの */
   body: string;
-  /** 補助の一行。指定文章にあるものだけ */
   note?: string;
-  cta?: { label: string; href: string };
+  ctas?: readonly Cta[];
   ground: Ground;
 };
 
+/* ── 01 HERO ──────────────────────────────────
+   ファーストビューだけで事業領域が分かるようにする。
+   理念だけを出して終わらせない。本文で3事業を名指しする。 */
 export const hero = {
   en: "Possibilities are endless.",
   headline: ["組み合わせは、", "無限だ。"],
-  body: "人と技術、企業とアイデア。異なる可能性を組み合わせ、新しい価値を生み出す。",
+  body:
+    "株式会社Ligulaは、Web・システム開発、業務運用、新規事業開発を手がける共創型の事業開発会社です。",
+  ctas: [
+    { label: "事業紹介", href: "#business" },
+    { label: "私たちについて", href: "/thoughts/" },
+  ] as const,
   ground: "dark" as Ground,
 };
 
-export const FACES: readonly Face[] = [
+/* ── 02 BUSINESS ──────────────────────────────
+   3つの事業。キューブの3面がそれぞれに対応する。
+   面を押さなくても読めるよう、ここに文章とリンクを全部置く。 */
+export type Business = {
+  no: string;
+  /** キューブのどの面か。+X / +Y / +Z の角から3面が同時に見える */
+  face: "x" | "y" | "z";
+  en: string;
+  ja: string;
+  body: string;
+  /** 引き受ける仕事。事業の中身が一目で分かるように並べる */
+  does: readonly string[];
+  cta: Cta;
+};
+
+export const BUSINESS: readonly Business[] = [
   {
-    id: "about",
-    label: "ABOUT",
-    headline: ["共創は、私たちの原点。"],
-    headlineNarrow: ["共創は、", "私たちの原点。"],
-    body: "Ligulaは創業以来、さまざまな企業や人と共に新しい価値や事業を生み出してきました。異なる強みを掛け合わせ、一社では実現できない可能性を形にします。",
-    cta: { label: "会社について", href: "/company/" },
-    ground: "navy",
+    no: "01",
+    face: "z",
+    en: "BUILD",
+    ja: "開発事業",
+    body:
+      "Webサイトや業務システムの開発を通じて、事業の課題やアイデアを形にします。企画から設計、開発まで一貫して支援します。",
+    does: ["Webサイト制作", "Webアプリケーション開発", "業務システム開発", "AI活用・業務自動化"],
+    cta: { label: "開発事業について", href: "/service/#build" },
   },
   {
-    id: "development",
-    label: "DEVELOPMENT",
-    headline: ["技術をつくる。", "事業を、共につくる。"],
-    body: "対話を通じて事業への理解を深め、企画から設計、開発までを共に進めます。Webサイト、業務システム、AIなど、事業に必要な技術を実装します。",
-    cta: { label: "開発について", href: "/service/" },
-    ground: "dark",
+    no: "02",
+    face: "x",
+    en: "OPERATE",
+    ja: "業務支援事業",
+    body:
+      "Web運営やイベント受付などの業務を支援します。現場で得られた知見を活かし、業務の効率化と継続的な改善に取り組みます。",
+    does: ["Webサイト運営", "メディア運用", "BPO", "イベント受付・運営支援", "業務改善・自動化"],
+    cta: { label: "業務支援事業について", href: "/service/#operate" },
   },
   {
-    id: "local-fde",
-    label: "LOCAL TALENT",
-    headline: ["技術と対話力を、", "地域の力に。"],
-    body: "地域の企業と直接対話し、課題の発見から技術の実装までを担う。技術力とコミュニケーション能力を兼ね備えたローカルFDE人材の育成に取り組みます。",
-    note: "共同事業構想「hatch up」として準備しています。",
-    ground: "paper",
-  },
-  {
-    id: "operations",
-    label: "ON SITE",
-    headline: ["現場にいるから、", "つくれるものがある。"],
-    body: "Web運営やイベント受付などの業務を担い、現場で見つけた課題を技術によって改善する。業務運用と開発を一体として考えます。",
-    cta: { label: "業務運用について", href: "/service/event/" },
-    ground: "dark",
-  },
-  {
-    id: "products",
-    label: "WHAT'S NEXT",
-    headline: ["一つの共創から、", "次の可能性へ。"],
-    body: "現場で得られた知見や技術を活かし、新しいプロダクトやサービスを生み出します。",
-    cta: { label: "プロダクトを見る", href: "/service/tarareba-board/" },
-    ground: "navy",
-  },
-  {
-    id: "projects",
-    label: "WORKS",
-    /* 広い画面でも2行で組む。1行に収めると、文字の列（最大 3.4rem × 12字 = 653px）が
-       文字の置き場所（画面幅 1440 で 634px）に収まらず、「きたもの。」だけが
-       次の行へ落ちる。切る場所は「共に」のあと。意味のまとまりで切っている。 */
-    headline: ["共に", "生み出してきたもの。"],
-    body: "異なる強みを持つパートナーとの共創プロジェクトを紹介します。",
-    note: "キューブのピースを押すと、その実績に移ります。",
-    cta: { label: "実績を見る", href: "/works/" },
-    ground: "dark",
-  },
-  {
-    id: "vision",
-    label: "VISION",
-    headline: ["共創の単位を、", "広げていく。"],
-    body: "人と人から、人と企業へ。企業と企業から、産業と産業へ。",
-    ground: "navy",
+    no: "03",
+    face: "y",
+    en: "CREATE",
+    ja: "新規事業開発",
+    body:
+      "企業や人の強みを掛け合わせ、新しいサービスや事業を生み出します。自社プロダクトの開発や、パートナーとの共同事業に取り組んでいます。",
+    does: ["自社サービス開発", "共同事業開発", "プロダクト開発", "新規事業の企画・実装"],
+    cta: { label: "新規事業開発について", href: "/service/#create" },
   },
 ];
 
+export const business: Section = {
+  id: "business",
+  label: "BUSINESS",
+  headline: ["私たちの事業"],
+  body: "企画から開発、運用まで。企業の事業づくりを、3つの形で支援します。",
+  ground: "navy",
+};
+
+/* ── 03 ABOUT ─────────────────────────────────
+   共創は独立した事業ではなく、すべての事業に共通する考え方。
+   ここでは短く置き、文化・理念・沿革は下層で紹介する。 */
+export const about: Section = {
+  id: "about",
+  label: "ABOUT",
+  headline: ["型を破り、", "世界を広げる。"],
+  body: "企業や人の強みを掛け合わせ、新しい価値を生み出す。共創は、私たちの事業の原点です。",
+  ctas: [{ label: "私たちについて", href: "/thoughts/" }],
+  ground: "paper",
+};
+
+/* ── 04 WORKS ─────────────────────────────────
+   代表的なものだけ。全部はプロジェクト一覧に置く。
+   キューブに乗る枚数は content/projects.ts の `featured` が決める。 */
+export const works: Section = {
+  id: "works",
+  label: "WORKS",
+  headline: ["共創プロジェクト"],
+  body: "私たちが手がけてきたプロジェクトをご紹介します。",
+  note: "キューブのピースを押すと、そのプロジェクトに移ります。",
+  ctas: [{ label: "すべてのプロジェクトを見る", href: "/works/" }],
+  ground: "dark",
+};
+
+/* ── 05 VISION ────────────────────────────────
+   **将来構想を現在の事業一覧に混ぜない。**
+   ここは入口だけ。中身は長期ビジョンのページに置く。 */
+export const vision: Section = {
+  id: "vision",
+  label: "VISION",
+  headline: ["共創の、", "その先へ。"],
+  body: "テクノロジーで、時間を。事業で、幸福を。資本で、未来を。",
+  ctas: [{ label: "私たちの長期ビジョン", href: "/vision/" }],
+  ground: "navy",
+};
+
+/* ── 06 CONTACT ───────────────────────────────
+   id="say" を外さない。現行サイトから続いている /inquiry/ がここを指している。 */
 export const contact = {
+  id: "say",
   label: "CONTACT",
   headline: ["次の可能性を、", "一緒に。"],
-  body: "事業の課題や、新しく取り組みたいこと。まずは、お話を聞かせてください。",
+  body: "開発・業務支援・共同事業に関するご相談をお待ちしています。",
   mail: "info@ligula.jp",
   ground: "brand" as Ground,
 };
 
-/* キューブのピースに貼る実績の画像。
-   公開台帳で承認済みのものだけ。架空の実績もロゴも作らない（§5）。
-   9枚に満たないぶんは、抽象的な地のままにする。
-
-   2026-12-05、N-Match を外した。今井さんの「許可前なので下げて」による。
-   承認が下りたら、この並びに戻す（画像は docs/pending-assets/ にある）。 */
-export const PIECE_WORKS: ReadonlyArray<{ src: string; name: string }> = [
-  { src: "/img/works/hotta-top.webp", name: "ほった眼科" },
-  { src: "/img/works/liguee-top.webp", name: "Liguee" },
-  { src: "/img/works/yume-top.webp", name: "夢を語る会" },
-  { src: "/img/works/board-monitor.webp", name: "たらればボード" },
-  { src: "/img/works/ad2020-cover.webp", name: "Ligula広告 20_20" },
-  { src: "/img/works/spalie-art.webp", name: "Spalie" },
-  { src: "/img/works/liguradio-top.webp", name: "LiguRadio" },
-  { src: "/img/works/soken-top.webp", name: "Ligula創研" },
-];
+/** 停留所の並び。キューブの動きとページの節が同じ順を見る。 */
+export const SECTIONS: readonly Section[] = [business, about, works, vision];
