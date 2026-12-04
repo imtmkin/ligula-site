@@ -38,29 +38,40 @@ const BOX = { viewBox: "0 0 400 240", xmlns: "http://www.w3.org/2000/svg" } as c
    仕組みの図を3度描いたが（伸びる棒グラフ → 折れ線 → 絞り込みと打ち切り）、
    どれも**この事業が何を納めるのかが見えなかった**。納めるのは画面なので、画面を描く。
 
+   同日、「もうちょっと細かく作っても良い」で密度を上げた。
+   右端の縦棒＝スクロールの位置。1画面で終わらない長さの版面だと分かるようにする。
+   下の3つは、見出しの下に続く節。
+
    差し色＝釦。本文が「追う数字を最初にひとつ決めて」と言っている、その数字が
    立つ場所。版面の中でここだけ色が付いているので、何を見ているかが分かる。 */
 function Web() {
+  const cards = [34, 148, 262];
   return (
     <svg {...BOX} className="fig" aria-hidden="true">
       <g className="fig__fill">
-        <rect x={40} y={62} width={170} height={16} />
-        <rect x={40} y={84} width={130} height={16} />
-        <rect x={240} y={62} width={124} height={98} />
+        <rect x={34} y={54} width={150} height={14} />
+        <rect x={34} y={73} width={112} height={14} />
+        <rect x={206} y={54} width={152} height={88} />
+        <rect x={370} y={46} width={6} height={74} />
+        {cards.map((x) => <rect key={x} x={x + 8} y={174} width={88} height={18} />)}
       </g>
       <g className="fig__line">
-        <rect x={18} y={20} width={364} height={200} />
-        <path d="M18 46 H382" />
-        {[34, 48, 62].map((x) => <circle key={x} cx={x} cy={33} r={4} />)}
-        <rect x={82} y={26} width={148} height={14} />
-        <path d="M40 112 H206" />
-        <path d="M40 126 H178" />
-        {[40, 152, 264].map((x) => (
-          <rect key={x} x={x} y={176} width={x === 264 ? 100 : 96} height={32} />
+        <rect x={18} y={14} width={364} height={212} />
+        <path d="M18 40 H382" />
+        {[32, 45, 58].map((x) => <circle key={x} cx={x} cy={27} r={4} />)}
+        <rect x={76} y={20} width={160} height={14} />
+        <path d="M34 99 H180" />
+        <path d="M34 110 H156" />
+        <path d="M18 156 H366" />
+        {cards.map((x) => (
+          <g key={x}>
+            <rect x={x} y={166} width={104} height={46} />
+            <path d={`M${x + 8} 202 H${x + 76}`} />
+          </g>
         ))}
       </g>
       <g className="fig__accent">
-        <rect x={40} y={140} width={78} height={22} />
+        <rect x={34} y={120} width={66} height={20} />
       </g>
     </svg>
   );
@@ -69,62 +80,86 @@ function Web() {
 /* 02 システム開発 — 管理画面
    2026-12-05、今井さんの指示「システムはSaaSみたいに左にメニューがあるダッシュボード風」。
    前は業務の流れを分ける図だった。本文とは合っていたが、**納品物が見えなかった。**
+   同日「もうちょっと細かく」で、検索欄・図表・一覧を足した。
 
-   数字は書かない（要件 §7「架空の数値」）。数のあるところは帯と行で置く。
+   数字は書かない（要件 §7「架空の数値」）。数のあるところは帯と棒で置く。
    差し色＝いま開いている項目。業務ごとに画面を作るので、項目が増える前提の形にする。 */
 function System() {
-  const menu = [58, 82, 130, 154, 178];
+  const menu = [58, 78, 138, 158, 178];
+  const tiles = [
+    [120, 74],
+    [204, 74],
+    [288, 80],
+  ] as const;
+  const bars = [30, 48, 24, 56, 40];
   return (
     <svg {...BOX} className="fig" aria-hidden="true">
       <g className="fig__fill">
-        <rect x={130} y={28} width={86} height={14} />
-        {[138, 218, 298].map((x) => (
-          <rect key={x} x={x} y={92} width={34} height={14} />
+        <rect x={30} y={28} width={48} height={12} />
+        <rect x={120} y={24} width={74} height={12} />
+        {tiles.map(([x]) => <rect key={x} x={x + 10} y={86} width={30} height={12} />)}
+        {bars.map((h, i) => (
+          <rect key={i} x={130 + i * 22} y={206 - h} width={14} height={h} />
         ))}
       </g>
       <g className="fig__line">
-        <rect x={18} y={20} width={364} height={200} />
-        <path d="M114 20 V220" />
-        <path d="M114 54 H382" />
-        {menu.map((y) => <path key={y} d={`M32 ${y} H98`} />)}
-        {[130, 210, 290].map((x) => (
-          <rect key={x} x={x} y={70} width={x === 290 ? 74 : 70} height={48} />
-        ))}
-        <rect x={130} y={132} width={234} height={74} />
-        <path d="M130 156 H364" />
-        <path d="M130 180 H364" />
+        <rect x={18} y={14} width={364} height={212} />
+        <path d="M106 14 V226" />
+        <path d="M106 48 H382" />
+        {menu.map((y) => <path key={y} d={`M30 ${y} H92`} />)}
+        <rect x={250} y={22} width={118} height={16} />
+        {tiles.map(([x, w]) => <rect key={x} x={x} y={62} width={w} height={44} />)}
+        <rect x={120} y={118} width={128} height={96} />
+        <rect x={258} y={118} width={110} height={96} />
+        <path d="M258 142 H368" />
+        <path d="M258 166 H368" />
+        <path d="M258 190 H368" />
       </g>
       <g className="fig__accent">
-        <rect x={26} y={98} width={78} height={18} />
+        <rect x={24} y={89} width={82} height={18} />
       </g>
     </svg>
   );
 }
 
-/* 03 イベント受付代行
-   ばらばらに来た人が、ひとつの受付を通って、並んだ状態で出ていく。
-   設計して当日立つのは、この真ん中の1本。差し色＝受付の台。 */
+/* 03 イベント受付代行 — 会場の導線図
+   2026-12-05 描き直した（今井さん「イベント受付代行はもっと直したい」）。
+   前はばらばらの点が門を通って整列する図で、**どこの話か分からなかった。**
+
+   01 と 02 が画面の図なのに対し、こちらは画面を納めない仕事なので、
+   **現場の平面図**にする。本文の「前もって名簿の作り方、当日の導線、
+   必要な人数と道具を決めてお渡しします」の、その導線そのもの。
+   左の外＝ばらばらに来る人、壁の切れ目＝入口、中＝会場。
+   差し色＝受付の台。当日、人が立つのはここ。 */
 function Event() {
-  const loose: ReadonlyArray<readonly [number, number]> = [
-    [28, 54], [62, 98], [24, 142], [70, 178], [46, 26],
-    [92, 60], [98, 136], [64, 206], [112, 98],
+  const queue: ReadonlyArray<readonly [number, number]> = [
+    [28, 104], [44, 86], [44, 124], [60, 100], [60, 140], [74, 118],
   ];
-  const tidy: Array<[number, number]> = [];
-  for (let r = 0; r < 3; r++) {
-    for (let c = 0; c < 3; c++) tidy.push([288 + c * 34, 76 + r * 44]);
-  }
+  /* 会場の中。3×3 は区画の例で、数に意味はない。 */
+  const hall: ReadonlyArray<readonly [number, number]> = [
+    [256, 48], [298, 48], [340, 48],
+    [256, 104], [298, 104], [340, 104],
+    [256, 160], [298, 160], [340, 160],
+  ];
   return (
     <svg {...BOX} className="fig" aria-hidden="true">
       <g className="fig__line">
-        {loose.map(([x, y]) => <circle key={`l${x}-${y}`} cx={x} cy={y} r={5} />)}
-        {tidy.map(([x, y]) => <circle key={`t${x}-${y}`} cx={x} cy={y} r={5} />)}
-        <path d="M168 20 V220" />
-        <path d="M212 20 V220" />
-        <path d="M128 120 H168" />
-        <path d="M212 120 H258" />
+        {queue.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={5} />)}
+        {/* 会場の壁。左の 92〜148 が開いている＝入口 */}
+        <path d="M86 20 H382" />
+        <path d="M382 20 V220" />
+        <path d="M86 220 H382" />
+        <path d="M86 20 V92" />
+        <path d="M86 148 V220" />
+        {/* 導線。入口 → 受付 → 会場の中へ */}
+        <path d="M86 120 H132" />
+        <path d="M192 120 H230" />
+        <path d="M230 66 V178" />
+        {[66, 122, 178].map((y) => <path key={y} d={`M230 ${y} H256`} />)}
+        {hall.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width={36} height={36} />)}
       </g>
       <g className="fig__accent">
-        <rect x={168} y={108} width={44} height={24} />
+        <rect x={132} y={100} width={60} height={40} />
       </g>
     </svg>
   );
