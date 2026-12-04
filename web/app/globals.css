@@ -1897,7 +1897,10 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   font-size:var(--t--1); line-height:1.6; color:var(--ink-quiet); cursor:pointer;
 }
 .wkf__l:hover{ border-color:var(--brand); color:var(--ink-strong) }
-.wkf__n{ font-size:.85em; opacity:.7 }
+/* 件数。`.mono` が自分で色（--ink-quiet）を持っているので、**札の色を継がせる。**
+   継がせないと、選ばれている札（地がブランド色・文字が白）の上に
+   濃い灰色の数字が乗って、地とほぼ同じ値になり消える（2026-12-05 本番で実測）。 */
+.wkf__n{ font-size:.85em; opacity:.75; color:inherit }
 .wkf__r:checked + .wkf__l{
   background:var(--brand); border-color:var(--brand); color:var(--white);
 }
