@@ -64,6 +64,21 @@ type Own = {
   shot?: { src: string; w: number; h: number };
 };
 
+/* お客さまから引き受けた案件。掲載の許可をいただいたものだけを置く。
+
+   2026-12-05 今井の指示で ほった眼科 を追加した。
+   **要確認: 掲載の許可を取れているか。**`publication-control.md` の決まりでは、
+   会社名・施設名・画面・写真を出すには先方の許可が要る。許可が未確認のあいだは本番に出さない。
+   改修の時期と範囲、画面を載せてよいかも記録が無いので、ここには書いていない。 */
+const CLIENT: ReadonlyArray<Own> = [
+  {
+    name: "ほった眼科",
+    state: "ホームページ改修",
+    body: "京都府長岡京市の眼科。ホームページの改修を引き受けました。",
+    href: "https://www.hottaganka.com/",
+  },
+];
+
 const LIVE: ReadonlyArray<Own> = [
   {
     when: "2022〜",
@@ -80,6 +95,14 @@ const LIVE: ReadonlyArray<Own> = [
     body: "月に一度、自分のやりたいことや将来を語り合う集まり。2026年8月に、申し込みから当日の受付までをまとめた専用のツールを公開しました。",
     href: "https://yume.liguee.net/",
     shot: { src: "/img/works/yume-top.webp", w: 784, h: 499 },
+  },
+  /* 2026-12-05 今井の指示で追加。
+     **要確認: 自社の事業として置いてよいか**（学生寮の側から引き受けた案件なら、
+     ここではなく上の「引き受けた案件」に移す）。始めた時期と公開先も記録が無い。 */
+  {
+    name: "N-Match",
+    state: "続いている",
+    body: "学生寮の中を活性化するためのアプリ。開発を担当しています。",
   },
   {
     when: "2026〜",
@@ -159,10 +182,10 @@ export default function WorksPage() {
       <section className="sec lede on-dark sec--open" data-scene="11" aria-labelledby="wk-h">
         <p className="mono wk__label">Works</p>
         <h1 id="wk-h" className="sec__h lede__h">
-          つくったものを、<br />一枚に並べます。
+          つくったもの、<br />直したもの。
         </h1>
         <p className="sec__lead">
-          お客さまから引き受けている仕事が4つ。自社で立ち上げて運用してきた事業が8つ。
+          お客さまから引き受けた開発と改修。自社で立ち上げて運用してきた事業。
           続いているものだけでなく、終えたものも同じ場所に置いています。
         </p>
       </section>
@@ -172,9 +195,8 @@ export default function WorksPage() {
           <p className="mono">Commissioned</p>
           <h2 id="wk-kind-h" className="sec__h">引き受けている仕事</h2>
           <p className="sec__lead">
-            お客さまの案件は、掲載の許可をいただいたものから順に載せます。
+            掲載の許可をいただいたものから順に載せています。
             許可をいただく前に、会社名も、施設名も、画面も、写真も出しません。
-            いまここに書けるのは、どういう仕事を引き受けているかまでです。
           </p>
         </div>
         <ul className="wk__kinds">
@@ -185,6 +207,13 @@ export default function WorksPage() {
               <a href={k.href}>くわしい話<span aria-hidden="true"> →</span></a>
             </li>
           ))}
+        </ul>
+
+        <h3 className="wkg__band">
+          引き受けた案件<span className="mono wkg__count">{CLIENT.length}</span>
+        </h3>
+        <ul className="wkg">
+          {CLIENT.map((o) => <Tile key={o.name} o={o} />)}
         </ul>
       </section>
 
