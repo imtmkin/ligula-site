@@ -1,3 +1,6 @@
 .DS_Store
 .netlify/
 .taste-skill/
+
+# 文言を見るための抜き出し。tools/extract-copy.py で作り直せるので置かない
+サイトの文言一覧.html
