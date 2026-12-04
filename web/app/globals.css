@@ -1230,13 +1230,15 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   border-top:1px solid var(--rule) }
 /* 2026-12-05 右の列に事業の図を置いたので 13rem では狭い。18rem に広げる。
    本文は max-width:50ch で止まっているので、こちらを広げても行長は変わらない。 */
+/* 2026-12-05 先頭の番号の列をやめた。同じページの「私たちの事業」も 01〜03 を持ち、
+   「02」が2つ出ていたため（詳しくは app/service/page.tsx の覚書）。
+   行の区切りは下の罫がしているので、番号が無くても並びは読める。 */
 .svc__row{
-  display:grid; grid-template-columns:4rem minmax(0,1fr) minmax(0,18rem);
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,18rem);
   gap:0 var(--col-gap);
   padding-block:clamp(2.4rem,6vh,4rem);
   border-bottom:1px solid var(--rule);
 }
-.svc__no{ font-size:var(--t-1); color:var(--accent-ink) }
 .svc__name{ font-size:var(--t-2); color:var(--ink-strong); line-height:1.3 }
 .svc__en{ margin-top:.35rem; color:var(--ink-quiet) }
 .svc__lead{ margin-top:1.4rem; font-size:var(--t-1); line-height:1.7; color:var(--ink-strong);
@@ -1504,8 +1506,8 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 @media (max-width:900px){
   .lede{ padding-block:clamp(7.5rem,18vh,10rem) clamp(3rem,7vh,5rem) }
   .lede__h{ text-wrap:balance }
-  .svc__row{ grid-template-columns:3rem minmax(0,1fr) }
-  .svc__side{ grid-column:2; margin-top:1.8rem }
+  .svc__row{ grid-template-columns:minmax(0,1fr) }
+  .svc__side{ grid-column:1; margin-top:1.8rem }
   .svc__does{ border-left:0; padding-left:0 }
   /* 図は本文の下で全幅になると大きすぎる。半分に抑える */
   .svc__side .figbox{ max-width:22rem }
@@ -1803,6 +1805,72 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .biz-sec .sec__h{ grid-column:1 / -1 }
 .biz--page{ grid-column:1 / -1; margin-top:2rem }
 .biz--page .biz__h{ font-size:var(--t-2) }
+
+/* ── 料金（/service/）─────────────────────────────
+   2026-12-05 追加。金額は app/service/page.tsx の STEPS、正本は
+   maimai_os/ligula/pricing.md。**段に番号を振らない**（02 が二重になるため）。
+
+   無料の「サイトを見る」は段の外に置くので、罫ではなく枠で囲って並べない。
+   罫で並べると、段のいちばん下の無料プランに見える。 */
+.prc__say{ grid-column:1 / span 7 }
+.prc__other{ grid-column:9 / -1; align-self:end; margin-bottom:.4rem;
+  font-size:var(--t--1); color:var(--ink-quiet); line-height:1.95 }
+
+.prc__free{
+  grid-column:1 / -1; margin-top:clamp(2.4rem,5vh,3.6rem);
+  display:grid; gap:.75rem; justify-items:start;
+  border:1px solid var(--brand);
+  padding:clamp(1.6rem,3.4vh,2.4rem) clamp(1.4rem,3vw,2.2rem);
+  background:color-mix(in srgb, var(--brand) 12%, transparent);
+}
+.prc__tag{ font-size:var(--t--1); letter-spacing:.16em; color:var(--accent-ink) }
+.prc__free-h{ margin:0; font-size:var(--t-2); font-weight:500; color:var(--ink-strong);
+  line-height:1.35 }
+.prc__free-body{ max-width:46em; line-height:1.95; word-break:auto-phrase }
+/* 無料で出すときの線。隠さずに出す。あとで断る理由にしないため。 */
+.prc__rules{ display:flex; flex-wrap:wrap; gap:.4rem .45rem;
+  margin:.1rem 0 .5rem; padding:0; list-style:none }
+.prc__rules li{ font-size:var(--t--1); line-height:1.6; color:var(--ink-quiet);
+  padding:.28em .7em; border:1px solid var(--rule); border-radius:999px }
+
+.prc__steps-h{ grid-column:1 / -1; margin-top:clamp(2.8rem,6.5vh,4.4rem);
+  font-size:var(--t-2); font-weight:500; color:var(--ink-strong) }
+.prc__steps-lead{ grid-column:1 / span 8; margin-top:.9rem; line-height:1.95 }
+.prc__steps{ grid-column:1 / -1; margin:1.7rem 0 0; padding:0; list-style:none;
+  border-top:1px solid var(--rule) }
+.prc__i{
+  display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,14rem);
+  gap:.5rem var(--col-gap); align-items:baseline;
+  padding-block:clamp(1.2rem,2.6vh,1.7rem);
+  border-bottom:1px solid var(--rule);
+}
+.prc__name{ margin:0; font-size:var(--t-1); font-weight:500; line-height:1.4;
+  color:var(--ink-strong) }
+.prc__body{ max-width:40em; line-height:1.9; word-break:auto-phrase }
+/* 金額は右端で揃える。縦に並ぶと、段が上がるほど増えることが一目で分かる。
+   折れてよい場所は tsx の配列が決める。かたまりの中では折らない
+   （`word-break:keep-all` だけだと「10,000〜」で割れた）。 */
+.prc__price{ font-size:var(--t-1); line-height:1.5; color:var(--accent-ink);
+  justify-self:end; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0 .4em }
+.prc__price span{ white-space:nowrap }
+.prc__fine{ grid-column:1 / -1; margin:1.9rem 0 0; padding:0; list-style:none;
+  display:grid; gap:.55rem; max-width:62em;
+  font-size:var(--t--1); line-height:1.85; color:var(--ink-quiet) }
+.prc__fine li{ position:relative; padding-left:1rem }
+.prc__fine li::before{ content:""; position:absolute; left:0; top:.9em;
+  width:.4rem; height:1px; background:var(--brand) }
+
+@media (max-width:900px){
+  .prc__say, .prc__other, .prc__steps-lead{ grid-column:1 / -1 }
+  .prc__other{ margin-top:1.4rem; margin-bottom:0 }
+  /* 3列は狭い画面で名前も金額も折れる。名前と金額を同じ行に、説明はその下に。
+     並べる順は tsx が 名前→説明→金額 なので、置き場所をここで指定する。
+     指定しないと金額が説明の次の行に落ちて、段の名前から離れる。 */
+  .prc__i{ grid-template-columns:minmax(0,1fr) auto; row-gap:.7rem }
+  .prc__name{ grid-column:1; grid-row:1 }
+  .prc__price{ grid-column:2; grid-row:1 }
+  .prc__body{ grid-column:1 / -1; grid-row:2 }
+}
 
 /* ── プロジェクトの絞り込み（/works/）─────────────────
    2026-12-05 追加。JavaScript を使わない。
