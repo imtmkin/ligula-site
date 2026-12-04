@@ -76,6 +76,9 @@ const CLIENT: ReadonlyArray<Own> = [
     state: "ホームページ改修",
     body: "京都府長岡京市の眼科。ホームページの改修を引き受けました。",
     href: "https://www.hottaganka.com/",
+    /* 2026-12-05 今井の指示でトップの画面を入れた。掲載許可は取れている（2026-12-05 本人確認）。
+       公開中のサイトをそのまま写したもので、加工していない。 */
+    shot: { src: "/img/works/hotta-top.webp", w: 800, h: 537 },
   },
 ];
 
@@ -103,6 +106,11 @@ const LIVE: ReadonlyArray<Own> = [
     name: "N-Match",
     state: "続いている",
     body: "学生寮の中を活性化するためのアプリ。開発を担当しています。",
+    /* 2026-12-05 今井から受け取った画面。入居者の一覧と、手元で見たときの画面。
+       切り抜かない（object-fit:contain）。
+       **出す前に確認が要る。**映っている名前と部屋番号が本物の入居者なら、
+       CLAUDE.md の「住人の情報は置かない」に当たる。見本の中身なら問題ない。 */
+    shot: { src: "/img/works/n-match.webp", w: 1600, h: 1114 },
   },
   {
     when: "2026〜",
@@ -121,6 +129,9 @@ const ENDED: ReadonlyArray<Own> = [
     state: "提供終了",
     body: "月額300円から看板を掲載できる広告プラットフォーム。事業方針の見直しにともない、2026年8月13日に提供を終了しました。",
     href: "/20_20_se/",
+    /* 当時の案内資料の表紙。資料の中では「Ligula型広告」と書いてあるが、
+       提供終了のお知らせに合わせて、ここでの名前は「Ligula広告 20_20」にそろえる。 */
+    shot: { src: "/img/works/ad2020-cover.webp", w: 1440, h: 810 },
   },
   {
     when: "〜2025-12",
@@ -128,6 +139,12 @@ const ENDED: ReadonlyArray<Own> = [
     state: "事業譲渡",
     body: "「地球と自分の未来を考える」を掲げたアパレルブランド。株式会社WASABI のほうが前に進められると判断し、2025年12月16日に事業を譲渡しました。",
     href: "/spalie_ma/",
+    /* ブランドの絵。元の画像は Spalie と Liguee を左右に並べたもので、
+       右半分には人物の顔が写っている。**左半分だけを使う。**
+       本人の許可が確認できていない写真は出さない。
+       そのうえで横長に切った。縦長のまま枠（16:10）に収めると左右が大きく空き、
+       となりの9枚と並んだときに1枚だけ小さく見えるため。絵なので切っても別物に見えない。 */
+    shot: { src: "/img/works/spalie-art.webp", w: 960, h: 600 },
   },
   {
     when: "〜2026",
@@ -135,23 +152,37 @@ const ENDED: ReadonlyArray<Own> = [
     state: "開発終了",
     body: "各サービスをひとつのアカウントでつなぐ共通IDとポータル。受託に軸を移したため、新しい機能の開発は行っていません。",
     href: "/ligula_id_pr/",
+    /* **仮の画像。**ポータルそのもののトップ画面が手元に残っていなかったので、
+       ポータルで提供していたアプリの1つ（やりたいことメーカー）の画面を当てている。
+       ポータルの画面が出てきたら差し替える。 */
+    shot: { src: "/img/works/ligula-app.webp", w: 1440, h: 900 },
   },
   {
     name: "LiguRadio / シン・LiguRadio",
     state: "更新終了",
     body: "気になるトピックをゲストと話し合うポッドキャスト。高校生起業家3人で始め、のちに代表がひとりで発信する形に変えて続けました。",
+    shot: { src: "/img/works/liguradio-top.webp", w: 960, h: 540 },
   },
   {
     name: "Ligula創研",
     state: "終了",
     body: "現場の課題を聞き出すインタビュー記事を発信していたWebメディア。LiguRadio のサイト内で運営していました。",
+    /* LiguRadio のサイト内の記事一覧。本文にあるとおり、独立したサイトではない。 */
+    shot: { src: "/img/works/soken-top.webp", w: 960, h: 540 },
   },
 ];
 
 /* タイル1枚。名前のリンクが面いっぱいに広がるので、タイルのどこを押しても行ける。
-   リンクの無いものは名前がそのまま見出しになる。 */
+   リンクの無いものは名前がそのまま見出しになる。
+
+   2026-12-05 今井の指示で、実績はすべて新しいタブで開く。
+   一覧を見ている途中でこのページを失わないようにするため。
+   rel に noopener を付ける。これが無いと、開いた先の画面から
+   こちらのタブを別のページに差し替えられる（window.opener 経由）。 */
 function Tile({ o }: { o: Own }) {
-  const name = o.href ? <a href={o.href}>{o.name}</a> : o.name;
+  const name = o.href
+    ? <a href={o.href} target="_blank" rel="noopener noreferrer">{o.name}</a>
+    : o.name;
   return (
     <li className={o.href ? "wkc wkc--hit" : "wkc"}>
       {o.shot ? (
