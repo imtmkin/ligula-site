@@ -1542,3 +1542,167 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
       animation-range:entry 8% entry 52% }
   }
 }
+
+/* ══════════════════════════════════════════════════
+   トップページ — キューブの舞台
+   2026-12-05、指示書（緊急修正版）に沿ってゼロから組んだ。
+   前のトップの `.hero` `.pieces` `.cc` `.bld` `.fde` `.biz` `.st`（旧）
+   `.bey` `.contact` は、このページでは一切使っていない。
+   下層ページがまだ使っているので、規則そのものは消していない。
+   ══════════════════════════════════════════════════ */
+
+/* 画面いっぱいの Canvas を1枚、固定で敷く。
+   舞台は当たり判定を持たない。キューブのピースを押せるように、
+   Canvas だけが押せる。文章の箱も押せる。その2つの隙間は素通りする。 */
+.stage{ position:fixed; inset:0; z-index:0; pointer-events:none }
+.stage__canvas{ position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:auto; display:block }
+
+/* WebGL が無い端末。舞台ごと消す。文章は下の HTML に全部ある。 */
+.stage[data-no-webgl]{ display:none }
+
+/* 文字の層。キューブの上に重なる。
+   **pointer-events を切る**。main は紙面いっぱいに広がっているので、
+   そのままだとキューブへの click を全部こちらが受け取ってしまい、
+   ピースを押しても何も起きない（実測で確認した）。
+   文字の塊だけが `.st__say` などで受け取りを戻す。 */
+.cubepage{ position:relative; z-index:1; pointer-events:none }
+
+/* ── 停留所 ───────────────────────────────────
+   1つが画面1枚ぶん。ここでスクロールを受けて、層が90度回る。
+   地の色は body が持つ（--page-ground）。節に色を塗らない。
+   塗ると、後ろのキューブが隠れる。 */
+.st{
+  position:relative;
+  min-height:100svh;
+  display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--col-gap);
+  padding-inline:var(--gutter);
+  padding-block:clamp(5rem,12vh,8rem);
+  align-content:center;
+  pointer-events:none;              /* 文字の箱だけが受ける */
+  color:var(--ink);
+}
+.st__say, .st__top, .st__bottom{ pointer-events:auto }
+
+/* 6段。5段だと 1440px で 530px しかなく、「事業を、共につくる。」の10字
+   （55px × 10 = 550px）が入らず、まとまりの途中で折れていた（指示書 §8）。 */
+.st--left  .st__say{ grid-column:1 / span 6 }
+.st--right .st__say{ grid-column:7 / -1 }
+.st--center .st__say{ grid-column:1 / -1; justify-self:center;
+  max-width:44rem; text-align:center }
+
+/* ファーストビュー。文字を上と下に分けて、真ん中をキューブに空ける。 */
+/* ファーストビュー。文字は上の塊と下の塊に分かれ、真ん中をキューブに空ける。
+   上の余白は**貼り付くヘッダーのぶん**。320px ではヘッダーが2段になって
+   92px を超えるので、見出しの1行目が帯の下に潜った。実測して 7rem まで取った。 */
+.st--hero{ align-content:space-between; row-gap:2rem }
+/* 狭い画面の `.st{ padding-block }` が後ろに来るので、
+   同じ強さだと上書きされる。class を2つ重ねて勝たせる。 */
+.st.st--hero{ padding-block-start:clamp(7rem, 12vh, 9rem) }
+.st__top{ grid-column:1 / -1 }
+.st__bottom{ grid-column:1 / -1; display:grid; gap:1.4rem; justify-items:start }
+
+.st__en{ font-size:var(--t--1); letter-spacing:.16em; color:var(--ink-quiet) }
+.st__h{
+  margin-top:.5em;
+  font-size:var(--t-3); font-weight:500; line-height:1.34;
+  color:var(--ink-strong);
+}
+/* ヒーローだけ大きい。指定の2行しか置かないので、ここで効かせる。 */
+.st__h--hero{ font-size:var(--t-5); line-height:1.12; letter-spacing:-.01em }
+
+.st__body{
+  margin-top:1.5rem;
+  max-width:38em;                   /* PC で30〜45字（§8）*/
+  line-height:2.05; word-break:auto-phrase;
+}
+.st__note{ margin-top:1rem; font-size:var(--t-0); color:var(--ink-quiet);
+  max-width:38em; line-height:1.95; word-break:auto-phrase }
+.st__act{ margin-top:2rem }
+.st--center .st__act{ display:flex; justify-content:center }
+
+.st__hint{ font-size:var(--t--1); letter-spacing:.2em; color:var(--ink-quiet) }
+.st__mail{ font-size:var(--t-1); border-bottom:1px solid currentColor;
+  padding-bottom:.15em; text-decoration:none }
+
+/* 問い合わせはブランド色の面で閉じる。ここだけ地を塗る。
+   閉じたことが分かるように、後ろのキューブも隠す。 */
+/* 問い合わせ。地の色は body が持っている（--page-ground が brand）ので、
+   ここで塗り直さない。塗るとキューブが完全に隠れて、
+   「1つのキューブがページ全体を移動する」（§4）が最後で途切れる。 */
+.st--contact::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(100deg,
+    color-mix(in srgb, var(--brand) 92%, transparent) 0%,
+    color-mix(in srgb, var(--brand) 72%, transparent) 52%,
+    transparent 78%);
+}
+.st--contact .st__say{ grid-column:1 / span 7 }
+
+/* ── 狭い画面 ─────────────────────────────────
+   キューブは後ろに回り、文字が前に出る。
+   文字が立体の上に乗るので、地の色を薄く敷いて読めるようにする。 */
+@media (max-width:900px){
+  .st{ padding-block:clamp(4rem,10vh,6rem) }
+  .st--left .st__say, .st--right .st__say, .st--center .st__say{
+    grid-column:1 / -1; justify-self:stretch; max-width:none; text-align:start;
+  }
+  .st--contact .st__say{ grid-column:1 / -1 }
+  .st--face .st__say{
+    /* 地を少しだけ敷く。全面を塗るとキューブが見えなくなる。 */
+    background:
+      linear-gradient(to bottom,
+        color-mix(in srgb, var(--page-ground, #171D29) 86%, transparent),
+        color-mix(in srgb, var(--page-ground, #171D29) 86%, transparent));
+    margin-inline:calc(var(--gutter) * -0.5);
+    padding:1.4rem calc(var(--gutter) * 0.5);
+  }
+  .st--center .st__act{ justify-content:flex-start }
+}
+
+/* 動きを減らす設定。キューブは面ごとに切り替わるだけになる（CubeStage 側）。
+   こちらでは、文字が出てくる動きを止める。 */
+@media (prefers-reduced-motion: reduce){
+  .st, .st__say{ animation:none !important; transition:none !important }
+}
+
+/* 文字の後ろに地を薄く流す。キューブの上に文字が乗る場所で、
+   どちらも殺さずに読めるようにする。全面を塗るとキューブが消える。
+   .cubepage が重なりの文脈を作っているので、z-index:-1 でも舞台より前に出る。 */
+.st--hero::before, .st--face::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
+/* ファーストビューの流し。
+   指示書 §3 でキューブは**画面の中央**と決まっているので、
+   文字とキューブは必ず重なる。
+   左半分に流しを敷くと、キューブの左3分の2が消える（実測で確認した）。
+   だから流しは**上下から**掛ける。文字は上の塊と下の塊に分かれているので、
+   そこだけ暗くして、真ん中の帯はキューブのために空けておく。 */
+.st--hero::before{
+  background:linear-gradient(to bottom,
+    var(--page-ground, #171D29) 0%,
+    color-mix(in srgb, var(--page-ground, #171D29) 78%, transparent) 15%,
+    transparent 36%,
+    transparent 64%,
+    color-mix(in srgb, var(--page-ground, #171D29) 78%, transparent) 85%,
+    var(--page-ground, #171D29) 100%);
+}
+.st--left::before{
+  background:linear-gradient(100deg,
+    color-mix(in srgb, var(--page-ground, #171D29) 88%, transparent) 0%,
+    transparent 46%);
+}
+.st--right::before{
+  background:linear-gradient(260deg,
+    color-mix(in srgb, var(--page-ground, #171D29) 88%, transparent) 0%,
+    transparent 46%);
+}
+.st--center::before{
+  background:linear-gradient(to bottom,
+    color-mix(in srgb, var(--page-ground, #171D29) 82%, transparent) 0%,
+    transparent 30%);
+}
+@media (max-width:900px){
+  /* 狭い画面では文字の箱ごとに地を敷いているので、面の流しは要らない */
+  .st--face::before{ background:none }
+}

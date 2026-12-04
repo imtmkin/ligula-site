@@ -183,8 +183,14 @@ function Tile({ o }: { o: Own }) {
   const name = o.href
     ? <a href={o.href} target="_blank" rel="noopener noreferrer">{o.name}</a>
     : o.name;
+  /* 錨。トップのキューブのピースを押すと、その実績の位置まで降りてくる。
+     名前は画像のファイル名からそのまま作る。キューブ側（content/copy/cube.ts）が
+     同じ画像を指しているので、片方を替えてももう片方とずれない。 */
+  const anchor = o.shot
+    ? "w-" + (o.shot.src.split("/").pop() ?? "").replace(".webp", "")
+    : undefined;
   return (
-    <li className={o.href ? "wkc wkc--hit" : "wkc"}>
+    <li id={anchor} className={o.href ? "wkc wkc--hit" : "wkc"}>
       {o.shot ? (
         <div className="wkc__shot">
           {/* 切り抜かない。画面を切ると別の画面に見えるので、枠の中に丸ごと収める。

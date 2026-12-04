@@ -1,0 +1,271 @@
+"use client";
+
+/* キューブの舞台。2026-12-05 作成。
+   指示書（緊急修正版）の P0 をここで満たす。
+
+   ── 何をしているか ────────────────────────────────
+   画面いっぱいの Canvas を1枚だけ固定で置き、ページのスクロールを
+   「キューブを回す手」として読み替える。
+
+     スクロール位置 → いまどの停留所にいるか（idx）と、次までの進み（p）
+     idx            → ここまでに回し終えた層の数（commit 済みの手数）
+     p              → いま回っている最中の層の角度（0 → 90度）
+
+   停留所は DOM の `[data-stop]` から測る。章の並びを変えても、
+   画面幅で高さが変わっても、測り直せば合う。
+
+   スクロールを戻すと、commit を逆向きに掛けて元の形に戻る。
+   だから何度行き来しても形が崩れない。
+
+   ── Canvas は1枚だけ（§10）──────────────────────
+   このページに Canvas は他に置かない。面ごとに別の絵を置かない。
+   1つのキューブが形を変えながらページ全体を移動する。
+
+   ── 3D が無くても読める（§10）────────────────────
+   WebGL が作れなければ、この部品は何も描かずに黙って消える。
+   文章・見出し・リンクは全部 HTML 側にあるので、ページはそのまま読める。
+   キューブは aria-hidden。読み上げには出さない。 */
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import {
+  buildModularCube, applyPartial, commit, outwardSlot,
+  type Move, type CubeScene,
+} from "@/lib/modularCube";
+import { PIECE_WORKS } from "@/content/copy/cube";
+
+/* 停留所ごとの手。全部ちがう層にする。同じ層を続けて回すと
+   「さっきと同じ動き」に見えて、パズルが動いている感じが出ない。 */
+const MOVES: Move[] = [
+  { axis: "y", layer: 1, dir: 1 },    /* hero → about */
+  { axis: "x", layer: -1, dir: -1 },  /* about → development */
+  { axis: "z", layer: 1, dir: 1 },    /* development → local fde */
+  { axis: "y", layer: -1, dir: -1 },  /* local fde → operations */
+  { axis: "x", layer: 1, dir: 1 },    /* operations → products */
+  { axis: "z", layer: -1, dir: -1 },  /* products → projects */
+  { axis: "y", layer: 0, dir: 1 },    /* projects → vision */
+  { axis: "x", layer: 0, dir: -1 },   /* vision → contact */
+];
+
+const X = new THREE.Vector3(1, 0, 0);
+const Y = new THREE.Vector3(0, 1, 0);
+const Z = new THREE.Vector3(0, 0, 1);
+
+/* どの面をこちらに向けるか。1 = 90度。
+   +Z が ABOUT、+X が DEVELOPMENT、-Z が OPERATIONS、-X が PRODUCTS、
+   +Y が PROJECTS、-Y が VISION。 */
+function facing(yq: number, xq: number, roll = 0) {
+  const q = new THREE.Quaternion().setFromAxisAngle(Y, (yq * Math.PI) / 2);
+  if (xq) q.premultiply(new THREE.Quaternion().setFromAxisAngle(X, (xq * Math.PI) / 2));
+  /* 真正面から見ると図面に見える。少し傾けて立体に見せる。 */
+  q.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.2, 0.28, 0.02)));
+  if (roll) q.premultiply(new THREE.Quaternion().setFromAxisAngle(Z, (roll * Math.PI) / 2));
+  return q;
+}
+
+type Stop = {
+  quat: THREE.Quaternion;
+  /** 見える幅に対する横のずれ。+ が右 */
+  offX: number;
+  scale: number;
+};
+
+const STOPS: Stop[] = [
+  /* hero — 真ん中。画面の高さの 6 割ほどを占める大きさ。
+     offX を 0 にすると、見た目は少し右に寄る。手前に来る面のほうが
+     大きく写るためで、位置は合っていても目は中央だと思わない。
+     実測（1280px）で 5% ぶん左へ戻すと、目で見て真ん中に来た。 */
+  { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.32, 0.62, 0.05)), offX: -0.05, scale: 1 },
+  { quat: facing(0, 0), offX: 0.17, scale: 0.78 },    /* ABOUT */
+  { quat: facing(-1, 0), offX: -0.17, scale: 0.78 },  /* DEVELOPMENT */
+  { quat: facing(-1, 0, 1), offX: 0.17, scale: 0.78 },/* LOCAL FDE — 同じ面を回して見せる */
+  { quat: facing(2, 0), offX: -0.17, scale: 0.78 },   /* OPERATIONS */
+  { quat: facing(1, 0), offX: 0.17, scale: 0.78 },    /* PRODUCTS */
+  { quat: facing(0, 1), offX: 0.2, scale: 0.9 },      /* PROJECTS — 実績の面。文字は左 */
+  { quat: facing(0, -1), offX: -0.17, scale: 0.78 },  /* VISION */
+  { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.28, -0.5, -0.04)), offX: 0, scale: 0.62 },
+];
+
+const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const ease = (t: number) => t * t * (3 - 2 * t);
+
+/* 地の色はここでは触らない。GroundWatch が持っている。
+   WebGL が無い端末やタブが裏にあるときも色が変わるようにするため。 */
+
+export default function CubeStage() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const sc: CubeScene | null = buildModularCube(canvas);
+    if (!sc) {
+      /* WebGL が無い。文章だけで成立させる。 */
+      canvas.closest(".stage")?.setAttribute("data-no-webgl", "");
+      return;
+    }
+
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const { renderer, scene, camera, group, pieces } = sc;
+
+    /* ── 停留所の位置を測る ───────────────────────── */
+    let anchors: number[] = [];
+    const measure = () => {
+      const els = Array.from(document.querySelectorAll<HTMLElement>("[data-stop]"));
+      /* offsetTop は offsetParent からの距離。`.cubepage` が position:relative
+         なので、そこからの距離になる。scrollY と比べるために文書の先頭からに直す。 */
+      anchors = els.map((el) => el.getBoundingClientRect().top + scrollY);
+      if (!anchors.length) anchors = [0];
+    };
+
+    /* ── 寄り方 ──────────────────────────────
+       キューブの高さは約 3.2。これが画面の高さの 58% を占めるようにする。
+       縦長の画面では横がつかえるので、横幅でも測って遠いほうを採る。 */
+    const fit = () => {
+      const w = innerWidth, h = innerHeight;
+      camera.aspect = w / h;
+      camera.fov = w < 900 ? 38 : 34;
+      const half = Math.tan((camera.fov * Math.PI) / 360);
+      const want = w < 900 ? 0.46 : 0.58;   /* 画面の高さに対する占有 */
+      const dH = 3.2 / (2 * half * want);
+      /* 横。回っている最中のキューブは、正面から見た 3.2 より広がる
+         （角が手前に来るぶん、最大で 4.3 ほどになる）。
+         縦長の画面では横がつかえるので、ここを狭く見積もらないと左右が切れる。
+         実測（390px / 320px）で 0.8 だと両端が画面の外に出た。 */
+      const dW = 3.2 / (2 * half * camera.aspect * (w < 900 ? 0.62 : 0.42));
+      camera.position.set(0, 0, Math.max(dH, dW));
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    };
+
+    /* 見える幅（ワールド単位）。横のずれをここから出す。 */
+    const visibleWidth = () =>
+      2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
+
+    /* ── 札（実績の画像）を貼る ───────────────────── */
+    let stuck = false;
+    const loader = new THREE.TextureLoader();
+    const stick = () => {
+      if (stuck) return;
+      stuck = true;
+      /* PROJECTS の面は +Y。いま上にいる9個に貼る。
+         ピースが回れば札もいっしょに回る。本物の貼り紙と同じ。 */
+      const top = pieces.filter((p) => Math.round(p.c.y) === 1);
+      top.forEach((p, i) => {
+        const w = PIECE_WORKS[i];
+        if (!w) return;                       /* 9枚に満たなければ地のまま（§5） */
+        loader.load(w.src, (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          const slot = outwardSlot(p, Y);
+          const m = p.mats[slot];
+          m.map = tex;
+          m.color.set(0xffffff);
+          m.roughness = 0.5;
+          m.metalness = 0;
+          m.needsUpdate = true;
+          p.mesh.userData.work = w.name;      /* 押したときに使う */
+          /* 行き先。実績ごとの単独ページは無いので、一覧の中のその1枚まで降りる。
+             錨の名前は works/page.tsx が画像のファイル名から作っているものと同じ。 */
+          p.mesh.userData.href =
+            "/works/#w-" + (w.src.split("/").pop() ?? "").replace(".webp", "");
+        });
+      });
+    };
+
+    /* ── 押すと飛び出して実績へ（§5）──────────────── */
+    const ray = new THREE.Raycaster();
+    const pt = new THREE.Vector2();
+    /* 飛び出しは**時計で測る**。フレーム数で数えると、描画が遅い端末や
+       裏に回ったタブでいつまでも着かない（実測で8秒たっても着かなかった）。 */
+    const FLY_MS = 620;
+    let flying: { mesh: THREE.Mesh; t0: number; from: THREE.Vector3 } | null = null;
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (!stuck || flying) return;
+      pt.x = (e.clientX / innerWidth) * 2 - 1;
+      pt.y = -(e.clientY / innerHeight) * 2 + 1;
+      ray.setFromCamera(pt, camera);
+      const hit = ray.intersectObjects(pieces.map((p) => p.mesh), false)[0];
+      if (!hit) return;
+      const mesh = hit.object as THREE.Mesh;
+      if (!mesh.userData.work) return;        /* 札の無いピースは押せない */
+      if (still.matches) { location.href = mesh.userData.href || "/works/"; return; }
+      flying = { mesh, t0: performance.now(), from: mesh.position.clone() };
+    };
+    canvas.addEventListener("pointerdown", onPointerDown);
+
+    /* ── 毎フレーム ────────────────────────────── */
+    const q = new THREE.Quaternion();
+    let done = 0;              /* commit 済みの手数 */
+    let raf = 0;
+
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      if (document.hidden) return;
+
+      /* いまどこにいるか */
+      const y = scrollY;
+      let idx = 0;
+      while (idx < anchors.length - 2 && y >= anchors[idx + 1]) idx++;
+      const span = (anchors[idx + 1] ?? anchors[idx] + innerHeight) - anchors[idx] || 1;
+      const p = clamp01((y - anchors[idx]) / span);
+
+      /* 回し終えた手を合わせる。行きも戻りも同じ式で済む。 */
+      while (done < idx && done < MOVES.length) { commit(pieces, MOVES[done]); done++; }
+      while (done > idx) { done--; commit(pieces, MOVES[done], true); }
+
+      /* いま回っている層 */
+      const move = MOVES[idx] ?? null;
+      applyPartial(pieces, still.matches ? null : move, (p * Math.PI) / 2);
+
+      /* 全体の向き・位置・大きさ */
+      const a = STOPS[Math.min(idx, STOPS.length - 1)];
+      const b = STOPS[Math.min(idx + 1, STOPS.length - 1)];
+      const f = still.matches ? (p > 0.5 ? 1 : 0) : ease(p);
+      q.copy(a.quat).slerp(b.quat, f);
+      group.quaternion.copy(q);
+      const s = a.scale + (b.scale - a.scale) * f;
+      group.scale.setScalar(s);
+      group.position.x = (a.offX + (b.offX - a.offX) * f) * visibleWidth();
+
+      /* PROJECTS の面が近づいたら札を貼る */
+      if (idx >= 5) stick();
+
+      /* 押されたピースが手前へ出て、画面いっぱいになったら移る */
+      if (flying) {
+        const raw = Math.min(1, (performance.now() - flying.t0) / FLY_MS);
+        const t = ease(raw);
+        const target = group.worldToLocal(camera.position.clone().setZ(camera.position.z - 1.6));
+        flying.mesh.position.lerpVectors(flying.from, target, t);
+        flying.mesh.scale.setScalar(1 + t * 5);
+        if (raw >= 1) {
+          location.href = flying.mesh.userData.href || "/works/";
+          flying = null;
+        }
+      }
+
+      renderer.render(scene, camera);
+    };
+
+    const onResize = () => { fit(); measure(); };
+    measure();
+    fit();
+    tick();
+
+    addEventListener("resize", onResize, { passive: true });
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener("resize", onResize);
+      ro.disconnect();
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      sc.dispose();
+    };
+  }, []);
+
+  return <canvas ref={ref} className="stage__canvas" aria-hidden="true" />;
+}
