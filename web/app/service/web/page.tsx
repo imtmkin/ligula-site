@@ -5,9 +5,9 @@ import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
 
 export const metadata: Metadata = {
-  title: "Web運営",
+  title: "ホームページの開設・改修・運営",
   description:
-    "ホームページとSNSの運営を月額で引き受けます。追う数字をひとつ決め、そこから逆算してひと月の打ち手を組み、効いていなければやめます。",
+    "ホームページの開設と改修から、毎月の運営とSNSまで。必要な仕組みは自分たちでつくります。運営は月額で、追う数字をひとつ決め、効いていなければやめます。",
 };
 
 /* 現行サイトの /service/web/ を新しい意匠で組み直す。文は書き換えない。
@@ -93,11 +93,11 @@ export default function ServiceWebPage() {
       <section className="sec lede on-dark sec--open" data-scene="15" aria-labelledby="sw-h">
         <p className="mono">Web Operations</p>
         <h1 id="sw-h" className="sec__h lede__h">
-          Webを、<br />経営の数字から。
+          ホームページから、<br />次の事業をつくる。
         </h1>
         <p className="sec__lead">
-          ホームページとSNSの運営を月額で引き受けます。追う数字をひとつ決め、
-          そこから逆算してひと月の打ち手を組み、効いていなければやめます。
+          ホームページの開設と改修から、毎月の運営とSNSまで。必要な仕組みは自分たちでつくります。
+          運営は月額で、追う数字をひとつ決め、効いていなければやめます。
         </p>
       </section>
 

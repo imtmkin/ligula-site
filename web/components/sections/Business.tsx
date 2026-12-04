@@ -29,7 +29,7 @@ const STAGES = [
 ];
 
 const LINKS = [
-  { label: "Web運営", href: "/service/web/", note: "ホームページとSNSの運営を月額で" },
+  { label: "ホームページの開設・改修・運営", href: "/service/web/", note: "つくるところから、毎月動かすところまで" },
   { label: "イベント受付", href: "/service/event/", note: "受付の設計から当日、報告まで" },
   { label: "たらればボード", href: "/service/tarareba-board/", note: "来場者の声をその場で集める" },
 ];
