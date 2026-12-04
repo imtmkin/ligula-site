@@ -1,9 +1,14 @@
 /* フッター。現行サイトに実在する URL だけを指す。
    個別LPと規約類は残す方針なので、規約類はここから必ず辿れるようにする。 */
 
+/* 見出しは英語、リンクの名前は和文。2026-12-05。
+   見出しはヘッダーの帯と同じ役目なので英語にそろえる。
+   リンクのほうはページの名前そのもので、
+   「ホームページの開設・改修・運営」や「特定商取引法に基づく表記」を
+   英語にすると何のページか分からなくなるので和文のまま。 */
 const GROUPS = [
   {
-    title: "事業",
+    title: "BUSINESS",
     links: [
       { label: "サービス", href: "/service/" },
       { label: "ホームページの開設・改修・運営", href: "/service/web/" },
@@ -13,7 +18,7 @@ const GROUPS = [
     ],
   },
   {
-    title: "会社",
+    title: "COMPANY",
     links: [
       { label: "会社概要", href: "/company/" },
       { label: "フィロソフィー", href: "/thoughts/" },
@@ -21,14 +26,14 @@ const GROUPS = [
     ],
   },
   {
-    title: "実績",
+    title: "WORKS",
     links: [
-      { label: "ワークス", href: "/works/" },
+      { label: "実績", href: "/works/" },
       { label: "これまでの事業", href: "/past-projects/" },
     ],
   },
   {
-    title: "規約",
+    title: "LEGAL",
     links: [
       { label: "利用規約", href: "/terms-of-service/" },
       { label: "プライバシーポリシー", href: "/privacy-policy/" },
@@ -58,7 +63,7 @@ export default function Footer() {
           </div>
         ))}
         <div className="ftr__group">
-          <h2 className="mono ftr__group-h">お問い合わせ</h2>
+          <h2 className="mono ftr__group-h">CONTACT</h2>
           <ul>
             <li><a href="/inquiry/">相談する</a></li>
             <li><a className="en" href="mailto:info@ligula.jp">info@ligula.jp</a></li>

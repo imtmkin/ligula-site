@@ -23,13 +23,21 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
+/* 2026-12-05 今井さんの指示で英語にした。
+   各ページの見出しの上にはもともと英語の札（SERVICE / WORKS / PHILOSOPHY …）が
+   出ていて、トップのキューブも面の名前を英語で持っている。帯だけが和文だった。
+
+   **CSS の text-transform で大文字にしない。**ここに大文字で書く。
+   `.mono` を当てると画面だけ大文字になる作りがあり、社名に当たると
+   「LIGULA」になってしまう（表記は 株式会社Ligula）。
+   同じ仕掛けをナビに使うと、直すときに事故の種が1つ増える。
+
+   行き先の URL は変えていない。/thoughts/ もそのまま。 */
 const NAV = [
-  { label: "サービス", href: "/service/" },
-  { label: "ワークス", href: "/works/" },
-  /* 2026-12-05 今井の指示で「ものの見方」から改名。
-     指示書 v3.0 §5.2 の FACE 01 も PHILOSOPHY。URL は /thoughts/ のまま。 */
-  { label: "フィロソフィー", href: "/thoughts/" },
-  { label: "会社", href: "/company/" },
+  { label: "SERVICE", href: "/service/" },
+  { label: "WORKS", href: "/works/" },
+  { label: "PHILOSOPHY", href: "/thoughts/" },
+  { label: "COMPANY", href: "/company/" },
 ];
 
 /* 面の class から、ヘッダーに当てる地の class を引く。
@@ -194,7 +202,7 @@ export default function Header() {
             ページを読み込み直さずにその場で下へ飛べる。
             /inquiry/ は現行サイトから続いている URL なので残してあるが、
             中身は /#say へ飛ばすだけなので、ここから指すと一度余計に往復する。 */}
-        <a className="hdr__cta" href="#say">お問い合わせ</a>
+        <a className="hdr__cta" href="#say">CONTACT</a>
         {/* 開くボタンは、開く対象のすぐ前に置く。離すとブラウザが
             aria-details を勝手に足す。狭い画面でだけ出す（CSS） */}
         {/* 絵だけにしている。「メニュー」の字を添えると、ロゴ132px +

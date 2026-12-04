@@ -143,28 +143,65 @@ export default function CubeStage() {
     const visibleWidth = () =>
       2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
 
-    /* ── 札（実績の画像）を貼る ───────────────────── */
-    let stuck = false;
+    /* ── 札（実績の画像）を貼る ─────────────────────
+       **PROJECTS の面にいる間だけ貼る。**
+       一度貼ったら貼りっぱなしにしていたので、下まで読んで戻ってくると
+       ほかの面にも実績の画像が付いたままになっていた（今井さんの指摘）。
+
+       層が1つ回るたびに、上にいるピースの顔ぶれが変わる。
+       そのたびに貼り直す。読み込んだ画像は取っておくので、
+       2回目からは待ち時間が無い。 */
     const loader = new THREE.TextureLoader();
-    const stick = () => {
-      if (stuck) return;
-      stuck = true;
+    const cache = new Map<string, THREE.Texture>();
+    type Stuck = {
+      mesh: THREE.Mesh;
+      m: THREE.MeshPhysicalMaterial;
+      color: number; rough: number; metal: number;
+    };
+    let stuck: Stuck[] = [];
+    let stuckAt = -1;        /* そのとき何手ぶん回っていたか */
+    let gen = 0;             /* 貼り直しの世代。遅れて届いた画像を捨てるため */
+
+    const unstick = () => {
+      if (!stuck.length) return;
+      gen++;
+      for (const r of stuck) {
+        r.m.map = null;
+        r.m.color.setHex(r.color);
+        r.m.roughness = r.rough;
+        r.m.metalness = r.metal;
+        r.m.needsUpdate = true;
+        delete r.mesh.userData.work;
+        delete r.mesh.userData.href;
+      }
+      stuck = [];
+      stuckAt = -1;
+    };
+
+    const stick = (at: number) => {
+      if (stuckAt === at) return;
+      unstick();
+      stuckAt = at;
+      const mine = gen;
       /* PROJECTS の面は +Y。いま上にいる9個に貼る。
          ピースが回れば札もいっしょに回る。本物の貼り紙と同じ。 */
       const top = pieces.filter((p) => Math.round(p.c.y) === 1);
       top.forEach((p, i) => {
         const w = PIECE_WORKS[i];
         if (!w) return;                       /* 9枚に満たなければ地のまま（§5） */
-        loader.load(w.src, (tex) => {
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-          const slot = outwardSlot(p, Y);
+        const slot = outwardSlot(p, Y);
+        const m = p.mats[slot];
+        stuck.push({
+          mesh: p.mesh, m,
+          color: m.color.getHex(), rough: m.roughness, metal: m.metalness,
+        });
+        const put = (tex: THREE.Texture) => {
+          if (mine !== gen) return;           /* もう剥がしたあと */
           /* 立てて貼る。ピースは commit を重ねて向きが入れ替わっているので、
              そのまま貼ると9枚のうち何枚かが90度寝る（実測で確認した）。
              PROJECTS の面を見るときの全体の向きで測って、直角の数だけ回す。 */
           tex.center.set(0.5, 0.5);
           tex.rotation = (uprightTurns(p, slot, STOPS[6].quat) * Math.PI) / 2;
-          const m = p.mats[slot];
           m.map = tex;
           m.color.set(0xffffff);
           m.roughness = 0.5;
@@ -175,6 +212,14 @@ export default function CubeStage() {
              錨の名前は works/page.tsx が画像のファイル名から作っているものと同じ。 */
           p.mesh.userData.href =
             "/works/#w-" + (w.src.split("/").pop() ?? "").replace(".webp", "");
+        };
+        const had = cache.get(w.src);
+        if (had) { put(had); return; }
+        loader.load(w.src, (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          cache.set(w.src, tex);
+          put(tex);
         });
       });
     };
@@ -235,8 +280,9 @@ export default function CubeStage() {
       group.scale.setScalar(s);
       group.position.x = (a.offX + (b.offX - a.offX) * f) * visibleWidth();
 
-      /* PROJECTS の面が近づいたら札を貼る */
-      if (idx >= 5) stick();
+      /* 実績の面に近づいている間だけ札を貼る。離れたら剥がす。
+         貼る相手は「いま上にいる9個」なので、層が回るたびに貼り直す。 */
+      if (idx === 5 || idx === 6) stick(done); else unstick();
 
       /* 押されたピースが手前へ出て、画面いっぱいになったら移る */
       if (flying) {

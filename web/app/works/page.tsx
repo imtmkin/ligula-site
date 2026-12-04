@@ -5,7 +5,7 @@ import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
 
 export const metadata: Metadata = {
-  title: "ワークス",
+  title: "実績",
   description:
     "株式会社Ligulaがつくってきたもの。自社で立ち上げて運用し、終えてきた事業と、引き受けているホームページの開設・改修・運営、システム開発、イベント受付代行、イベントアンケートボード。",
 };
