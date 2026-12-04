@@ -30,7 +30,7 @@ const LIVE: Row[] = [
   {
     when: "2026〜",
     name: "イベント受付代行と、イベントアンケートボード",
-    body: <>催しの当日に受付へ人が立ち、来場者の声をその場で集めて会場のモニターに出す仕組みを持ち込みます。<br /><a href="/service/event/">イベント受付代行</a>／<a href="/service/tarareba-board/">イベントアンケートボード</a></>,
+    body: <>イベント当日に受付へ人が立ち、来場者の声をその場で集めて会場のモニターに出す仕組みを持ち込みます。<br /><a href="/service/event/">イベント受付代行</a>／<a href="/service/tarareba-board/">イベントアンケートボード</a></>,
   },
   {
     when: "2022〜",

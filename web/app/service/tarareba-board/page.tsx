@@ -8,14 +8,14 @@ import Estimate from "@/components/estimate/Estimate";
 export const metadata: Metadata = {
   title: "イベントアンケートボード",
   description:
-    "QRで読んで、スマホから書いて、会場のモニターに出す。催しが終わったら、集まった声と投票をまとめた1枚が残ります。",
+    "QRで読んで、スマホから書いて、会場のモニターに出す。イベントが終わったら、集まった声と投票をまとめた1枚が残ります。",
 };
 
 /* 現行サイトの /service/tarareba-board/ を新しい意匠で組み直す。文は書き換えない。
    概算見積りの単価は Estimate.tsx に集めてある（正本は ligula/pricing.md）。
 
    画面写真は4枚（現行サイトも4枚。3枚ではない）。すべて自社プロダクトの画面で、
-   中身は架空の「秋のマルシェ 2026」のデモ。実在の催し・顧客・個人に結びつくものは無い
+   中身は架空の「秋のマルシェ 2026」のデモ。実在のイベント・顧客・個人に結びつくものは無い
    （出店名も作り物、属性は区分だけ、メールは example.com、URL は /b/demo）。
 
    キャプションの決まり: 数字が写っている3枚には「見本である」と1文入れる。
@@ -54,14 +54,14 @@ export default function ServiceBoardPage() {
         </h1>
         <p className="sec__lead">
           QRで読んで、スマホから書いて、会場のモニターに出す。
-          催しが終わったら、集まった声と投票をまとめた1枚が残ります。
+          イベントが終わったら、集まった声と投票をまとめた1枚が残ります。
         </p>
       </section>
 
       <section className="sec on-paper" data-scene="16" aria-labelledby="sb-day">
         <div className="pg__say">
           <p className="mono">On the day</p>
-          <h2 id="sb-day" className="sec__h">催しの日に起きること</h2>
+          <h2 id="sb-day" className="sec__h">イベント当日に起きること</h2>
         </div>
         <ul className="cards pg__full" style={{ "--cards": 4 } as React.CSSProperties}>
           {DAY.map((d) => (
@@ -75,7 +75,7 @@ export default function ServiceBoardPage() {
           <img src="/img/works/board-monitor.webp" width={1400} height={787} alt="" />
           <figcaption>
             会場のモニター。届いた声と、用意した選択肢への投票がそのまま流れます。
-            画面の中身は見本で、実在の催しのものではありません。
+            画面の中身は見本で、実在のイベントのものではありません。
           </figcaption>
         </figure>
       </section>
@@ -104,7 +104,7 @@ export default function ServiceBoardPage() {
             <img src="/img/works/board-participant.webp" width={647} height={1400} alt="" />
             <figcaption>
               来場者の手元。QRで開いて、書いて送るまでが1画面に収まります。
-              文言も選択肢も、催しごとに主催者と決めます。画面の中身は見本です。
+              文言も選択肢も、イベントごとに主催者と決めます。画面の中身は見本です。
             </figcaption>
           </figure>
           <figure>
@@ -130,7 +130,7 @@ export default function ServiceBoardPage() {
           <div className="prose">
             <p>
               数を入れて、要るものを選ぶと、その場で金額が出ます。これは画面上の概算です。
-              正式なお見積もりは、催しの内容を伺ってからお出しします。
+              正式なお見積もりは、イベントの内容を伺ってからお出しします。
             </p>
           </div>
         </div>

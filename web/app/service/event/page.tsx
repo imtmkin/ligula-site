@@ -41,7 +41,7 @@ export default function ServiceEventPage() {
       <section className="sec lede on-dark sec--open" data-scene="15" aria-labelledby="se-h">
         <p className="mono">Event Desk</p>
         <h1 id="se-h" className="sec__h lede__h">
-          催しの日だけ、<br />人が入る。
+          イベント当日だけ、<br />人が入る。
         </h1>
         <p className="sec__lead">
           受付の流れを設計して、当日は現地に立ちます。写真の記録と、終わったあとの報告まで引き受けます。
@@ -85,7 +85,7 @@ export default function ServiceEventPage() {
           <div className="prose">
             <p>
               数を入れて、要るものを選ぶと、その場で金額が出ます。これは画面上の概算です。
-              正式なお見積もりは、催しの内容を伺ってからお出しします。
+              正式なお見積もりは、イベントの内容を伺ってからお出しします。
             </p>
           </div>
         </div>
