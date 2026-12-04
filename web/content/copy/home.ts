@@ -165,8 +165,11 @@ export const vision: Scene = {
 /* SCENE 09 — CONTACT */
 export const contact: Scene = {
   label: "LET'S CREATE TOGETHER.",
-  headlineSegments: ["次の可能性を、一緒に。"],
-  headlineNarrow: ["次の可能性を、", "一緒に。"],
+  /* 読点で2つに割る。まとめて1つのまとまりにすると、
+     1024px では 65px × 11字 = 715px になり、器に入らず勝手に折れる。
+     どこで折るかをブラウザに決めさせない（指示書 §8.1）。
+     割った先はどちらも意味のまとまりなので、文そのものは指定のまま。 */
+  headlineSegments: ["次の可能性を、", "一緒に。"],
   body: [
     "まだ具体的な計画が決まっていなくても構いません。",
     "事業の課題や、新しく取り組みたいことなど、まずはあなたのお話を聞かせてください。",

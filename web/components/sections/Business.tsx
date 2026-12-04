@@ -1,11 +1,23 @@
 import ServiceFigure from "@/components/figures/ServiceFigure";
+import JapaneseHeading from "@/components/typography/JapaneseHeading";
+import { products, ownProducts } from "@/content/copy/home";
 
-/* SCENE 07 — BUILD / OPERATE / EVOLVE
-   価値創造の連続したプロセスとして見せる。独立したサービスの羅列にしない（要件 §4）。
-   カードの箱にはしない。1本の罫の上に段階を置き、文字だけで読ませる。
+/* SCENE 06（指示書 v3.0）— PRODUCTS & NEW VENTURES
+   data-scene は "07" のまま（番号はキューブの姿勢表の鍵。Phase 4 でまとめて並べ替える）。
 
-   イベント受付の例は、主催者名・イベント名・当日の記録を一切書かずに、
-   引き受ける範囲の話としてだけ書く。 */
+   2026-12-05 に文言を差し替えた。見出しは「共創から、事業が生まれる。」から
+   指定コピーの「一つの共創から、次の可能性へ。」へ。
+
+   ── BPO の節をここから外した理由 ───────────────────────
+   「業務代行で、終わらせない。」の節をここに置いていたが、指示書は同じ中身を
+   SCENE 05 OPERATIONS に置いている。両方に置くと同じ話を2回することになるので、
+   こちらから外し、現場の例（イベント受付）は SCENE 05 に移した。
+
+   4段階（CO-CREATE / BUILD / OPERATE / EVOLVE）は残す。
+   指示書の 03 → 05 → 06 がまさにこの流れで、1枚にまとめた図が要るため。
+   独立したサービスの羅列にしない（要件 §4）。カードの箱にはしない。
+
+   SaaS とは書かない（提供形態が未確定。指示書 §7 SCENE 06 の注意事項）。 */
 
 const STAGES = [
   {
@@ -44,12 +56,14 @@ export default function Business() {
   return (
     <section id="business" className="sec on-dark biz sec--open" data-scene="07" aria-labelledby="biz-h">
       <div className="biz__say">
-        <p className="mono mono--asis">Build. Operate. Evolve.</p>
-        <h2 id="biz-h" className="sec__h">共創から、事業が生まれる。</h2>
-        <p className="sec__lead">
-          つくる。動かす。進化させる。
-          ばらばらのサービスではなく、ひとつづきの流れとして引き受けています。
-        </p>
+        <p className="mono mono--asis">{products.label}</p>
+        <JapaneseHeading
+          as="h2" id="biz-h" className="sec__h"
+          segments={products.headlineSegments}
+        />
+        {products.body?.map((t) => (
+          <p key={t} className="sec__lead">{t}</p>
+        ))}
       </div>
 
       <ol className="biz__stages">
@@ -67,23 +81,20 @@ export default function Business() {
         すべての案件がこの順に進むわけではありません。私たちの考え方のモデルです。
       </p>
 
-      {/* BPO の再定義（要件 第25.3章）。「業務代行」で終わらせない。 */}
-      <div className="biz__bpo">
-        <div className="biz__bpo-say">
-          <p className="mono">Engineering-Powered Operations</p>
-          <h3 className="biz__bpo-h">業務代行で、終わらせない。</h3>
-        </div>
-        <div className="biz__bpo-body">
-          <p>
-            人手を出すだけなら、課題は現場に残ったままです。
-            私たちは現場に入って実際に業務を担い、そこで見つけた無駄を技術で解決します。
-          </p>
-          <p>
-            たとえばイベントの受付なら、人の手配だけではありません。
-            受付の流れの設計、受付の仕組みの開発、当日の運用、終わったあとの改善まで、
-            ひと続きで引き受けます。
-          </p>
-        </div>
+      {/* そうして生まれた自社プロダクト。架空の実績を足さない。
+          いま名前を出せるのは1つだけなので、1つだけ置く（要件 v2.0 §7）。 */}
+      <div className="biz__own">
+        <h3 className="biz__own-h">現場から生まれたもの</h3>
+        <ul className="biz__own-list">
+          {ownProducts.map((o) => (
+            <li key={o.name}>
+              <h4 className="biz__own-name">
+                <a href="/service/tarareba-board/">{o.name}</a>
+              </h4>
+              <p className="biz__own-body">{o.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <ul className="biz__links">

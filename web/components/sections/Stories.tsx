@@ -6,7 +6,14 @@
  *
  * 台帳の都合で「実績の一覧」としては出せないので、
  * 現行サイトが持っている「始めた数より、終えた数。」という姿勢そのものを章にする。
- * 続けたものと終えたものを並べるのが、この会社のいちばん強い事実。 */
+ * 続けたものと終えたものを並べるのが、この会社のいちばん強い事実。
+ *
+ * 2026-12-05、指示書 v3.0 の SCENE 07 に当たる節として見出しと本文を差し替えた。
+ * 「始めた数より、終えた数。」の説明は、二列に分けた理由そのものなので、
+ * 指定の本文の下に小さく残した。文は content/copy/home.ts が正本。 */
+
+import JapaneseHeading from "@/components/typography/JapaneseHeading";
+import { projects } from "@/content/copy/home";
 
 const LIVE = [
   { when: "2022—", name: "ホームページの開設・改修・運営", body: "SNS運用とライティング、必要な仕組みの開発も。いまの中心です。" },
@@ -27,11 +34,16 @@ export default function Stories() {
   return (
     <section className="sec on-paper st" data-scene="08" aria-labelledby="st-h">
       <div className="st__say">
-        <p className="mono">Co-creation Stories</p>
-        <h2 id="st-h" className="sec__h">
-          一つひとつの共創が、<br />次の可能性になる。
-        </h2>
-        <p className="sec__lead">
+        <p className="mono">{projects.label}</p>
+        <JapaneseHeading
+          as="h2" id="st-h" className="sec__h"
+          segments={projects.headlineSegments}
+          narrow={projects.headlineNarrow}
+        />
+        {projects.body?.map((t) => (
+          <p key={t} className="sec__lead">{t}</p>
+        ))}
+        <p className="st__why">
           始めた数より、終えた数のほうが多い年もあります。
           何をやめたかが分かるほうが、いま何をやっている会社なのかも伝わると考えているので、
           続いているものと終えたものを並べています。
@@ -71,7 +83,7 @@ export default function Stories() {
       </div>
 
       <p className="st__more">
-        <a href="/past-projects/">これまでの事業をすべて見る</a>
+        <a href="/works/">{projects.cta?.[0].label}</a>
       </p>
 
     </section>

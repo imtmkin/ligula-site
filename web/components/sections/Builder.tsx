@@ -3,7 +3,15 @@
    一方向のフローではなく「繰り返される循環」。だから矢印の列ではなく環として描く。
    SVG で描く（Canvas はページに1つだけ＝ヒーローのキューブのみ）。
 
-   全メンバーが現在高度な開発能力を持つとは書かない。文化と目標像として書く（要件 §25.1）。 */
+   全メンバーが現在高度な開発能力を持つとは書かない。文化と目標像として書く（要件 §25.1）。
+
+   2026-12-05、指示書 v3.0 の SCENE 05 OPERATIONS に当たる節として文言を差し替えた。
+   見出しは指定コピーと元から一致していた。本文と引き受けている業務の一覧を足し、
+   「Everyone is a Builder.」に指定の和文「すべてのメンバーが、価値の創造者。」を添えた。
+   文は content/copy/home.ts が正本。ここで文を書かない。 */
+
+import JapaneseHeading from "@/components/typography/JapaneseHeading";
+import { operations } from "@/content/copy/home";
 
 const STEPS = [
   { en: "ENTER", ja: "現場に入る" },
@@ -85,14 +93,25 @@ export default function Builder() {
       </figure>
 
       <div className="bld__say">
-        <p className="mono mono--asis">Everyone is a Builder.</p>
-        <h2 id="bld-h" className="sec__h">
-          現場にいるから、<br />つくれるものがある。
-        </h2>
+        <p className="mono">{operations.label}</p>
+        <JapaneseHeading
+          as="h2" id="bld-h" className="sec__h"
+          segments={operations.headlineSegments}
+        />
 
-        <p className="sec__lead">
-          机の上で要件を聞くだけでは見えないことがあります。だから、まず現場に入ります。
-          そこで見つけた「これは機械に渡せる」を、その場で技術にします。
+        {operations.body?.map((t) => (
+          <p key={t} className="sec__lead">{t}</p>
+        ))}
+
+        {/* 引き受けている業務。人手を出すだけの話に見えないよう、
+            この下の6段階の環と並べて置く（要件 §25.3 の BPO の再定義）。 */}
+        <ul className="sec__items">
+          {operations.items?.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+
+        <p className="bld__aside">
+          <span className="mono mono--asis">{operations.aside?.[0]}</span>
+          <span className="bld__aside-ja">{operations.aside?.[1]}</span>
         </p>
 
         <ol className="bld__steps">
@@ -103,6 +122,15 @@ export default function Builder() {
             </li>
           ))}
         </ol>
+
+        {/* BPO の再定義（要件 §25.3）。「業務代行」で終わらせない。
+            2026-12-05 に SCENE 06 から移した。指示書が同じ中身をこの節に置いているため。
+            主催者名・イベント名・当日の記録は書かない。引き受ける範囲の話としてだけ書く。 */}
+        <p className="bld__case">
+          たとえばイベントの受付なら、人の手配だけではありません。
+          受付の流れの設計、受付の仕組みの開発、当日の運用、終わったあとの改善まで、
+          ひと続きで引き受けます。
+        </p>
 
         <p className="bld__honest">
           全員がコードを書ける会社、という意味ではありません。

@@ -27,8 +27,16 @@
   --t-0 :clamp(1rem,   .96rem + .2vw,  1.12rem);
   --t-1 :clamp(1.15rem, 1.05rem + .45vw, 1.45rem);
   --t-2 :clamp(1.45rem, 1.2rem + 1.1vw,  2.2rem);
-  --t-3 :clamp(1.9rem,  1.4rem + 2.2vw,  3.4rem);
-  --t-4 :clamp(2.5rem,  1.6rem + 4vw,    5rem);
+  /* 節の見出し。2026-12-05 に下限と傾きを下げた。
+     320px では器が 272px しかなく、前の式だと 30.4px になる。
+     指定コピーでいちばん長いまとまりは「事業を、共につくる。」の10字で、
+     10 × 30.4 = 304px。器に入らず、まとまりの途中で折れていた（指示書 §8.1 の悪い例）。
+     コピーは変えられないので（§8.3）、10字が 272px に収まる大きさまで下げる。
+     1415px 以上では上限 3.4rem に当たるので、PC の見た目は変わらない。 */
+  --t-3 :clamp(1.6rem,  1.1rem + 2.6vw,  3.4rem);
+  /* 問い合わせの見出し。同じ理由で下限を下げた（2026-12-05）。
+     「次の可能性を、」の7字が 320px で 280px になり、272px の器から出ていた。 */
+  --t-4 :clamp(2.2rem,  1.5rem + 4vw,    5rem);
   /* ヒーローの見出し。下限を 2.6rem から下げた（2026-12-05）。
      320px だと 41.6px になり、「組み合わせは、」の7字が 291px で
      使える幅 272px に入らず、「組み合／わせは、」と語の途中で折れていた。
@@ -648,6 +656,8 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 
 /* ══════════ 04 CO-CREATION — 対比の2枚 ══════════ */
 .cc__say{ grid-column:1 / span 8 }
+.cc__aside + .cc__was{ margin-top:clamp(1.6rem,3.5vh,2.4rem) }
+.cc__aside ~ .cc__is{ margin-top:clamp(1.6rem,3.5vh,2.4rem) }
 .cc__was{
   grid-column:1 / span 4;
   margin-top:clamp(3rem,7vh,4.5rem);
@@ -733,16 +743,55 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 .biz__body{ margin-top:1rem; line-height:2; word-break:auto-phrase }
 .biz__note{ grid-column:1 / -1; margin-top:1.8rem; color:var(--ink-quiet) }
 
-.biz__bpo{
+/* 現場から生まれた自社プロダクト。
+   2026-12-05、ここにあった BPO の節（.biz__bpo）と入れ替えた。
+   指示書 v3.0 が同じ中身を SCENE 05 OPERATIONS に置いているので、節ごと移した。
+
+   いま名前を出せるプロダクトは1つだけ。1件を幅いっぱいの箱に伸ばすと
+   「ほかにも在るのに隠している」ように見えるので、左半分に寄せて置く。 */
+.biz__own{
   grid-column:1 / -1;
   margin-top:clamp(4rem,9vh,6.5rem);
   padding-top:clamp(2rem,5vh,3rem); border-top:1px solid var(--rule);
   display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--col-gap);
 }
-.biz__bpo-say{ grid-column:1 / span 5 }
-.biz__bpo-h{ margin-top:.7em; font-size:var(--t-2); color:var(--ink-strong) }
-.biz__bpo-body{ grid-column:7 / -1; display:grid; gap:1.3rem; line-height:2.05;
-  max-width:48ch; word-break:auto-phrase }
+.biz__own-h{ grid-column:1 / span 4; font-size:var(--t-1); color:var(--ink-quiet);
+  font-weight:500; letter-spacing:.04em }
+.biz__own-list{ grid-column:6 / -1; margin:0; padding:0; list-style:none;
+  display:grid; gap:1.6rem }
+.biz__own-name{ font-size:var(--t-3); color:var(--ink-strong); line-height:1.5 }
+.biz__own-name a{ text-decoration:none; border-bottom:1px solid var(--brand);
+  padding-bottom:.1em; transition:color .25s var(--ease-out) }
+.biz__own-name a:hover{ color:var(--brand) }
+.biz__own-body{ margin-top:.7rem; max-width:44ch; line-height:2.05;
+  word-break:auto-phrase }
+
+/* 引き受けている範囲の一覧。03 と 05 で使う。
+   箱に入れない。読点で区切った一文に見えるよう、中黒ではなく細い縦の罫で割る
+   （要件 §7 がカードの羅列を禁じている）。 */
+.sec__items{
+  margin-top:1.8rem; padding:0; list-style:none;
+  display:flex; flex-wrap:wrap; gap:.4rem 0;
+  font-size:var(--t-0); color:var(--ink-quiet); letter-spacing:.02em;
+}
+.sec__items li{ padding-inline:.85rem; border-left:1px solid var(--rule) }
+.sec__items li:first-child{ padding-left:0; border-left:0 }
+
+/* 指定コピーの補助の一行。この下の2枚にそれぞれ罫があるので、
+   ここには罫を引かない（細い横線が近くに2本並ぶと、どちらが区切りか読めない）。
+   代わりに文字を大きくして、これが下の2枚の見出しだと分かるようにする。 */
+.cc__aside{
+  grid-column:1 / -1; margin-top:clamp(2.4rem,5vh,3.4rem);
+  font-size:var(--t-2); color:var(--ink-strong); line-height:1.6;
+}
+.bld__aside{ margin-top:2rem; display:grid; gap:.3rem }
+.bld__aside-ja{ font-size:var(--t-0); color:var(--ink-quiet) }
+.bld__case{ margin-top:1.8rem; max-width:46ch; line-height:2.05;
+  word-break:auto-phrase }
+
+/* 二列に分けた理由。指定の本文の下に小さく添える。 */
+.st__why{ margin-top:1.6rem; max-width:48ch; font-size:var(--t-0);
+  color:var(--ink-quiet); line-height:2; word-break:auto-phrase }
 
 /* 事業の4つ。2026-12-04 にシステム開発が増えて4件になった。
    3列のままだと4件目が次の行にひとりで落ちるので4列にする。
@@ -962,8 +1011,8 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 
   .biz__stages{ grid-template-columns:1fr; border-top:0 }
   .biz__stage{ border-top:1px solid var(--rule); padding-top:1.3rem }
-  .biz__bpo{ display:block }
-  .biz__bpo-body{ margin-top:1.8rem }
+  .biz__own{ display:block }
+  .biz__own-list{ margin-top:1.8rem }
   .biz__links{ grid-template-columns:1fr }
 
   .st__cols{ grid-template-columns:1fr; gap:3rem }
@@ -1268,7 +1317,13 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   .jh__in{ display:block }
 }
 
-/* 切り方を画面幅で変える見出しだけが持つ2枚。既定は狭いほうを隠す。 */
+/* 切り方を画面幅で変える見出しだけが持つ2枚。既定は狭いほうを隠す。
+
+   包みは display:contents にする。560px から上では中のまとまりが block になるので、
+   包みが inline のままだと block を inline が抱えることになり、
+   ブラウザが匿名の箱を挟んで行を数えなおす（まとまり1つが2行に見える）。
+   包みを無かったことにすれば、まとまりは見出しの直下の子と同じように並ぶ。 */
+.jh__wide{ display:contents }
 .jh__narrow{ display:none }
 @media (max-width:559px){
   .jh__wide{ display:none }
