@@ -92,7 +92,6 @@ export default function Builder() {
 
         <p className="sec__lead">
           机の上で要件を聞くだけでは見えないことがあります。だから、まず現場に入ります。
-          受付に立つ。運用を回す。同じ手間を自分たちで引き受ける。
           そこで見つけた「これは機械に渡せる」を、その場で技術にします。
         </p>
 
@@ -104,10 +103,6 @@ export default function Builder() {
             </li>
           ))}
         </ol>
-
-        <p className="bld__note">
-          一方向の手順ではありません。EXPAND のあとは、また別の現場に入るところから始まります。
-        </p>
 
         <p className="bld__honest">
           全員がコードを書ける会社、という意味ではありません。
