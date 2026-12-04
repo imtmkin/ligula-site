@@ -153,73 +153,136 @@ export default function CubeStage() {
        2回目からは待ち時間が無い。 */
     const loader = new THREE.TextureLoader();
     const cache = new Map<string, THREE.Texture>();
+
+    /* 札は**じわっと出す**。差し替えた瞬間に画像が現れると、
+       スクロールの途中でパッと絵が切り替わって見える（今井さんの指摘）。
+       地の色から画像へ混ぜていく。混ざり具合が `k`、行き先が `want`。 */
+    const FADE_MS = 420;
+    const WHITE = new THREE.Color(0xffffff);
+    const tmpC = new THREE.Color();
+
     type Stuck = {
       mesh: THREE.Mesh;
       m: THREE.MeshPhysicalMaterial;
-      color: number; rough: number; metal: number;
+      src: string;
+      tex: THREE.Texture | null;        /* まだ届いていなければ null */
+      want: 0 | 1;
+      k: number;
+      base: { color: number; rough: number; metal: number };
     };
     let stuck: Stuck[] = [];
-    let stuckAt = -1;        /* そのとき何手ぶん回っていたか */
-    let gen = 0;             /* 貼り直しの世代。遅れて届いた画像を捨てるため */
+    let stuckAt = -1;                   /* そのとき何手ぶん回っていたか */
 
-    const unstick = () => {
+    const paint = (r: Stuck) => {
+      const m = r.m;
+      if (!r.tex) return;               /* 画像が無いうちは地のまま */
+      if (r.k <= 0) {
+        m.map = null;
+        m.color.setHex(r.base.color);
+        m.roughness = r.base.rough;
+        m.metalness = r.base.metal;
+        m.needsUpdate = true;
+        return;
+      }
+      if (m.map !== r.tex) { m.map = r.tex; m.needsUpdate = true; }
+      tmpC.setHex(r.base.color).lerp(WHITE, r.k);
+      m.color.copy(tmpC);
+      m.roughness = r.base.rough + (0.5 - r.base.rough) * r.k;
+      m.metalness = r.base.metal * (1 - r.k);
+    };
+
+    /* 毎フレーム、混ざり具合を行き先へ寄せる。
+       消え切ったものは材質を元に戻して捨てる。 */
+    const fade = (dt: number) => {
       if (!stuck.length) return;
-      gen++;
+      const step = still.matches ? 1 : dt / FADE_MS;
+      let drop = false;
       for (const r of stuck) {
-        r.m.map = null;
-        r.m.color.setHex(r.color);
-        r.m.roughness = r.rough;
-        r.m.metalness = r.metal;
-        r.m.needsUpdate = true;
+        const to = r.tex ? r.want : 0;
+        if (r.k !== to) {
+          r.k = to > r.k ? Math.min(to, r.k + step) : Math.max(to, r.k - step);
+          paint(r);
+        }
+        if (r.want === 0 && r.k <= 0) drop = true;
+      }
+      if (!drop) return;
+      stuck = stuck.filter((r) => {
+        if (r.want === 1 || r.k > 0) return true;
         delete r.mesh.userData.work;
         delete r.mesh.userData.href;
-      }
-      stuck = [];
+        return false;
+      });
+    };
+
+    const unstick = () => {
+      for (const r of stuck) r.want = 0;
       stuckAt = -1;
+    };
+
+    /* 画像は近づいた時点で先に取りに行く。PROJECTS に着いてから
+       読み始めると、9枚がばらばらの順で遅れて現れる。 */
+    let warmed = false;
+    const warm = () => {
+      if (warmed) return;
+      warmed = true;
+      for (const w of PIECE_WORKS) {
+        if (cache.has(w.src)) continue;
+        loader.load(w.src, (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          cache.set(w.src, tex);
+          for (const r of stuck) if (r.src === w.src && !r.tex) r.tex = tex;
+        });
+      }
     };
 
     const stick = (at: number) => {
       if (stuckAt === at) return;
-      unstick();
       stuckAt = at;
-      const mine = gen;
+      for (const r of stuck) r.want = 0;  /* 前の顔ぶれは消えていく */
+
       /* PROJECTS の面は +Y。いま上にいる9個に貼る。
          ピースが回れば札もいっしょに回る。本物の貼り紙と同じ。 */
       const top = pieces.filter((p) => Math.round(p.c.y) === 1);
       top.forEach((p, i) => {
         const w = PIECE_WORKS[i];
-        if (!w) return;                       /* 9枚に満たなければ地のまま（§5） */
+        if (!w) return;                   /* 9枚に満たなければ地のまま（§5） */
         const slot = outwardSlot(p, Y);
         const m = p.mats[slot];
-        stuck.push({
-          mesh: p.mesh, m,
-          color: m.color.getHex(), rough: m.roughness, metal: m.metalness,
-        });
-        const put = (tex: THREE.Texture) => {
-          if (mine !== gen) return;           /* もう剥がしたあと */
-          /* 立てて貼る。ピースは commit を重ねて向きが入れ替わっているので、
-             そのまま貼ると9枚のうち何枚かが90度寝る（実測で確認した）。
-             PROJECTS の面を見るときの全体の向きで測って、直角の数だけ回す。 */
+
+        /* 同じ面がまた選ばれたら、消しかけを呼び戻す。
+           1つの材質に2つの札が乗らないよう、記録は材質ごとに1つに保つ。 */
+        const again = stuck.find((r) => r.m === m);
+        const rec: Stuck = again ?? {
+          mesh: p.mesh, m, src: w.src, tex: null, want: 1, k: 0,
+          base: { color: m.color.getHex(), rough: m.roughness, metal: m.metalness },
+        };
+        rec.want = 1;
+        if (rec.src !== w.src) { rec.src = w.src; rec.tex = null; }
+        if (!again) stuck.push(rec);
+
+        /* 立てて貼る。ピースは commit を重ねて向きが入れ替わっているので、
+           そのまま貼ると9枚のうち何枚かが90度寝る（実測で確認した）。
+           PROJECTS の面を見るときの全体の向きで測って、直角の数だけ回す。 */
+        const turns = uprightTurns(p, slot, STOPS[6].quat);
+        const ready = (tex: THREE.Texture) => {
           tex.center.set(0.5, 0.5);
-          tex.rotation = (uprightTurns(p, slot, STOPS[6].quat) * Math.PI) / 2;
-          m.map = tex;
-          m.color.set(0xffffff);
-          m.roughness = 0.5;
-          m.metalness = 0;
-          m.needsUpdate = true;
-          p.mesh.userData.work = w.name;      /* 押したときに使う */
+          tex.rotation = (turns * Math.PI) / 2;
+          rec.tex = tex;
+          p.mesh.userData.work = w.name;  /* 押したときに使う */
           /* 行き先。実績ごとの単独ページは無いので、一覧の中のその1枚まで降りる。
              錨の名前は works/page.tsx が画像のファイル名から作っているものと同じ。 */
           p.mesh.userData.href =
             "/works/#w-" + (w.src.split("/").pop() ?? "").replace(".webp", "");
         };
+
         const had = cache.get(w.src);
-        if (had) { put(had); return; }
+        if (had) { ready(had); return; }
         loader.load(w.src, (tex) => {
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
           cache.set(w.src, tex);
-          put(tex);
+          if (rec.src === w.src) ready(tex);
         });
       });
     };
@@ -233,7 +296,7 @@ export default function CubeStage() {
     let flying: { mesh: THREE.Mesh; t0: number; from: THREE.Vector3 } | null = null;
 
     const onPointerDown = (e: PointerEvent) => {
-      if (!stuck || flying) return;
+      if (!stuck.length || flying) return;
       pt.x = (e.clientX / innerWidth) * 2 - 1;
       pt.y = -(e.clientY / innerHeight) * 2 + 1;
       ray.setFromCamera(pt, camera);
@@ -250,10 +313,12 @@ export default function CubeStage() {
     const q = new THREE.Quaternion();
     let done = 0;              /* commit 済みの手数 */
     let raf = 0;
+    let last = performance.now();
 
     const tick = () => {
       raf = requestAnimationFrame(tick);
       if (document.hidden) return;
+      const now = performance.now();
 
       /* いまどこにいるか */
       const y = scrollY;
@@ -282,7 +347,10 @@ export default function CubeStage() {
 
       /* 実績の面に近づいている間だけ札を貼る。離れたら剥がす。
          貼る相手は「いま上にいる9個」なので、層が回るたびに貼り直す。 */
+      if (idx >= 3) warm();
       if (idx === 5 || idx === 6) stick(done); else unstick();
+      fade(now - last);
+      last = now;
 
       /* 押されたピースが手前へ出て、画面いっぱいになったら移る */
       if (flying) {
