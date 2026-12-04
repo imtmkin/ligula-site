@@ -16,7 +16,12 @@ export const metadata: Metadata = {
    3列のカードにはしない（要件 §7）。1本の罫の上に並べる。
 
    2026-12-04 今井の指示で4つに組み替えた。「システム開発もできる」→ 独立した行。
-   04 の名前は事業の名前。道具の名前「たらればボード」はリードの中に残している。
+
+   2026-12-05、**イベントアンケートボードをここから外した。**
+   今井さんの「今はクライアントワークしか書いてないけど、たらればボードとか、
+   具体部分も欲しいよね。プロダクトとして。」による。
+   ここは**お客さまから引き受ける仕事**だけにして、自社でつくって自社で動かしている
+   ものは下の「自社プロダクト」に移した。買う形が違うので、同じ並びに置かない。
    URL（/service/tarareba-board/）は変えない（既存URLを壊さない）。
 
    ── 2026-12-05 番号をやめた ───────────────────────
@@ -84,18 +89,6 @@ const WORK: ReadonlyArray<Work> = [
     does: ["受付の流れの設計", "当日の受付と案内", "写真の記録", "事後の1枚"],
     time: "毎月の契約ではなく、日程が決まった日だけ",
     href: "/service/event/",
-  },
-  {
-    fig: "board" as const,
-    ja: "イベントアンケートボード",
-    en: "Tarareba Board",
-    lead: "来場者の声を、その場で集めます。道具の名前は「たらればボード」です。",
-    body:
-      "会場にQRコードを置くだけ。アプリは要りません。届いた声が会場のモニターに流れるので、" +
-      "読まれているのが見えて、次の人がまた書きます。終わったあとは、集まった声と投票結果が1枚で残ります。",
-    does: ["来場者の声", "ファン投票", "出展者や協賛先に渡せる結果", "荒れたときに止める手段"],
-    time: "次の企画を決めるときの材料になる",
-    href: "/service/tarareba-board/",
   },
 ];
 
@@ -217,6 +210,77 @@ export default function ServicePage() {
         </ol>
       </section>
 
+      {/* ── 自社プロダクト ───────────────────────
+          2026-12-05 追加。引き受ける仕事と、自分たちの持ち物を分ける。
+
+          ── 書いてよい範囲（公開台帳）─────────────────────
+          **プロダクト名と機能は可。共創先（H3O）の社名・ロゴ・共同開発関係は不可。**
+          提供形態（SaaS と断定してよいか、カード決済での発行）はまだ要確認なので書かない。
+          金額の正本は maimai_os/ligula/pricing.md（2026-12-04 今井さん確定の2段）。
+          **ボードの金額は置き場が多い。**ここを直すときは必ず向こうから直す。
+
+          画面は1枚だけにして、残りは詳細ページに任せる。
+          数字が写っているので「見本」と断る（詳細ページと同じ決まり）。 */}
+      <section id="product" className="sec on-paper prod" data-scene="16" aria-labelledby="prod-h">
+        <div className="prod__say">
+          <p className="mono">Our Product</p>
+          <h2 id="prod-h" className="sec__h">自社プロダクト</h2>
+          <p className="sec__lead">
+            引き受けた仕事だけではありません。自分たちでつくって、自分たちで現場に持ち込み、
+            使いながら直しているものがあります。
+          </p>
+        </div>
+
+        <article className="prod__i">
+          <figure className="prod__shot">
+            <img src="/img/works/board-monitor.webp" width={1400} height={787}
+                 alt="" loading="lazy" decoding="async" />
+            <figcaption>
+              会場のモニター。届いた声と、用意した選択肢への投票がそのまま流れます。
+              画面の中身は見本で、実在のイベントのものではありません。
+            </figcaption>
+          </figure>
+
+          <div className="prod__body">
+            <p className="mono mono--asis prod__en">Tarareba Board</p>
+            <h3 className="prod__h">たらればボード</h3>
+            <p className="prod__lead">来場者の声を、その場で集める。</p>
+            <p className="prod__say2">
+              会場にQRコードを置くだけ。アプリは要りません。届いた声が会場のモニターに流れるので、
+              読まれているのが見えて、次の人がまた書きます。
+              終わったあとは、集まった声と投票結果が1枚で残ります。
+            </p>
+
+            <ul className="prod__plans">
+              <li>
+                <p className="prod__plan-h">
+                  <span className="prod__plan-n">セルフ</span>
+                  <span className="prod__plan-p">9,800円<span className="prod__plan-u">／開催1日</span></span>
+                </p>
+                <p className="prod__plan-b">
+                  ソフトだけをお渡しします。問いかけの作成も当日の運用も主催者さまご自身で。
+                  たられば・ファン投票・スナップ写真の全機能、結果レポートとCSVが付きます。
+                </p>
+              </li>
+              <li>
+                <p className="prod__plan-h">
+                  <span className="prod__plan-n">おまかせ</span>
+                  <span className="prod__plan-p">73,000円<span className="prod__plan-u">／開催1日</span></span>
+                </p>
+                <p className="prod__plan-b">
+                  問いかけとカテゴリの設計、設定の代行、QRポップのデザイン。
+                  当日はスタッフが1人、会場に常駐して来場者に声をかけ、投稿を集めます。事後に結果レポート。
+                </p>
+              </li>
+            </ul>
+
+            <a className="svc__link" href="/service/tarareba-board/">
+              たらればボードのくわしい話<span aria-hidden="true"> →</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
       {/* ── 料金 ───────────────────────────────
           2026-12-05 追加。金額は上の STEPS、正本は maimai_os/ligula/pricing.md。
 
@@ -233,8 +297,8 @@ export default function ServicePage() {
           </p>
         </div>
         <p className="prc__other">
-          ホームページの運営の月額、イベント受付代行、イベントアンケートボードの料金は、
-          それぞれのページに出しています。
+          たらればボードの料金は上に出しています。ホームページの運営の月額と
+          イベント受付代行は、それぞれのページに。
         </p>
 
         <div className="prc__free">

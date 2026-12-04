@@ -1806,6 +1806,51 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .biz--page{ grid-column:1 / -1; margin-top:2rem }
 .biz--page .biz__h{ font-size:var(--t-2) }
 
+/* ── 自社プロダクト（/service/）───────────────────
+   2026-12-05 追加。引き受ける仕事の並びとは見た目を変える。
+   同じ組み方にすると、買う形が違うことが伝わらない。
+   画面を大きく1枚置いて、その横に中身と2つのプランを縦に積む。 */
+.prod__say{ grid-column:1 / span 7 }
+.prod__i{
+  grid-column:1 / -1; margin-top:clamp(2.4rem,5vh,3.6rem);
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3rem);
+  align-items:start;
+}
+.prod__shot{ margin:0 }
+.prod__shot img{
+  display:block; width:100%; height:auto;
+  border:1px solid var(--rule);
+}
+.prod__shot figcaption{
+  margin-top:.7rem; font-size:var(--t--2, var(--t--1)); line-height:1.75;
+  color:var(--ink-quiet);
+}
+.prod__en{ color:var(--accent-ink) }
+.prod__h{ margin:.5rem 0 0; font-size:var(--t-2); font-weight:500; line-height:1.3;
+  color:var(--ink-strong) }
+.prod__lead{ margin-top:.9rem; font-size:var(--t-1); line-height:1.7;
+  color:var(--ink-strong); word-break:auto-phrase }
+.prod__say2{ margin-top:1rem; max-width:44em; line-height:1.95; word-break:auto-phrase }
+
+/* 2つのプラン。表にしない。買うのが「ソフト」か「人」かの二択なので、
+   並べて比べさせるより、1つずつ読んでもらうほうが早い。 */
+.prod__plans{ list-style:none; margin:1.8rem 0 0; padding:0;
+  display:grid; gap:0; border-top:1px solid var(--rule) }
+.prod__plans li{ padding-block:1.1rem; border-bottom:1px solid var(--rule) }
+.prod__plan-h{ display:flex; flex-wrap:wrap; align-items:baseline;
+  justify-content:space-between; gap:.3rem .9rem }
+.prod__plan-n{ font-size:var(--t-1); color:var(--ink-strong) }
+.prod__plan-p{ font-size:var(--t-1); color:var(--accent-ink); white-space:nowrap }
+.prod__plan-u{ font-size:.72em; margin-left:.15em }
+.prod__plan-b{ margin-top:.5rem; font-size:var(--t--1); line-height:1.85;
+  color:var(--ink-quiet); word-break:auto-phrase }
+
+@media (max-width:900px){
+  .prod__say{ grid-column:1 / -1 }
+  .prod__i{ grid-template-columns:minmax(0,1fr) }
+}
+
 /* ── 料金（/service/）─────────────────────────────
    2026-12-05 追加。金額は app/service/page.tsx の STEPS、正本は
    maimai_os/ligula/pricing.md。**段に番号を振らない**（02 が二重になるため）。
