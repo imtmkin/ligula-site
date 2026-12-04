@@ -1904,10 +1904,8 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 /* キーボードで移動していることが見えるようにする。 */
 .wkf__r:focus-visible + .wkf__l{ outline:2px solid var(--accent-ink); outline-offset:2px }
 
-.wkbox:has(#f-build:checked)   .wkc:not([data-cat="build"]),
-.wkbox:has(#f-operate:checked) .wkc:not([data-cat="operate"]),
-.wkbox:has(#f-create:checked)  .wkc:not([data-cat="create"]),
-.wkbox:has(#f-past:checked)    .wkc:not([data-cat="past"]){ display:none }
+.wkbox:has(#f-now:checked)  .wkc:not([data-cat="now"]),
+.wkbox:has(#f-past:checked) .wkc:not([data-cat="past"]){ display:none }
 
 /* 区分の札。状態（続いている／提供終了）と見分けが付くよう、色を分ける。 */
 .wkc__cat{ color:var(--ink-quiet); border:1px solid var(--rule); padding:.15em .7em }

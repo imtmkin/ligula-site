@@ -3,7 +3,7 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
-import { PROJECTS, FILTERS, CATEGORY_JA, anchorOf, type Project } from "@/content/projects";
+import { PROJECTS, FILTERS, anchorOf, type Project } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "共創プロジェクト",
@@ -17,6 +17,12 @@ export const metadata: Metadata = {
    前は「引き受けた案件」「いま動いているもの」「終えたもの、譲ったもの」の
    3つの段に分かれていて、段ごとに件数を手で書いていた。増えるたびに手が要る。
    いまは**1つの格子**にして、区分で絞り込む。件数も数えて出す。
+
+   ── 区分の軸（2026-12-05 引き直し）─────────────────────
+   いったん事業区分（開発／業務支援／新規事業／沿革）にしたが、合っていなかった。
+   **このページは「共創プロジェクト」で、受託の開発実績の一覧ではない。**
+   自社で立ち上げたものと共同で動かしているものが混ざるので、事業区分では割れない。
+   軸は「いま動いている／これまで」の1本に戻した。詳しくは content/projects.ts。
 
    ── 絞り込みに JavaScript を使っていない ──────────────
    ラジオボタンと CSS だけで作ってある（`.wkbox:has(#f-build:checked)`）。
@@ -55,9 +61,11 @@ function Tile({ p }: { p: Project }) {
                loading="lazy" decoding="async" />
         </div>
       ) : null}
+      {/* 区分の札はここに出さない。絞り込みが「いま動いている／これまで」の2つで、
+          その右に「続いている」「提供終了」と並ぶと同じことを2回言うことになる。
+          どちらか濃いほうを残す＝状態のほう（やめ方まで分かる）。 */}
       <p className="mono wkc__meta">
         {p.when ? <span>{p.when}</span> : null}
-        <span className="wkc__cat">{CATEGORY_JA[p.category]}</span>
         <span className="wkc__state">{p.status}</span>
       </p>
       <h3 className="wkc__h">{name}</h3>

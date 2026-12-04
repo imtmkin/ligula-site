@@ -16,14 +16,20 @@
    出す前に `maimai_os/ligula/web/publication-control.md` を見る。
    お客さまの案件は、名前・画面・導入した事実のどれも、許可の前に出さない。 */
 
-/** 事業の区分。指示書 §4 の3事業に対応する。`past` は沿革（現在の事業ではない）。 */
-export type Category = "build" | "operate" | "create" | "past";
+/* 区分の軸。2026-12-05 に引き直した。
+
+   前は事業区分（開発／業務支援／新規事業／沿革）で分けていた。
+   **これが合っていなかった**（2026-12-05 今井さん「開発・新規事業・沿革のタグもなんか違う」）。
+   このページは「共創プロジェクト」で、受託の開発実績の一覧ではない。
+   自社で立ち上げたもの、共同で動かしているものが混ざるので、事業区分では割れない。
+
+   **見る人が知りたいのは「いま動いているのか、終わったのか」。**その1本で分ける。
+   何の事業かは、カードの `tags`（自社事業・アパレルなど）が持っている。 */
+export type Category = "now" | "past";
 
 export const CATEGORY_JA: Record<Category, string> = {
-  build: "開発",
-  operate: "業務支援",
-  create: "新規事業",
-  past: "沿革",
+  now: "いま動いている",
+  past: "これまで",
 };
 
 export type Project = {
@@ -61,7 +67,7 @@ const ALL: readonly Project[] = [
   {
     id: "hotta",
     title: "ほった眼科",
-    category: "build",
+    category: "now",
     tags: ["ホームページ改修"],
     status: "続いている",
     summary: "京都府長岡京市の眼科。ホームページの改修を引き受けました。",
@@ -72,7 +78,7 @@ const ALL: readonly Project[] = [
   {
     id: "yume",
     title: "夢を語る会",
-    category: "build",
+    category: "now",
     tags: ["専用ツール", "受付"],
     status: "続いている",
     when: "2022〜",
@@ -86,7 +92,7 @@ const ALL: readonly Project[] = [
   {
     id: "board",
     title: "たらればボード",
-    category: "create",
+    category: "now",
     tags: ["自社プロダクト", "イベント"],
     status: "続いている",
     when: "2026〜",
@@ -98,9 +104,12 @@ const ALL: readonly Project[] = [
     approved: true,
   },
   {
+    /* 2026-12-05 「これまで」から「いま動いている」へ移した。
+       今井さんが現行のプロジェクトとして挙げたもの。台帳も `published`（名前・事業内容・
+       liguee.net のトップ画面まで可）。**共創先と期間は未確認なので書かない。** */
     id: "liguee",
     title: "Liguee（リグイー）",
-    category: "past",
+    category: "now",
     tags: ["自社事業", "アパレル"],
     status: "続いている",
     when: "2022〜",
@@ -112,7 +121,8 @@ const ALL: readonly Project[] = [
     approved: true,
   },
 
-  /* ここから下は終えたもの。指示書 §7 により、トップでは強調しない（featured: false）。 */
+  /* ここから下は終えたもの。指示書 §7 により、トップでは強調しない（featured: false）。
+     どれも `category: "past"`。やめた日・譲った日が本文に入っているものはそのまま残す。 */
   {
     id: "ad2020",
     title: "Ligula広告 20_20",
@@ -186,7 +196,7 @@ const ALL: readonly Project[] = [
   {
     id: "n-match",
     title: "N-Match",
-    category: "create",
+    category: "now",
     tags: ["要確認"],
     status: "続いている",
     summary: "学生寮の中を活性化するためのアプリ。開発を担当しています。",
@@ -207,8 +217,6 @@ export const anchorOf = (p: Project) => `w-${p.id}`;
 /** 一覧の絞り込み。件数が 0 の区分は出さない。 */
 export const FILTERS: ReadonlyArray<{ key: Category | "all"; ja: string }> = [
   { key: "all", ja: "すべて" },
-  { key: "build", ja: "開発" },
-  { key: "operate", ja: "業務支援" },
-  { key: "create", ja: "新規事業" },
-  { key: "past", ja: "沿革" },
+  { key: "now", ja: "いま動いている" },
+  { key: "past", ja: "これまで" },
 ];
