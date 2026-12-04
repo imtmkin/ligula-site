@@ -19,6 +19,15 @@
    7つ目の面は無いので、**DEVELOPMENT と同じ面を、面の中で90度回して見せる。**
    人を育てる話は、開発の話の裏側にあるものなので、別の面にしない。
 
+   ── 面の札について ───────────────────────────
+   2026-12-05、今井さんの指摘で差し替えた。指示書 §4 の面の名前をそのまま
+   札にしていたが、見出しと噛み合っていなかった。
+     LOCAL FDE  → LOCAL TALENT   FDE が何を指すか、札だけでは伝わらない
+     OPERATIONS → ON SITE        「現場にいるから」の面。運用部門の名前に読めた
+     PRODUCTS   → WHAT'S NEXT    見出しは製品ではなく次の可能性の話
+     PROJECTS   → WORKS          ナビと実績ページの言い方に揃えた
+   **id は変えていない。**URL の錨（#projects など）と data 属性が見ている。
+
    ── hatch up の名称について ───────────────────────
    公開台帳（maimai_os/ligula/web/publication-control.md）は、この取り組みを
    「人材育成の社会的意義と思想のみ。開始時期・提供内容・実績は不可」としていた。
@@ -73,7 +82,7 @@ export const FACES: readonly Face[] = [
   },
   {
     id: "local-fde",
-    label: "LOCAL FDE",
+    label: "LOCAL TALENT",
     headline: ["技術と対話力を、", "地域の力に。"],
     body: "地域の企業と直接対話し、課題の発見から技術の実装までを担う。技術力とコミュニケーション能力を兼ね備えたローカルFDE人材の育成に取り組みます。",
     note: "共同事業構想「hatch up」として準備しています。",
@@ -81,7 +90,7 @@ export const FACES: readonly Face[] = [
   },
   {
     id: "operations",
-    label: "OPERATIONS",
+    label: "ON SITE",
     headline: ["現場にいるから、", "つくれるものがある。"],
     body: "Web運営やイベント受付などの業務を担い、現場で見つけた課題を技術によって改善する。業務運用と開発を一体として考えます。",
     cta: { label: "業務運用について", href: "/service/event/" },
@@ -89,7 +98,7 @@ export const FACES: readonly Face[] = [
   },
   {
     id: "products",
-    label: "PRODUCTS",
+    label: "WHAT'S NEXT",
     headline: ["一つの共創から、", "次の可能性へ。"],
     body: "現場で得られた知見や技術を活かし、新しいプロダクトやサービスを生み出します。",
     cta: { label: "プロダクトを見る", href: "/service/tarareba-board/" },
@@ -97,7 +106,7 @@ export const FACES: readonly Face[] = [
   },
   {
     id: "projects",
-    label: "PROJECTS",
+    label: "WORKS",
     /* 広い画面でも2行で組む。1行に収めると、文字の列（最大 3.4rem × 12字 = 653px）が
        文字の置き場所（画面幅 1440 で 634px）に収まらず、「きたもの。」だけが
        次の行へ落ちる。切る場所は「共に」のあと。意味のまとまりで切っている。 */
