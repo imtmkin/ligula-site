@@ -3,12 +3,12 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
-import { PROJECTS, FILTERS, anchorOf, type Project } from "@/content/projects";
+import { PROJECTS, anchorOf, type Project } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "共創プロジェクト",
   description:
-    "株式会社Ligulaが手がけてきたプロジェクト。お客さまから引き受けた開発と改修、自社で立ち上げて運用してきた事業を、区分ごとに見られます。",
+    "株式会社Ligulaがいま動かしているプロジェクト。自社で立ち上げた事業と、山口大学の学生や企業と一緒に進めている共創の取り組み。終えた事業は「これまでの事業」にまとめています。",
 };
 
 /* プロジェクト一覧。2026-12-05、情報設計の指示書 §7.04 に沿って組み直した。
@@ -18,16 +18,12 @@ export const metadata: Metadata = {
    3つの段に分かれていて、段ごとに件数を手で書いていた。増えるたびに手が要る。
    いまは**1つの格子**にして、区分で絞り込む。件数も数えて出す。
 
-   ── 区分の軸（2026-12-05 引き直し）─────────────────────
-   いったん事業区分（開発／業務支援／新規事業／沿革）にしたが、合っていなかった。
-   **このページは「共創プロジェクト」で、受託の開発実績の一覧ではない。**
-   自社で立ち上げたものと共同で動かしているものが混ざるので、事業区分では割れない。
-   軸は「いま動いている／これまで」の1本に戻した。詳しくは content/projects.ts。
-
-   ── 絞り込みに JavaScript を使っていない ──────────────
-   ラジオボタンと CSS だけで作ってある（`.wkbox:has(#f-build:checked)`）。
-   静的書き出しのサイトなので、JS を足すとそのぶん読み込みが増える。
-   JS が動かない環境でも、既定の「すべて」で全件が出る。
+   ── 区分をやめた（2026-12-05）───────────────────────
+   事業区分（開発／業務支援／新規事業／沿革）→「いま動いている／これまで」と
+   引き直したが、どちらも合わなかった（今井さん「開発実績はまた全然別」）。
+   **終えた事業をここから外したので、分ける相手がいなくなった。**絞り込みごと消した。
+   いま並ぶのは**いま動いている共創だけ。**終えたものは `/past-projects/`。
+   受託の開発実績は別の軸なので、許可が取れた案件がそろってから別に立てる。
 
    ── 中身の正本 ─────────────────────────────────
    プロジェクトの文章と画像は content/projects.ts にある。
@@ -52,7 +48,7 @@ function Tile({ p }: { p: Project }) {
     )
     : p.title;
   return (
-    <li id={anchorOf(p)} data-cat={p.category} className={p.href ? "wkc wkc--hit" : "wkc"}>
+    <li id={anchorOf(p)} className={p.href ? "wkc wkc--hit" : "wkc"}>
       {p.thumbnail ? (
         <div className="wkc__shot">
           {/* 切り抜かない。画面を切ると別の画面に見えるので、枠の中に丸ごと収める。 */}
@@ -75,11 +71,6 @@ function Tile({ p }: { p: Project }) {
 }
 
 export default function WorksPage() {
-  const count = (key: string) =>
-    key === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.category === key).length;
-  /* 件数が 0 の区分は札を出さない。押しても何も起きない札を置かない。 */
-  const tabs = FILTERS.filter((f) => count(f.key) > 0);
-
   return (
     <>
       <SiteCube turnBase={2.1} />
@@ -89,26 +80,14 @@ export default function WorksPage() {
         <p className="mono wk__label">Projects</p>
         <h1 id="wk-h" className="sec__h lede__h">共創プロジェクト</h1>
         <p className="sec__lead">
-          私たちが手がけてきたプロジェクトをご紹介します。
-          続いているものだけでなく、終えたものも同じ場所に置いています。
+          いま動いているものだけを置いています。自社で立ち上げたもの、
+          誰かと一緒に動かしているもの。終えた事業は
+          <a href="/past-projects/">これまでの事業</a> にまとめています。
         </p>
       </section>
 
       <section className="sec on-paper wkbox" data-scene="13" aria-labelledby="wk-list-h">
         <h2 id="wk-list-h" className="sr">プロジェクト一覧</h2>
-
-        <fieldset className="wkf">
-          <legend className="sr">区分でしぼる</legend>
-          {tabs.map((f) => (
-            <span key={f.key} className="wkf__i">
-              <input className="sr wkf__r" type="radio" name="cat" id={`f-${f.key}`}
-                     defaultChecked={f.key === "all"} />
-              <label className="wkf__l" htmlFor={`f-${f.key}`}>
-                {f.ja}<span className="mono wkf__n">{count(f.key)}</span>
-              </label>
-            </span>
-          ))}
-        </fieldset>
 
         <ul className="wkg">
           {PROJECTS.map((p) => <Tile key={p.id} p={p} />)}
@@ -116,7 +95,7 @@ export default function WorksPage() {
 
         <p className="wk__more">
           終えた事業のくわしい経緯は <a href="/past-projects/">これまでの事業</a> に残しています。
-          掲載の許可をいただいたものから順に載せています。
+          お客さまから引き受けた開発は、掲載の許可をいただいたものから順に載せます。
         </p>
       </section>
 

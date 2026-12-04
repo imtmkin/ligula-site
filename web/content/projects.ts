@@ -16,27 +16,22 @@
    出す前に `maimai_os/ligula/web/publication-control.md` を見る。
    お客さまの案件は、名前・画面・導入した事実のどれも、許可の前に出さない。 */
 
-/* 区分の軸。2026-12-05 に引き直した。
+/* 区分を持たない。2026-12-05 に外した。
 
-   前は事業区分（開発／業務支援／新規事業／沿革）で分けていた。
-   **これが合っていなかった**（2026-12-05 今井さん「開発・新規事業・沿革のタグもなんか違う」）。
-   このページは「共創プロジェクト」で、受託の開発実績の一覧ではない。
-   自社で立ち上げたもの、共同で動かしているものが混ざるので、事業区分では割れない。
+   事業区分（開発／業務支援／新規事業／沿革）→「いま動いている／これまで」と
+   引き直したが、どちらも合わなかった（今井さん「開発実績はまた全然別」）。
+   **このページに並ぶのは、自社で立ち上げたものと共同で動かしているものだけ。**
+   終えた事業は `/past-projects/`（これまでの事業）が経緯つきで持っていて、
+   ここに短い版を置くと同じ話が2ページに出る。だから終えたものはここに入れない。
 
-   **見る人が知りたいのは「いま動いているのか、終わったのか」。**その1本で分ける。
-   何の事業かは、カードの `tags`（自社事業・アパレルなど）が持っている。 */
-export type Category = "now" | "past";
-
-export const CATEGORY_JA: Record<Category, string> = {
-  now: "いま動いている",
-  past: "これまで",
-};
+   **お客さまから引き受けた開発実績は、ここではない。**別の軸なので、
+   掲載の許可が取れた案件がそろってから、別のページとして立てる。
+   いまは出せるものが無い（ほった眼科は 2026-12-05 に取り下げ）。 */
 
 export type Project = {
   /** 変えない識別子。URL の錨とキューブの行き先がこれを見る */
   id: string;
   title: string;
-  category: Category;
   /** 一覧の札。区分と重ねない */
   tags: readonly string[];
   /** いまどうなっているか。「続いている」「提供終了」など */
@@ -67,7 +62,6 @@ const ALL: readonly Project[] = [
   {
     id: "hotta",
     title: "ほった眼科",
-    category: "now",
     tags: ["ホームページ改修"],
     status: "続いている",
     summary: "京都府長岡京市の眼科。ホームページの改修を引き受けました。",
@@ -78,7 +72,6 @@ const ALL: readonly Project[] = [
   {
     id: "yume",
     title: "夢を語る会",
-    category: "now",
     tags: ["専用ツール", "受付"],
     status: "続いている",
     when: "2022〜",
@@ -92,7 +85,6 @@ const ALL: readonly Project[] = [
   {
     id: "board",
     title: "たらればボード",
-    category: "now",
     tags: ["自社プロダクト", "イベント"],
     status: "続いている",
     when: "2026〜",
@@ -109,7 +101,6 @@ const ALL: readonly Project[] = [
        liguee.net のトップ画面まで可）。**共創先と期間は未確認なので書かない。** */
     id: "liguee",
     title: "Liguee（リグイー）",
-    category: "now",
     tags: ["自社事業", "アパレル"],
     status: "続いている",
     when: "2022〜",
@@ -135,7 +126,6 @@ const ALL: readonly Project[] = [
   {
     id: "hatameg",
     title: "畑の恵みプロジェクト（はためぐ）",
-    category: "now",
     tags: ["共創", "農地再生"],
     status: "続いている",
     when: "2026〜",
@@ -158,7 +148,6 @@ const ALL: readonly Project[] = [
   {
     id: "hatchup",
     title: "hatch up",
-    category: "now",
     tags: ["共同事業", "構想"],
     status: "準備中",
     summary:
@@ -169,74 +158,8 @@ const ALL: readonly Project[] = [
     approved: true,
   },
 
-  /* ここから下は終えたもの。指示書 §7 により、トップでは強調しない（featured: false）。
-     どれも `category: "past"`。やめた日・譲った日が本文に入っているものはそのまま残す。 */
-  {
-    id: "ad2020",
-    title: "Ligula広告 20_20",
-    category: "past",
-    tags: ["自社事業", "広告"],
-    status: "提供終了",
-    when: "2026-02〜2026-08",
-    summary:
-      "月額300円から看板を掲載できる広告プラットフォーム。事業方針の見直しにともない、2026年8月13日に提供を終了しました。",
-    thumbnail: { src: "/img/works/ad2020-cover.webp", w: 1440, h: 810 },
-    href: "/20_20_se/",
-    featured: false,
-    approved: true,
-  },
-  {
-    id: "spalie",
-    title: "Spalie（スペイリー）",
-    category: "past",
-    tags: ["自社事業", "アパレル"],
-    status: "事業譲渡",
-    when: "〜2025-12",
-    summary:
-      "「地球と自分の未来を考える」を掲げたアパレルブランド。株式会社WASABI のほうが前に進められると判断し、2025年12月16日に事業を譲渡しました。",
-    thumbnail: { src: "/img/works/spalie-art.webp", w: 960, h: 600 },
-    href: "/spalie_ma/",
-    featured: false,
-    approved: true,
-  },
-  {
-    id: "ligula-id",
-    title: "Ligula ID / Ligula Portal",
-    category: "past",
-    tags: ["自社事業", "共通ID"],
-    status: "開発終了",
-    when: "〜2026",
-    summary:
-      "各サービスをひとつのアカウントでつなぐ共通IDとポータル。受託に軸を移したため、新しい機能の開発は行っていません。",
-    thumbnail: { src: "/img/works/ligula-app.webp", w: 1440, h: 900 },
-    href: "/ligula_id_pr/",
-    featured: false,
-    approved: true,
-  },
-  {
-    id: "liguradio",
-    title: "LiguRadio / シン・LiguRadio",
-    category: "past",
-    tags: ["自社メディア", "ポッドキャスト"],
-    status: "更新終了",
-    summary:
-      "気になるトピックをゲストと話し合うポッドキャスト。高校生起業家3人で始め、のちに代表がひとりで発信する形に変えて続けました。",
-    thumbnail: { src: "/img/works/liguradio-top.webp", w: 960, h: 540 },
-    featured: false,
-    approved: true,
-  },
-  {
-    id: "soken",
-    title: "Ligula創研",
-    category: "past",
-    tags: ["自社メディア"],
-    status: "終了",
-    summary:
-      "現場の課題を聞き出すインタビュー記事を発信していたWebメディア。LiguRadio のサイト内で運営していました。",
-    thumbnail: { src: "/img/works/soken-top.webp", w: 960, h: 540 },
-    featured: false,
-    approved: true,
-  },
+  /* 終えた事業（20_20・Spalie・Ligula ID・LiguRadio・Ligula創研）はここに置かない。
+     `app/past-projects/page.tsx` が経緯つきで持っている。**二重に持たない。** */
 
   /* N-Match は 2026-12-05 に外した。今井さんの「許可前なので下げて」による。
      許可が下りたら `approved` を真にする。画像は docs/pending-assets/n-match.webp。
@@ -244,7 +167,6 @@ const ALL: readonly Project[] = [
   {
     id: "n-match",
     title: "N-Match",
-    category: "now",
     tags: ["要確認"],
     status: "続いている",
     summary: "学生寮の中を活性化するためのアプリ。開発を担当しています。",
@@ -261,10 +183,3 @@ export const FEATURED: readonly Project[] = PROJECTS.filter((p) => p.featured);
 
 /** 実績ページの錨。キューブのピースを押すと、この名前の位置まで降りる。 */
 export const anchorOf = (p: Project) => `w-${p.id}`;
-
-/** 一覧の絞り込み。件数が 0 の区分は出さない。 */
-export const FILTERS: ReadonlyArray<{ key: Category | "all"; ja: string }> = [
-  { key: "all", ja: "すべて" },
-  { key: "now", ja: "いま動いている" },
-  { key: "past", ja: "これまで" },
-];
