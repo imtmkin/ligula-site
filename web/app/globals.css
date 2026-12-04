@@ -29,7 +29,14 @@
   --t-2 :clamp(1.45rem, 1.2rem + 1.1vw,  2.2rem);
   --t-3 :clamp(1.9rem,  1.4rem + 2.2vw,  3.4rem);
   --t-4 :clamp(2.5rem,  1.6rem + 4vw,    5rem);
-  --t-5 :clamp(2.6rem,  1.3rem + 6.2vw,  6.5rem);   /* Hero の欧文 */
+  /* ヒーローの見出し。下限を 2.6rem から下げた（2026-12-05）。
+     320px だと 41.6px になり、「組み合わせは、」の7字が 291px で
+     使える幅 272px に入らず、「組み合／わせは、」と語の途中で折れていた。
+     指示書 v3.0 §8.3 の「コピーではなく文字サイズを直す」に従う。
+     下限 36px で7字が約252px。320px でも1行に収まる。
+     上限も 6.5rem から下げた。1920px で 104px になり、「組み合わせは、」の7字が 749px、
+     ヒーローの左の器 704px に入らず2行に折れていた。96px なら約679px で収まる。 */
+  --t-5 :clamp(2.25rem, 1.1rem + 5.8vw, 6rem);
 
   /* ── 余白とグリッド ─────────────────── */
   --gutter:clamp(1.5rem, 5vw, 7.5rem);   /* 64–120px を目安 */
@@ -284,10 +291,15 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 }
 .hero__cube canvas{ width:100%; height:100% }
 
+/* 2026-12-05 6列から8列に広げた。
+   6列だと 1024px で 448px、1440px で 630px しか無く、
+   「組み合わせは、」の7字（それぞれ 547px・682px 要る）が入らずに2行へ折れていた。
+   指示書 v3.0 §8.3 の「コピーではなく器の幅を直す」に従う。
+   本文の行長は下の .hero__lead で別に抑える（器を広げたぶん伸びるため）。 */
 .hero__say{
   position:relative; z-index:1;
-  grid-column:1 / span 6;
-  max-width:min(100%, 44rem);
+  grid-column:1 / span 8;
+  max-width:min(100%, 56rem);
   padding-block:clamp(7rem,16vh,10rem) clamp(5rem,10vh,7rem);
 }
 
@@ -299,8 +311,9 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
   line-height:1.16;
   letter-spacing:.01em;
   color:var(--ink-strong);
-  /* 和文は意味の切れ目で折る。ブラウザの自動均等割りに任せない */
-  text-wrap:nowrap;
+  /* 2026-12-05 まで text-wrap:nowrap を当てていた。
+     320px で「組み合わせは、」が画面からはみ出す（指示書 v3.0 §8.2 が名指しで禁じている作り）。
+     いまは .jh（意味のまとまりで切る見出し）に任せている。 */
 }
 
 .hero__en{
@@ -316,6 +329,10 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
   font-size:var(--t-0);
   line-height:2.05;
   color:var(--ink);
+  /* 1行の文字数を 30〜45 に収める（指示書 §8.4）。
+     見出しのために器を8列へ広げたので、本文はここで別に止める。
+     和文は 1em = 全角1字なので、38em ≒ 38字。 */
+  max-width:38em;
 }
 
 .hero__acts{ display:flex; flex-wrap:wrap; gap:.9rem; margin-top:clamp(2rem,4.5vh,3rem) }
@@ -1016,8 +1033,7 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
    開いた瞬間。一度だけ。文字は不透明なまま、下から出る。
    動きを減らす設定では何も動かさない。
    ══════════════════════════════════════════════ */
-.hero__h .line{ display:block; padding-block:.03em }
-.hero__h .line > span{ display:block }
+.hero__h .jh__seg{ padding-block:.03em }
 
 @media (prefers-reduced-motion: no-preference){
   /* 縦だけ切る。overflow:clip は横も切るので、和文の行末にぶら下がる読点
@@ -1025,9 +1041,9 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
      箱が 634px しかなく、はみ出した「、」だけが消えていた。
      clip と visible を組み合わせても visible は auto に化けない（hidden との違い）。
      下から出す演出は縦の切り取りだけで成立する。 */
-  .hero__h .line{ overflow-x:visible; overflow-y:clip }
-  .hero__h .line > span{ animation:lineUp 1s var(--ease-out) both }
-  .hero__h .line:nth-child(2) > span{ animation-delay:.1s }
+  .hero__h .jh__seg{ overflow-x:visible; overflow-y:clip }
+  .hero__h .jh__in{ animation:lineUp 1s var(--ease-out) both }
+  .hero__h .jh__seg:nth-child(2) .jh__in{ animation-delay:.1s }
   .hero__en   { animation:openIn .9s var(--ease-out) .34s both }
   .hero__lead { animation:openIn .9s var(--ease-out) .44s both }
   .hero__acts { animation:openIn .9s var(--ease-out) .54s both }
@@ -1224,6 +1240,40 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .tl__row p{ max-width:60ch }
 .wk__more{ grid-column:1 / -1; margin-top:2rem; font-size:var(--t--1) }
 .wk__more a{ color:var(--accent-ink) }
+
+/* ── 日本語の見出し ──────────────────────────
+   部品は components/typography/JapaneseHeading.tsx。指示書 v3.0 §8 の要件。
+
+   見出しを「意味のまとまり」の配列で受け取り、どこで折るかを書く側が決める。
+   ブラウザに推測させると、日本語は単語の間に空白が無いので
+   「技術をつ／くる。」のような切れ方をする。
+
+   広い画面: まとまり1つが1行（.jh__seg が block）。
+   狭い画面: まとまりが横に流れ、まとまりとまとまりの間で折れる（inline-block）。
+             中では折れない。1つが画面より長いときだけ、中で折れる。
+
+   nowrap は使わない。文字を画面からはみ出させないため（§8.2 の禁止事項）。 */
+.jh{
+  line-break:strict;      /* 行頭・行末の禁則を厳しく見る */
+  word-break:normal;      /* 単語の途中で切らない */
+  overflow-wrap:normal;
+  text-wrap:balance;      /* まとまりの中で折れるときだけ効く */
+}
+.jh__seg{ display:inline-block }
+.jh__in{ display:inline }
+
+/* 狭いところではまとまりが横に流れる。560px から上は1まとまり1行。 */
+@media (min-width:560px){
+  .jh__seg{ display:block }
+  .jh__in{ display:block }
+}
+
+/* 切り方を画面幅で変える見出しだけが持つ2枚。既定は狭いほうを隠す。 */
+.jh__narrow{ display:none }
+@media (max-width:559px){
+  .jh__wide{ display:none }
+  .jh__narrow{ display:contents }
+}
 
 /* ── 事業の図 ────────────────────────────
    2026-12-05 今井の指示「事業内容のところも全部イラストを入れて欲しい。

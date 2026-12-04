@@ -1,6 +1,8 @@
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import SiteCube from "@/components/experience/SiteCube";
+import JapaneseHeading from "@/components/typography/JapaneseHeading";
+import { hero } from "@/content/copy/home";
 import Pieces from "@/components/sections/Pieces";
 import Mission from "@/components/sections/Mission";
 import CoCreation from "@/components/sections/CoCreation";
@@ -22,22 +24,24 @@ export default function Home() {
           Canvas が落ちても、この節の文章と導線は残る。 */}
       <section className="hero on-dark" data-scene="01" aria-labelledby="hero-h">
         <div className="hero__say">
-          <h1 id="hero-h" className="hero__h">
-            {/* 行ごとに出す。文字は不透明なまま、自分の行の下から現れる */}
-            <span className="line"><span>組み合わせは、</span></span>
-            <span className="line"><span>無限だ。</span></span>
-          </h1>
+          {/* 文言は content/copy/home.ts が正本（指示書 v3.0 §15）。
+              ここで文を書かない。見出しは意味のまとまりで折る（§8）。
+              行ごとに出す動きは .jh__seg / .jh__in に付けてある。 */}
+          <JapaneseHeading
+            as="h1" id="hero-h" className="hero__h"
+            segments={hero.headlineSegments}
+          />
 
-          <p className="en hero__en">Possibilities are endless.</p>
+          <p className="en hero__en">{hero.en}</p>
 
-          <p className="hero__lead">
-            異なる可能性を組み合わせ、新しい価値と事業を生み出す。<br />
-            技術をつくり、事業を、共につくる会社です。
-          </p>
+          <p className="hero__lead">{hero.body[0]}</p>
 
+          {/* 指示書 §7 SCENE 01 の CTA は「Ligulaについて」「事業について」。
+              行き先の /about/ と /business/ はまだ無いので、
+              できるまでは現行の URL を指す。301 は deploy/htaccess に書く。 */}
           <div className="hero__acts">
-            <a className="btn" href="/inquiry/">共創の相談をする</a>
-            <a className="btn btn--quiet" href="#business">事業を見る</a>
+            <a className="btn" href="/company/">{hero.cta[0].label}</a>
+            <a className="btn btn--quiet" href="/service/">{hero.cta[1].label}</a>
           </div>
         </div>
 
