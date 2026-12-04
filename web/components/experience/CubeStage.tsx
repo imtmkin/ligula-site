@@ -72,10 +72,11 @@ type Stop = {
 
 const STOPS: Stop[] = [
   /* hero — 真ん中。画面の高さの 6 割ほどを占める大きさ。
-     offX を 0 にすると、見た目は少し右に寄る。手前に来る面のほうが
-     大きく写るためで、位置は合っていても目は中央だと思わない。
-     実測（1280px）で 5% ぶん左へ戻すと、目で見て真ん中に来た。 */
-  { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.32, 0.62, 0.05)), offX: -0.05, scale: 1 },
+     はじめは「手前の面が大きく写るぶん右に寄って見える」と考えて 5% 左へ
+     戻していたが、1440 で測ると**輪郭そのものが左に 4% ずれていた**。
+     目の錯覚ではなく、ただ左に寄っていた。2026-12-05、今井さんの指摘で
+     真ん中（offX: 0）に戻した。ここを動かすときは、本番で輪郭を測ること。 */
+  { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.32, 0.62, 0.05)), offX: 0, scale: 1 },
   { quat: facing(0, 0), offX: 0.17, scale: 0.78 },    /* ABOUT */
   { quat: facing(-1, 0), offX: -0.17, scale: 0.78 },  /* DEVELOPMENT */
   { quat: facing(-1, 0, 1), offX: 0.17, scale: 0.78 },/* LOCAL FDE — 同じ面を回して見せる */
