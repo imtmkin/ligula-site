@@ -80,17 +80,34 @@ const STOPS: Stop[] = [
      文章の量が多い節なので、キューブは右に逃がして小さくする。 */
   { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.46, 0.78, 0.02)), offX: 0.3, scale: 0.6 },
 
-  /* 03 ABOUT — 文字は右、キューブは左 */
-  { quat: facing(0, 0), offX: -0.17, scale: 0.76 },
+  /* 03 ABOUT — 文字は右、キューブは左。
+     offX は -0.17 だった。1440 で測ると、左の余白が 193px あるのに
+     キューブと文字のあいだが 28px しかなく、文字に寄りかかって見えた
+     （2026-12-05 今井さんの指摘）。左右の空きが同じになる位置まで
+     83px＝見える幅の 0.058 ぶん左へ送った。 */
+  { quat: facing(0, 0), offX: -0.22, scale: 0.76 },
 
   /* 04 WORKS — 実績の面。+Y にプロジェクトの画像が乗る。文字は左 */
   { quat: facing(0, 1), offX: 0.2, scale: 0.9 },
 
-  /* 05 VISION — 文字は右、キューブは左 */
-  { quat: facing(0, -1), offX: -0.17, scale: 0.76 },
+  /* 05 VISION — 文字は右、キューブは左。ABOUT と同じ置き方にそろえる。 */
+  { quat: facing(0, -1), offX: -0.22, scale: 0.76 },
 
-  /* 06 CONTACT — 小さく引いて、問い合わせの文字を立てる */
-  { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.28, -0.5, -0.04)), offX: 0, scale: 0.62 },
+  /* 06 CONTACT — **最後に角から見せて閉じる。**
+     前は真ん中で 0.62 に引いていた。文字が左半分にあるので、
+     小さいキューブが見出しに覆いかぶさり、ブランド色の地と明るさも近くて、
+     平たい9枚のタイルにしか見えなかった（2026-12-05 今井さんの指摘）。
+
+     いまは**空いている右半分に出す。**文字は 1〜7 列なので、
+     残りの 5 列の真ん中が offX +0.255。角から見る向きは HERO と左右が逆
+     （HERO は yaw +0.62、ここは -0.70）。**開いたときと逆の角で閉じる。**
+     地のグラデーション（.st--contact::before）は左から 78% で切れるので、
+     この位置ならキューブが地に埋もれない。
+
+     大きさは 1440 で測って決めた。文字の欄は 72〜816px、右の余白は
+     816〜1368px の 552px。角から見たキューブは正面より広がる（3.2 ではなく
+     4.3 ほど）ので、0.74 だと 621px になって右端で切れた。0.66 で 554px。 */
+  { quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.30, -0.70, 0.04)), offX: 0.255, scale: 0.66 },
 ];
 
 
@@ -412,7 +429,13 @@ export default function CubeStage() {
       group.quaternion.copy(q);
       const s = a.scale + (b.scale - a.scale) * f;
       group.scale.setScalar(s);
-      group.position.x = (a.offX + (b.offX - a.offX) * f) * visibleWidth();
+      /* 横のずれ。**狭い画面では弱める。**
+         offX は広い画面の構図（文字が片側、キューブが反対側）で決めてある。
+         900px 未満では文字が幅いっぱいになり、キューブは後ろに回るので、
+         同じだけ寄せると画面の外に半分出て、切れた塊に見える
+         （2026-12-05、問い合わせの面で確認した）。 */
+      const lean = innerWidth < 900 ? 0.4 : 1;
+      group.position.x = (a.offX + (b.offX - a.offX) * f) * visibleWidth() * lean;
 
       /* 実績の面に近づいている間だけ札を貼る。離れたら剥がす。
          貼る相手は「いま上にいる9個」なので、層が回るたびに貼り直す。 */
