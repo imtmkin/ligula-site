@@ -26,7 +26,9 @@ import { useEffect, useRef } from "react";
 const NAV = [
   { label: "サービス", href: "/service/" },
   { label: "ワークス", href: "/works/" },
-  { label: "ものの見方", href: "/thoughts/" },
+  /* 2026-12-05 今井の指示で「ものの見方」から改名。
+     指示書 v3.0 §5.2 の FACE 01 も PHILOSOPHY。URL は /thoughts/ のまま。 */
+  { label: "フィロソフィー", href: "/thoughts/" },
   { label: "会社", href: "/company/" },
 ];
 
