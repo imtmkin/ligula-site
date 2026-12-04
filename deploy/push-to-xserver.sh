@@ -16,7 +16,15 @@ DOCROOT="${XS_DOCROOT:-/home/$USER/ligula.jp/public_html}"
 KEY="${XS_KEY:-$HOME/.ssh/xserver_ligula}"
 
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-SRC="$HERE/site/"
+
+# 送る中身。既定は現行サイトの site/。
+# 新サイト（web/、Next.js の output: "export"）を送るときは、先に
+#   cd web && npx next build
+# で web/out/ を作ってから XS_SRC で指す。
+#   XS_SRC=web/out sh deploy/push-to-xserver.sh --go
+# --delete は下で使っていないので、片方にしか無いファイルは消えない。
+# 既存URLを壊さないための作りなので、ここを変えても壊れない。
+SRC="$HERE/${XS_SRC:-site}/"
 
 [ -d "$SRC" ] || { echo "site/ が見つからない: $SRC"; exit 1; }
 [ -f "$KEY" ] || { echo "鍵が見つからない: $KEY"; exit 1; }
