@@ -173,12 +173,22 @@ export default function TermsPage() {
       </section>
 
       <section className="sec on-paper" data-scene="24" aria-label="利用規約の全文">
-        <div className="pg__full">
+        {/* 広い画面で本文が左に寄って右が空いていたので、他の長文と同じ二段組にした
+            （2026-12-04 今井）。左の列は条文の目次。 */}
+        <nav className="pg__say lg-toc" aria-label="条文の目次">
+          <p className="mono">Contents</p>
+          <ol>
+            {ARTICLES.map((a, i) => (
+              <li key={a.h}><a href={`#jo-${i + 1}`}>{a.h}</a></li>
+            ))}
+          </ol>
+        </nav>
+        <div className="pg__body">
           <div className="prose">
             <p>{LEAD}</p>
 
-            {ARTICLES.map((a) => (
-              <section key={a.h}>
+            {ARTICLES.map((a, i) => (
+              <section key={a.h} id={`jo-${i + 1}`}>
                 <h3>{a.h}</h3>
                 {a.node}
                 {a.before?.map((p) => <p key={p}>{p}</p>)}

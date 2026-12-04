@@ -409,6 +409,25 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
 .prose li{ line-height:2.05 }
 
 /* 差出人。本文の続きだが、字を落として右に寄せる */
+/* ── 規約・プライバシーの条文 ──
+   .pg__full の中に .prose（52ch）を置くと、広い画面で本文が左に寄ったまま
+   右半分が丸ごと空く（2026-12-04 今井「利用規約らへんがめっちゃ左によってる」）。
+   このサイトの他の長文（ごあいさつ）と同じ二段組にして、
+   左の空きには条文の目次を置く。長い法律文書では読む側の役にも立つ。 */
+.lg-toc{ align-self:start; position:sticky; top:calc(var(--hdr-h, 5rem) + 1.5rem) }
+.lg-toc ol{ margin-top:1.2rem; padding:0; list-style:none; display:grid; gap:.6rem }
+.lg-toc a{
+  font-size:var(--t--1); line-height:1.6; color:var(--ink-quiet);
+  text-decoration:none; transition:color .25s var(--ease-out);
+}
+.lg-toc a:hover{ color:var(--ink-strong) }
+/* 縦画面では目次を出さない。条文10本ぶんの一覧が本文の前に積み上がって、
+   読み始めるまでに画面2つぶんスクロールすることになるため。
+   本文は下の 900px の規則で全幅に戻る。 */
+@media (max-width:900px){
+  .lg-toc{ display:none }
+}
+
 .pg__sign{ margin-top:2.4em; font-size:var(--t--1); color:var(--ink-quiet);
   text-align:right }
 

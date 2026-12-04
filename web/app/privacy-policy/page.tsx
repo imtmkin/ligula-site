@@ -143,12 +143,23 @@ export default function PrivacyPage() {
       </section>
 
       <section className="sec on-paper" data-scene="24" aria-label="プライバシーポリシーの全文">
-        <div className="pg__full">
+        {/* 広い画面で本文が左に寄って右が空いていたので、他の長文と同じ二段組にした
+            （2026-12-04 今井）。左の列は条文の目次。 */}
+        <nav className="pg__say lg-toc" aria-label="条文の目次">
+          <p className="mono">Contents</p>
+          <ol>
+            {ARTICLES.map((a, i) => (
+              <li key={a.h}><a href={`#jo-${i + 1}`}>{a.h}</a></li>
+            ))}
+            <li><a href="#jo-toiawase">第10条（お問い合わせ窓口）</a></li>
+          </ol>
+        </nav>
+        <div className="pg__body">
           <div className="prose">
             <p>{LEAD}</p>
 
-            {ARTICLES.map((a) => (
-              <section key={a.h}>
+            {ARTICLES.map((a, i) => (
+              <section key={a.h} id={`jo-${i + 1}`}>
                 <h3>{a.h}</h3>
                 {a.body.map((b, i) =>
                   "p" in b
@@ -159,7 +170,7 @@ export default function PrivacyPage() {
             ))}
 
             {/* 第10条は窓口の住所と連絡先なので、配列ではなく直に書く */}
-            <section>
+            <section id="jo-toiawase">
               <h3>第10条（お問い合わせ窓口）</h3>
               <p>本ポリシーに関するお問い合わせは、下記の窓口までお願いいたします。</p>
               <p>
