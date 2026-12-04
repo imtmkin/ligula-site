@@ -16,7 +16,7 @@ const GROUPS = [
     title: "会社",
     links: [
       { label: "会社概要", href: "/company/" },
-      { label: "思うこと", href: "/thoughts/" },
+      { label: "ものの見方", href: "/thoughts/" },
       { label: "お知らせ", href: "/news/" },
     ],
   },

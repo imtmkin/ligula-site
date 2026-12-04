@@ -25,7 +25,7 @@ export default function Mission() {
       <div className="pg__body prose">
         <p>
           社名の Ligula は、ラテン語で「型破り」という意味です。
-          会社の名前が、そのまま目指していることになっています。
+          社名が、そのまま目指すところです。
         </p>
         <p>
           当たり前になっている型をひとつ外す。それだけで、

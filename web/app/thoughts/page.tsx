@@ -5,7 +5,7 @@ import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
 
 export const metadata: Metadata = {
-  title: "思うこと",
+  title: "ものの見方",
   description:
     "Webをつくる話から始めて、事業の形が変わるところまで一緒に組む会社です。株式会社Ligulaが、どういう考えで仕事をしているか。",
 };
@@ -87,7 +87,7 @@ export default function ThoughtsPage() {
       </section>
 
       <section className="sec on-paper th" data-scene="13" aria-labelledby="th-list-h">
-        <h2 id="th-list-h" className="sr">思うこと</h2>
+        <h2 id="th-list-h" className="sr">ものの見方</h2>
         {ESSAYS.map((e) => (
           <article key={e.no} className="th__essay">
             <p className="mono th__no">{e.no}</p>

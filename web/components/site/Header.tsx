@@ -26,7 +26,7 @@ import { useEffect, useRef } from "react";
 const NAV = [
   { label: "サービス", href: "/service/" },
   { label: "ワークス", href: "/works/" },
-  { label: "思うこと", href: "/thoughts/" },
+  { label: "ものの見方", href: "/thoughts/" },
   { label: "会社", href: "/company/" },
 ];
 

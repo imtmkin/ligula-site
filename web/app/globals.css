@@ -415,6 +415,12 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
    このサイトの他の長文（ごあいさつ）と同じ二段組にして、
    左の空きには条文の目次を置く。長い法律文書では読む側の役にも立つ。 */
 .lg-toc{ align-self:start; position:sticky; top:calc(var(--hdr-h, 5rem) + 1.5rem) }
+/* 条文は本文の量が多いので、ごあいさつ（5列+6列）より本文側を広く取る。
+   目次を3列に詰めて、本文は5列目から右端まで。52ch では狭すぎた
+   （2026-12-04 今井「利用規約、プラポリ系の横幅、もっと大きくて良いよ」）。 */
+.lg-toc{ grid-column:1 / span 3 }
+.lg-toc + .pg__body{ grid-column:5 / -1 }
+.lg-toc + .pg__body .prose{ max-width:46rem }
 .lg-toc ol{ margin-top:1.2rem; padding:0; list-style:none; display:grid; gap:.6rem }
 .lg-toc a{
   font-size:var(--t--1); line-height:1.6; color:var(--ink-quiet);
