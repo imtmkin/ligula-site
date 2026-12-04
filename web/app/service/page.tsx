@@ -197,6 +197,10 @@ export default function ServicePage() {
               <div className="svc__say">
                 <h3 className="svc__name">{w.ja}</h3>
                 <p className="mono mono--asis svc__en">{w.en}</p>
+                {/* 2026-12-05 図を右の列から見出しの下へ移した（今井さんの指示）。
+                    右に置くと「やること」の上に載った飾りに見えて、どの行の図なのかが
+                    一拍遅れて分かる。見出しのすぐ下なら、読む前に何を納めるかが見える。 */}
+                <ServiceFigure of={w.fig} />
                 <p className="svc__lead">{w.lead}</p>
                 <p className="svc__body">{w.body}</p>
                 <p className="svc__time">{w.time}</p>
@@ -207,7 +211,6 @@ export default function ServicePage() {
                 ) : null}
               </div>
               <div className="svc__side">
-                <ServiceFigure of={w.fig} />
                 <ul className="svc__does">
                   {w.does.map((d) => <li key={d}>{d}</li>)}
                 </ul>
@@ -239,6 +242,16 @@ export default function ServicePage() {
         </div>
 
         <article className="prod__i">
+          {/* 2026-12-05 名前を画面の上に出した（今井さん「たらればボード画像も、
+              自社プロダクトタイトルの下じゃなくて、たらればボードタイトルの下だね」）。
+              前は画面が左、名前が右の列の頭にあったので、**画面が「自社プロダクト」の
+              下に出ていた。**画面はこの商品のものなので、この商品の名前の下に置く。 */}
+          <div className="prod__head">
+            <p className="mono mono--asis prod__en">Tarareba Board</p>
+            <h3 className="prod__h">たらればボード</h3>
+            <p className="prod__lead">来場者の声を、その場で集める。</p>
+          </div>
+
           <figure className="prod__shot">
             <img src="/img/works/board-monitor.webp" width={1400} height={787}
                  alt="" loading="lazy" decoding="async" />
@@ -249,9 +262,6 @@ export default function ServicePage() {
           </figure>
 
           <div className="prod__body">
-            <p className="mono mono--asis prod__en">Tarareba Board</p>
-            <h3 className="prod__h">たらればボード</h3>
-            <p className="prod__lead">来場者の声を、その場で集める。</p>
             <p className="prod__say2">
               会場にQRコードを置くだけ。アプリは要りません。届いた声が会場のモニターに流れるので、
               読まれているのが見えて、次の人がまた書きます。

@@ -1233,11 +1233,10 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 /* 2026-12-05 先頭の番号の列をやめた。同じページの「私たちの事業」も 01〜03 を持ち、
    「02」が2つ出ていたため（詳しくは app/service/page.tsx の覚書）。
    行の区切りは下の罫がしているので、番号が無くても並びは読める。 */
-/* 2026-12-05 右の列を 18rem → 24rem に広げた（今井さんの「大きくする」）。
-   図が 288px では細部がつぶれていた。本文は max-width:50ch で止まるので、
-   左の列を削っても行長は変わらない（1440 で左は約 830px、50ch は約 800px）。 */
+/* 2026-12-05 図を見出しの下に移したので、右の列は「やること」だけになった。
+   18rem に戻す。図の大きさは左の列の中で決める（.svc__say .figbox）。 */
 .svc__row{
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,24rem);
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,18rem);
   gap:0 var(--col-gap);
   padding-block:clamp(2.4rem,6vh,4rem);
   border-bottom:1px solid var(--rule);
@@ -1251,12 +1250,16 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .svc__link{ display:inline-block; margin-top:1.6rem; color:var(--accent-ink);
   text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:.15em }
 .svc__link:hover{ color:var(--ink-strong) }
-/* 図と「やること」をまとめる右の列 */
+/* 「やること」だけの右の列 */
 .svc__side{ display:grid; gap:1.6rem; align-content:start }
 /* 図を細い枠に収める。このサイトは画面写真にも同じ細枠を当てていて、
    「ここからここまでが1枚の図」を示す既存の作法がある。
-   枠が無いと線だけが宙に浮いて、余白との境目が読めなかった（2026-12-05 実測）。 */
-.svc__side .figbox{
+   枠が無いと線だけが宙に浮いて、余白との境目が読めなかった（2026-12-05 実測）。
+
+   幅は左の列いっぱい。本文は 50ch で止まるので図のほうが広くなるが、
+   図を本文幅に合わせると右に空きが二重にできて、行の重心が左上に寄った（実測）。 */
+.svc__say .figbox{
+  margin-top:1.8rem;
   border:1px solid var(--rule); padding:1.1rem 1rem;
   background:color-mix(in srgb, var(--ink) 4%, transparent);
 }
@@ -1829,6 +1832,8 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   gap:clamp(1.8rem,4vw,3rem);
   align-items:start;
 }
+/* 名前は2列にまたがって上に出す。画面も中身も、この名前の下にぶら下がる。 */
+.prod__head{ grid-column:1 / -1 }
 .prod__shot{ margin:0 }
 .prod__shot img{
   display:block; width:100%; height:auto;
