@@ -118,7 +118,10 @@ export default function ThoughtsPage() {
       {/* 会社概要と沿革への線。指示書 §8「会社概要はAboutページ内から
           アクセスできるようにする」による。ナビから COMPANY を外したので、
           ここが唯一の入口になる。消さない。 */}
-      <section className="sec on-paper sec--open th__links" data-scene="14" aria-labelledby="th-more-h">
+      {/* 2026-12-05 `sec--open` を外した。`on-paper`（濃い文字）と組み合わせると
+          節の地が透けて、後ろのページの地（#171D29）と文字色が**同じ値**になり、
+          見出しもリンクも消えていた（本番で実測）。地を自分で塗る。 */}
+      <section className="sec on-paper th__links" data-scene="14" aria-labelledby="th-more-h">
         <h2 id="th-more-h" className="sec__h">もっと知る</h2>
         <ul className="th__more-list">
           <li><a className="lnk" href="/company/">会社概要</a></li>

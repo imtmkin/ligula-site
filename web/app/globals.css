@@ -1853,6 +1853,14 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .prc__price{ font-size:var(--t-1); line-height:1.5; color:var(--accent-ink);
   justify-self:end; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0 .4em }
 .prc__price span{ white-space:nowrap }
+/* 手元に何が残るか。本文の中に埋めると読み飛ばされるので、行を変えて並べる。 */
+.prc__gives-h{ margin-top:.9rem; font-size:var(--t--1); letter-spacing:.08em;
+  color:var(--ink-quiet) }
+.prc__gives{ display:flex; flex-wrap:wrap; gap:.4rem .45rem;
+  margin:.5rem 0 0; padding:0; list-style:none }
+.prc__gives li{ font-size:var(--t--1); line-height:1.6; color:var(--ink-strong);
+  padding:.28em .7em; border:1px solid var(--rule); border-radius:999px }
+
 .prc__fine{ grid-column:1 / -1; margin:1.9rem 0 0; padding:0; list-style:none;
   display:grid; gap:.55rem; max-width:62em;
   font-size:var(--t--1); line-height:1.85; color:var(--ink-quiet) }

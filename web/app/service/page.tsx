@@ -107,13 +107,24 @@ const WORK: ReadonlyArray<Work> = [
    ここにも番号を足すと、02 が「業務支援事業」「実装まで」で二重になる。
 
    計算機（components/estimate/Estimate.tsx）には載せない。案件ごとの見積もりのため。 */
-const STEPS = [
+type Step = {
+  name: string;
+  /** 折れてよい場所。1要素が1かたまりで、かたまりの中では折らない。 */
+  price: readonly string[];
+  body: string;
+  /** 手元に何が残るか。書けるものだけ書く（書いた時点で約束になる）。 */
+  gives?: readonly string[];
+};
+const STEPS: readonly Step[] = [
   {
     name: "業務を調べる",
     price: ["30,000円"],
     body:
-      "業務の流れをうかがって、何をどう変えられるかを1枚にまとめます。実装はしません。" +
+      "2時間ほどお話をうかがって、1枚にまとめてお渡しします。実装はしません。" +
       "つくらないほうがよいと判断したときは、そう書きます。",
+    /* 2026-12-05 今井の指摘「アウトプットが見えない」で足した。
+       お金を払って何が手元に残るのかを、本文ではなく並べて見せる。 */
+    gives: ["いまの業務の流れ", "手で持つところと機械に渡すところの線引き", "つくる場合の費用と期間の見込み"],
   },
   {
     name: "実装まで",
@@ -249,7 +260,17 @@ export default function ServicePage() {
           {STEPS.map((s) => (
             <li key={s.name} className="prc__i">
               <h4 className="prc__name">{s.name}</h4>
-              <p className="prc__body">{s.body}</p>
+              <div className="prc__body">
+                <p>{s.body}</p>
+                {s.gives ? (
+                  <>
+                    <p className="prc__gives-h">お渡しするもの</p>
+                    <ul className="prc__gives">
+                      {s.gives.map((g) => <li key={g}>{g}</li>)}
+                    </ul>
+                  </>
+                ) : null}
+              </div>
               <p className="prc__price">
                 {s.price.map((t) => <span key={t}>{t}</span>)}
               </p>
