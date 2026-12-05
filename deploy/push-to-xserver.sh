@@ -1,5 +1,5 @@
 #!/bin/sh
-# ligula.jp（Xserver）へ site/ の中身を送る。
+# ligula.jp（Xserver）へ web/out/ の中身を送る。
 #
 #   sh deploy/push-to-xserver.sh            … 何が変わるか見るだけ（送らない）
 #   sh deploy/push-to-xserver.sh --go       … 実際に送る
@@ -17,16 +17,18 @@ KEY="${XS_KEY:-$HOME/.ssh/xserver_ligula}"
 
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 
-# 送る中身。既定は現行サイトの site/。
-# 新サイト（web/、Next.js の output: "export"）を送るときは、先に
-#   cd web && npx next build
-# で web/out/ を作ってから XS_SRC で指す。
-#   XS_SRC=web/out sh deploy/push-to-xserver.sh --go
+# 送る中身。サイトの正本は web/（Next.js の output: "export"）なので、
+# 送る前に必ず書き出す。
+#   cd web && npx next build        … web/out/ を作り直す
+# 2026-12-05 に既定を site/ から web/out に変えた。
+# それまでは XS_SRC=web/out を付け忘れると、古い手書きサイトが本番に乗った。
+# ほかの場所を送りたいときだけ XS_SRC で指す。
+#   XS_SRC=別のフォルダ sh deploy/push-to-xserver.sh --go
 # --delete は下で使っていないので、片方にしか無いファイルは消えない。
 # 既存URLを壊さないための作りなので、ここを変えても壊れない。
-SRC="$HERE/${XS_SRC:-site}/"
+SRC="$HERE/${XS_SRC:-web/out}/"
 
-[ -d "$SRC" ] || { echo "site/ が見つからない: $SRC"; exit 1; }
+[ -d "$SRC" ] || { echo "送る中身が見つからない: $SRC（先に cd web && npx next build）"; exit 1; }
 [ -f "$KEY" ] || { echo "鍵が見つからない: $KEY"; exit 1; }
 
 # .htaccess は deploy/htaccess を名前を変えて送る
@@ -56,7 +58,7 @@ echo "送り先: $USER@$HOST:$DOCROOT"
 [ -n "$DRY" ] && echo "（下見だけ。実際に送るには --go を付ける）"
 
 # --delete は使わない。public_html にサブドメイン8つが同居しているため。
-# 送るのは site/ の中身だけ。あちらにしか無いものには一切触らない。
+# 送るのは web/out/ の中身だけ。あちらにしか無いものには一切触らない。
 # 公開しなくてよいリポジトリ用のファイルも送らない。
 # --chmod は必須。手元のファイルが 600 だと、そのまま送られて Web から読めず 403 になる。
 # （2026-11-08 に logo.png がこれで表示されなかった）

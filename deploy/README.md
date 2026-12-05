@@ -7,7 +7,7 @@ WordPress から静的サイトへ差し替える手順。**メールの危険�
 | --- | --- |
 | サーバー | `sv12775.xserver.jp`（183.181.96.136） |
 | 置き場所 | `/home/<アカウント>/ligula.jp/public_html` |
-| 送る中身 | `site/` の全部 ＋ `deploy/htaccess` を `.htaccess` として |
+| 送る中身 | `web/out/` の全部 ＋ `deploy/htaccess` を `.htaccess` として |
 
 **パスワードはこのリポジトリに書かない。**公開リポジトリなので、鍵もここには置かない。
 
@@ -37,14 +37,25 @@ ssh -p 10022 <アカウント>@sv12775.xserver.jp -i ~/.ssh/xserver_ligula
 
 ## 出すとき
 
+**先に書き出す。** `web/out/` を送るので、ここが古いと古いものが出る。
+
+```
+cd web && npx next build
+```
+
+そのうえで、リポジトリの直下から:
+
 ```
 sh deploy/push-to-xserver.sh        # 下見。何が変わるか出るだけ
 sh deploy/push-to-xserver.sh --go   # 実際に送る
 ```
 
 - アカウント名や置き場所が違うときは、`XS_USER=... XS_DOCROOT=... sh deploy/push-to-xserver.sh` のように渡す。
-- **送り先に WordPress が残っていると、スクリプトは止まる。**`--delete` で消してしまうため。
+- **送り先に WordPress が残っていると、スクリプトは止まる。**`index.php` が残っていると
+  そちらが先に表示され、送った静的サイトが出ないため。
   先にバックアップを取り、WordPress を `public_html` の外へ移すこと。
+- `--delete` は使っていない。`public_html` にサブドメインのフォルダが同居しているため、
+  **あちらにしか無いファイルは消えない。**
 
 ## WordPress の退避（最初の1回）
 
@@ -57,8 +68,12 @@ sh deploy/push-to-xserver.sh --go   # 実際に送る
 
 **`doc.ligula.jp` は別のフォルダなので触らない。**`liguee.net` も別。
 
-## あとで GitHub Pages に戻すとき
+## GitHub Pages はやめた（2026-12-05）
 
-`site/CNAME` と `.github/workflows/pages.yml` はそのまま残してある。
-DNS を GitHub の4本（185.199.108〜111.153）に向ければ切り替わる。
+ワークフロー（`.github/workflows/pages.yml`）を消し、GitHub 側の Pages 設定も切った。
+**ligula.jp の DNS は Xserver を向いていて、GitHub Pages は一度も本番になっていない。**
+配信の経路は、このスクリプト1本だけになった。
+
+もう一度 GitHub Pages を使うなら、ワークフローを git の履歴から戻し、
+DNS を GitHub の4本（185.199.108〜111.153）に向ける。
 **そのときは先に MX を直すこと**（社内の台帳 `mail-migration.md` 参照）。

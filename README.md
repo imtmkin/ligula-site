@@ -5,35 +5,48 @@
 2026-11-08 に社内の作業用リポジトリから切り出した。
 お知らせの管理画面をあとで足すには、サイトがリポジトリそのものである必要があるため。
 
-**配信は GitHub Pages**（`.github/workflows/pages.yml` が `site/` を公開する）。
-`netlify.toml` は Netlify に戻すときのために残してある。いまは効いていない。
+**配信は Xserver だけ。** `deploy/push-to-xserver.sh` が `web/out/` を rsync で送る。
+GitHub Pages と Netlify は 2026-12-05 にやめた（経緯は `_archive/README.md`）。
+**push では本番に出ない。**出すのは下のコマンドを自分で走らせたときだけ。
 
 ## 構成
 
 | | |
 | --- | --- |
-| `site/` | 公開されるファイル。Netlify がこのフォルダをそのまま配信する |
-| `build/` | ページを書き出す Python。ヘッダーとフッターの正本は `build/build.py` |
-| `netlify.toml` | 配信設定（publish = site、セキュリティヘッダー） |
+| `web/` | **サイトの正本。**Next.js（App Router、`output: "export"`）。書き出し先は `web/out/` |
+| `deploy/` | Xserver へ送るスクリプトと `.htaccess`（旧 URL の301転送を持っている） |
+| `docs/` | 実装メモ、情報設計、文言レビュー、スクリーンショット |
+| `tools/` | `extract-copy.py`。書き出した全ページから画面に出る文言だけを1枚に抜く |
+| `_archive/` | もう動いていないもの（2026-11 までの手書きサイト、その生成スクリプト、Netlify 設定） |
 
 ## 直し方
 
-ヘッダー・フッター・共通の `<head>` は **`build/build.py` の HEAD / FOOT が正本**。
-ここを直して `build*.py` を全部走らせる。各ページの HTML を直接いじると、次の書き出しで戻る。
-
 ```
-cd build && python3 build.py && python3 build2.py && python3 build3.py && python3 build4.py
+npm --prefix web run dev
 ```
 
-ローカル確認は `python3 -m http.server 8793 --directory site`。
+ローカルは http://localhost:8791（Claude Code のプレビューは `.claude/launch.json` の `ligula-next`）。
 
-公開前は Taste Skill の `inspect.mjs` を **`site/` の中から**走らせる(cwd が HTTP ルートになるため)。
+出すときは、**書き出してから送る**。
+
+```
+cd web && npx next build
+```
+
+```
+cd /Users/imaitomoki/work/ligula-site && XS_SRC=web/out sh deploy/push-to-xserver.sh --go
+```
+
+`XS_SRC` は既定が `web/out` なので省いてもよい。手順の詳細は `deploy/README.md`。
+
+公開前は Taste Skill の `inspect.mjs` を **`web/out/` の中から**走らせる（cwd が HTTP ルートになるため）。
 
 ## 台帳はここには無い
 
 方針・要確認・料金の正本・クレドは、社内の別リポジトリにある。**このリポジトリは public。**
 
-**サイトの計算機 `site/estimate.js` の `RATE` は、社内の料金台帳と同じ数字でなければならない。**
+**見積りの `web/components/estimate/Estimate.tsx` の `RATE` は、社内の料金台帳
+（`maimai_os/ligula/pricing.md`）と同じ数字でなければならない。**
 片方だけ直すとずれる。金額を変えるときは、必ず台帳のほうから。
 
 ## 入れてはいけないもの
