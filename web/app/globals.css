@@ -1949,6 +1949,18 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   .prc__body{ grid-column:1 / -1; grid-row:2 }
 }
 
+/* 2026-12-05。「つくって、持つ」の金額（450,000円〜 ＋ 月額 10,000〜25,000円）は
+   狭い画面で1行に収まらない。名前と同じ行に置くと、金額が `auto` の列を押し広げ、
+   名前の列（`minmax(0,1fr)`）が0まで縮んで**「つ／く／っ」と1文字ずつ縦に割れた**。
+   狭い画面では金額を名前の下に、左揃えで置く。読む順は 名前 → 金額 → 説明。 */
+@media (max-width:700px){
+  .prc__i{ grid-template-columns:minmax(0,1fr) }
+  .prc__name{ grid-column:1; grid-row:1 }
+  .prc__price{ grid-column:1; grid-row:2;
+    justify-self:start; justify-content:flex-start }
+  .prc__body{ grid-column:1; grid-row:3 }
+}
+
 /* 絞り込みは 2026-12-05 に外した（`.wkf*`・`:has()` の規則・`.wkc__cat`）。
    /works/ はいま動いているものだけになり、分ける相手がいなくなったため。
    経緯は app/works/page.tsx の覚書。戻すなら git の履歴にある。 */
