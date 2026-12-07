@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope, Noto_Sans_JP, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import JsonLd from "@/components/site/JsonLd";
+import { organization, website } from "@/components/site/organization";
 
 /* フォントは自分のドメインから配る。外部CDNへ取りに行かせない */
 const en = Manrope({
@@ -29,7 +31,18 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja" className={`${en.variable} ${jp.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* 構造化データは全ページに置く。AI は入口を選べないので、
+            どのページを拾われても会社が分かる状態にしておく。
+            `@id` を固定しているので、20ページぶんが同じ1社として読まれる。 */}
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [organization, website],
+          }}
+        />
+      </body>
     </html>
   );
 }

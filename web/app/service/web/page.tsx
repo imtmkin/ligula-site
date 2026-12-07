@@ -3,6 +3,7 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
+import JsonLd from "@/components/site/JsonLd";
 
 export const metadata: Metadata = {
   title: "ホームページの開設・改修・運営",
@@ -71,6 +72,19 @@ const FAQ = [
   { q: "料金はいくらですか。", a: "上の「料金」に段ごとの月額を出しています。範囲が目安を超えるときは、その月だけ上の段に上げるか、単発でお見積もりします。イベント当日の現地対応は別です。" },
 ];
 
+/* よくある質問を FAQPage にする。**上の FAQ 配列をそのまま使う。**
+   構造化データ側に文面を書き写すと、画面を直したときに片方だけ古くなる。
+   「片方だけ直すとずれる」は料金で既に起きている事故なので、ここでは配列を1つに保つ。 */
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 function Tiers({ rows }: { rows: ReadonlyArray<readonly [string, string, string, string]> }) {
   return (
     <dl className="facts">
@@ -87,6 +101,7 @@ function Tiers({ rows }: { rows: ReadonlyArray<readonly [string, string, string,
 export default function ServiceWebPage() {
   return (
     <>
+      <JsonLd data={faqJsonLd} />
       <SiteCube turnBase={1.2} />
       <Header />
 
