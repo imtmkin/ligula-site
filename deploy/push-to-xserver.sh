@@ -50,14 +50,15 @@ DRY="--dry-run"
 if [ -z "$DRY" ] && $SSH "$USER@$HOST" "ls $DOCROOT/wp-config.php" >/dev/null 2>&1; then
   echo "止めました。送り先にまだ WordPress があります: $DOCROOT"
   echo "先にバックアップを取り、WordPress を public_html の外へ移してから、もう一度。"
-  echo "（サブドメイン8つのフォルダは消さないこと）"
+  echo "（サブドメインのフォルダ11個は消さないこと）"
   exit 1
 fi
 
 echo "送り先: $USER@$HOST:$DOCROOT"
 [ -n "$DRY" ] && echo "（下見だけ。実際に送るには --go を付ける）"
 
-# --delete は使わない。public_html にサブドメイン8つが同居しているため。
+# --delete は使わない。public_html にサブドメインのフォルダが11個同居しているため
+# （2026-12-07 に数え直した。それまで「8つ」と書いていた）。
 # 送るのは web/out/ の中身だけ。あちらにしか無いものには一切触らない。
 # 公開しなくてよいリポジトリ用のファイルも送らない。
 # --chmod は必須。手元のファイルが 600 だと、そのまま送られて Web から読めず 403 になる。
