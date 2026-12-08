@@ -136,7 +136,7 @@ const ALL: readonly Project[] = [
     when: "2026〜",
     summary:
       "株式会社Ligula の音楽事業。まだ知られていない楽曲を紹介する発掘メディア「mion.」の開発と、" +
-      "楽曲の提供・BGM・イベントの音まわりの受注。mion. は2026年12月に公開しました。",
+      "楽曲の提供・BGM・イベントの音まわりの受注。",
     thumbnail: { src: "/img/works/music-top.webp", w: 784, h: 499 },
     href: "https://music.ligula.jp/",
     featured: false,
