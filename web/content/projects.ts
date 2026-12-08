@@ -117,9 +117,15 @@ const ALL: readonly Project[] = [
      ── 書いてよい範囲 ────────────────────────────
      **mion. は未公開。**`https://music.ligula.jp/mion` は 404 なので、ここも
      入口（music.ligula.jp のトップ）だけを指す。**mion. 個別へリンクしない。**
-     掲載は 4my7 の1曲だけ。曲数・再生数・実績は書かない。
-     表記は `mion.`（小文字＋末尾のピリオド）と `4my7`。
-     キューブには乗せない（`featured: false`）。乗せる枚数を増やす判断は別にする。 */
+     表記は `mion.`（小文字＋末尾のピリオド）。
+     キューブには乗せない（`featured: false`）。乗せる枚数を増やす判断は別にする。
+
+     **2026-12-08 夜に書き直した。4my7 を会社の事業として書かない。**
+     定款の事業目的に原盤の保有・配信を読める号が無く
+     （`maimai_os/ligula/articles-purpose.md`）、**4my7 の楽曲の権利は今井個人が持つ**と
+     決まっている。music.ligula.jp 側も「会社の事業として数えていないものを、
+     会社の実績のように見せないために」と明記している。会社サイトで「自社のアーティスト名義」と
+     書くと、その断りと正面から食い違う。**会社としてやるのは mion. と音楽の受注の2つ。** */
   {
     id: "music",
     title: "Ligula Music",
@@ -127,8 +133,9 @@ const ALL: readonly Project[] = [
     status: "続いている",
     when: "2026〜",
     summary:
-      "株式会社Ligula の音楽事業。まだ知られていない楽曲を紹介する発掘メディア「mion.」と、" +
-      "自社のアーティスト名義「4my7」の2つで動いています。mion. はいま開発中です。",
+      "株式会社Ligula の音楽事業。まだ知られていない楽曲を紹介する発掘メディア「mion.」の開発と、" +
+      "楽曲の提供・BGM・イベントの音まわりの受注。mion. はいま開発中です。",
+    thumbnail: { src: "/img/works/music-top.webp", w: 784, h: 499 },
     href: "https://music.ligula.jp/",
     featured: false,
     approved: true,
@@ -154,6 +161,8 @@ const ALL: readonly Project[] = [
     summary:
       "山口大学の学生と、使われなくなった畑を起こして農地に戻している取り組み。" +
       "2026年11月にニンニク約300片を植えました。収穫は2027年5〜6月の見込みです。",
+    /* 2026-12-08 画面写真を足した。サイトは 2026-11-16 から公開されている。 */
+    thumbnail: { src: "/img/works/hatake-top.webp", w: 784, h: 499 },
     href: "https://hatake.ligula.jp/",
     featured: false,
     approved: true,
@@ -197,8 +206,24 @@ const ALL: readonly Project[] = [
   },
 ];
 
+/* 並び順。2026-12-08 に「書いた順そのまま」をやめて、**始めた年の新しい順**にした。
+
+   それまでは手で並べていて、画面には 2022 → 2026 → 2022 → 2026 と行ったり来たりして出ていた
+   （今井さんの指摘）。行が揃って見えていたのは、たまたま画面写真のあるものが先に並んでいたため。
+
+   **年を外に出していないものは最後。**`when` が無いのは、まだ始まっていないもの
+   （hatch up は「準備中」）なので、動いているものの後ろでよい。
+   同じ年のものは、ここに書いた順のまま（`sort` は安定なので入れ替わらない）。
+
+   **画面写真の無いものを増やすと行がガタつく。**`.wkc` は上揃えなので、写真のある札と
+   無い札が同じ行に並ぶと、名前の高さがずれる。新しく足すものには写真を付ける。 */
+const startYear = (p: Project) => (p.when ? Number(p.when.slice(0, 4)) : 0);
+
 /** 公開してよいものだけ。画面に出すものは必ずこれを通す。 */
-export const PROJECTS: readonly Project[] = ALL.filter((p) => p.approved);
+export const PROJECTS: readonly Project[] = ALL
+  .filter((p) => p.approved)
+  .slice()
+  .sort((a, b) => startYear(b) - startYear(a));
 
 /** トップのキューブに乗るもの。 */
 export const FEATURED: readonly Project[] = PROJECTS.filter((p) => p.featured);

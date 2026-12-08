@@ -317,8 +317,16 @@ export default function ServicePage() {
           **mion. は未公開。**法務7ページが草案で、ログインの置き場も決まっていない。
           `https://music.ligula.jp/mion` は 404 なので、**mion. 個別へリンクしない。**
           出すときは先に music.ligula.jp 側を公開してから、ここのリンクを足す。
-          掲載は 4my7 の1曲だけ。**曲数を増やして書かない。**
-          表記は `mion.`（小文字＋末尾のピリオド）と `4my7`。
+          表記は `mion.`（小文字＋末尾のピリオド）。
+
+          **4my7 をここに書かない（2026-12-08 夜に書き直した）。**
+          最初の版は「自社のアーティスト名義 4my7」と書いていたが、これは誤り。
+          定款の事業目的に原盤の保有・配信を読める号が無く
+          （`maimai_os/ligula/articles-purpose.md`）、**4my7 の楽曲の権利は今井個人が持つ**と
+          決まっている。music.ligula.jp 側も「会社の事業として数えていないものを、
+          会社の実績のように見せないために」とわざわざ断っている。
+          **会社としてやるのは mion. と音楽の受注の2つ。**ここにはその2つだけを書く。
+          4my7 のことはリンク先（music.ligula.jp）に書いてある。
 
           組み方は上の「引き受けている仕事」と同じ1行（`.svc__row`）を借りる。
           新しい型を足さない。画面写真は置かない（出せる画面が music.ligula.jp そのものなので、
@@ -341,11 +349,10 @@ export default function ServicePage() {
               {/* **文を行で折らない。**JSX は行の切れ目を半角スペース1つに変えるので、
                   地の文に空きができる（2026-12-08 実測）。文字列をつないで1本で渡す。 */}
               <p className="svc__body">
-                {"まだ知られていない楽曲を紹介する発掘メディア「mion.」と、" +
-                 "自社のアーティスト名義「4my7」の2つで動いています。" +
+                {"会社としてやるのは2つです。まだ知られていない楽曲を紹介する発掘メディア「mion.」と、" +
+                 "楽曲の提供、店舗や映像のBGM、イベントの音まわりを引き受ける音楽の受注。" +
                  "mion. はいま開発中で、まだ公開していません。"}
               </p>
-              <p className="svc__time">4my7 は1曲を公開しています</p>
               <a className="svc__link" href="https://music.ligula.jp/"
                  target="_blank" rel="noopener noreferrer">
                 Ligula Music を見る<span aria-hidden="true"> →</span>
@@ -354,7 +361,9 @@ export default function ServicePage() {
             <div className="svc__side">
               <ul className="svc__does">
                 <li>mion.（開発中）</li>
-                <li>4my7（アーティスト名義）</li>
+                <li>楽曲の提供</li>
+                <li>店舗・映像のBGM</li>
+                <li>イベントの音まわり</li>
               </ul>
             </div>
           </li>
