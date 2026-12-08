@@ -191,6 +191,45 @@ export default function CubeStage() {
     const visibleWidth = () =>
       2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
 
+    /* ── 画面からはみ出させない ──────────────────────
+       2026-12-08 追加。実績の節（STOPS[3]）はキューブが一番大きく（scale 0.9）、
+       右に 0.2 寄せている。**1024px で測ると右端が画面の端から 15px のところまで
+       来ていた**（今井さんの指摘）。もう少し狭い画面や拡大表示だと切れる。
+
+       目分量の数字では直せない。「3.2 の 0.42 倍」のような見積もりは、
+       **手前に来たピースが遠近で大きく写るぶんを数えていない。**
+       奥行きごとに倍率が違うので、8隅を**実際に投影して**許される範囲を解く。
+
+       透視投影では ndc.x = (x + cx) * (f / aspect) / (camZ - cz) で、
+       ワールドの x について1次式。だから各隅について x の上限・下限が出て、
+       その共通部分が「はみ出さない範囲」になる。 */
+    const HALF = 1.47;            /* 中心から隅まで（1.0 の座席 + 0.94 の箱の半分） */
+    const CORNERS: THREE.Vector3[] = [];
+    for (const sx of [-HALF, HALF]) for (const sy of [-HALF, HALF]) for (const sz of [-HALF, HALF]) {
+      CORNERS.push(new THREE.Vector3(sx, sy, sz));
+    }
+    const tmpV = new THREE.Vector3();
+
+    /** `want` を、キューブが画面に収まる範囲に丸める。`margin` は端に残す余白（画面幅の割合）。 */
+    const clampX = (want: number, margin: number) => {
+      const pf = 1 / Math.tan((camera.fov * Math.PI) / 360);
+      const camZ = camera.position.z;
+      let lo = -Infinity;
+      let hi = Infinity;
+      for (const c of CORNERS) {
+        /* 大きさは一様なので、回してから掛けても同じ */
+        tmpV.copy(c).applyQuaternion(group.quaternion).multiplyScalar(group.scale.x);
+        const w = camZ - tmpV.z;
+        if (w <= 0.001) continue;          /* カメラの裏。数えない */
+        const edge = ((1 - margin) * w * camera.aspect) / pf;
+        hi = Math.min(hi, edge - tmpV.x);
+        lo = Math.max(lo, -edge - tmpV.x);
+      }
+      /* そもそも画面に収まらない大きさなら、せめて真ん中に置く */
+      if (!(lo <= hi)) return 0;
+      return want < lo ? lo : want > hi ? hi : want;
+    };
+
     /* ── 札（実績の画像）を貼る ─────────────────────
        **PROJECTS の面にいる間だけ貼る。**
        一度貼ったら貼りっぱなしにしていたので、下まで読んで戻ってくると
@@ -397,7 +436,13 @@ export default function CubeStage() {
       /* いまどこにいるか */
       const y = scrollY;
       let idx = 0;
-      while (idx < anchors.length - 2 && y >= anchors[idx + 1]) idx++;
+      /* **1px の遊びを入れる。**`scrollY` も `getBoundingClientRect().top` も小数なので、
+         節のてっぺんちょうどで `y` が停留所の値をわずかに下回り、**idx が1つ手前に
+         居残る**ことがある（375px で実測: y=2834 に対し停留所が 2834.x で idx が 2 のまま）。
+         そうなると、見た目は次の面に回り終えているのに、札を貼る相手が
+         「回る前に上にいた9個」のままになる（＝札が違うピースに付く）。
+         2026-12-08 修正。 */
+      while (idx < anchors.length - 2 && y >= anchors[idx + 1] - 1) idx++;
       const span = (anchors[idx + 1] ?? anchors[idx] + innerHeight) - anchors[idx] || 1;
       const p = clamp01((y - anchors[idx]) / span);
 
@@ -435,12 +480,27 @@ export default function CubeStage() {
          同じだけ寄せると画面の外に半分出て、切れた塊に見える
          （2026-12-05、問い合わせの面で確認した）。 */
       const lean = innerWidth < 900 ? 0.4 : 1;
-      group.position.x = (a.offX + (b.offX - a.offX) * f) * visibleWidth() * lean;
+      const want = (a.offX + (b.offX - a.offX) * f) * visibleWidth() * lean;
+      /* **寄せ幅はここで必ず丸める。**STOPS の offX は広い画面（1440）で測って
+         決めた値で、狭い画面ではそのままだと端で切れる。
+         0.07 は「見える幅の半分」に対する割合なので、画面の両端に 3.5% ずつ残る
+         （1024px で 36px、1440px で 50px）。3% だと 1024px で 15px しか残らず、
+         切れてはいないが端に貼り付いて見えた。 */
+      group.position.x = clampX(want, 0.07);
 
       /* 実績の面に近づいている間だけ札を貼る。離れたら剥がす。
          貼る相手は「いま上にいる9個」なので、層が回るたびに貼り直す。 */
-      if (idx >= WORKS_AT - 1) warm();
-      if (idx === WORKS_AT - 1 || idx === WORKS_AT) stick(done); else unstick();
+      /* いま見た目がどの停留所にいるか。層の回りきり具合 `t` を足して小数で持つ。 */
+      const at = idx + t;
+      if (at >= WORKS_AT - 1) warm();
+      /* **貼るのは実績の面が正面を向いている間だけ。**
+         前は手前の節（03 ABOUT）からも貼っていたが、ABOUT の向き
+         （facing(0,0) ＋ 上から見下ろす傾き）では**上の面が少し見える**ので、
+         共創の考え方を読んでいる横で実績の画像が覗いていた
+         （2026-12-08 今井さんの指摘）。
+         画像の読み込みは `warm()` が1節前から先にやっているので、
+         1節前から貼らなくても待ち時間は出ない。 */
+      if (at >= WORKS_AT && at < WORKS_AT + 1) stick(done); else unstick();
       fade(now - last);
       upright(group.quaternion);
       last = now;

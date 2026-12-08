@@ -1670,6 +1670,9 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
     color-mix(in srgb, var(--brand) 92%, transparent) 0%,
     color-mix(in srgb, var(--brand) 72%, transparent) 52%,
     transparent 78%);
+  /* 上だけぼかす。下はフッターに続くので切れても線に見えない。
+     理由は `.st--face::before` の注記と同じ。 */
+  mask-image:linear-gradient(to bottom, transparent 0, #000 18vh, #000 100%);
 }
 .st--contact .st__say{ grid-column:1 / span 7 }
 
@@ -1683,11 +1686,23 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
   }
   .st--contact .st__say{ grid-column:1 / -1 }
   .st--face .st__say{
-    /* 地を少しだけ敷く。全面を塗るとキューブが見えなくなる。 */
+    /* 地を少しだけ敷く。全面を塗るとキューブが見えなくなる。
+
+       **2026-12-08 修正。86% は「少しだけ」ではなかった。**375px で見ると
+       キューブが地とほとんど見分けられず、実績の画像3枚も出ていないように見えた
+       （今井さんの指摘）。狭い画面ではキューブが文字の真後ろに入るので、
+       ここの濃さがそのままキューブの見え方になる。
+
+       78% まで下げ、**上下の端を透かして**箱の輪郭を消した。
+       これでキューブの形と色が文字のまわりに出る。
+       白い文字の読みやすさは、一番明るいピース（#efeee9）の上でも
+       コントラスト比 7.9:1 で保てている（78% で計算）。 */
     background:
       linear-gradient(to bottom,
-        color-mix(in srgb, var(--page-ground, #171D29) 86%, transparent),
-        color-mix(in srgb, var(--page-ground, #171D29) 86%, transparent));
+        transparent 0,
+        color-mix(in srgb, var(--page-ground, #171D29) 78%, transparent) 1.2rem,
+        color-mix(in srgb, var(--page-ground, #171D29) 78%, transparent) calc(100% - 1.2rem),
+        transparent 100%);
     margin-inline:calc(var(--gutter) * -0.5);
     padding:1.4rem calc(var(--gutter) * 0.5);
   }
@@ -1705,6 +1720,27 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
    .cubepage が重なりの文脈を作っているので、z-index:-1 でも舞台より前に出る。 */
 .st--hero::before, .st--face::before{
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
+
+/* **流しの端をぼかす。ここを切らないとキューブが横一直線に切られる。**
+   2026-12-08 修正。流しは節の箱いっぱい（inset:0）に敷いてあり、舞台（固定の
+   Canvas）より前に出る。節の境目で流しがそこで終わるので、**まっすぐな横線が
+   キューブを横切り、線の上下で色が変わって見えた**（1024px で確認。実績の節は
+   キューブが一番大きい（scale 0.9）ので、ここが一番目立つ）。
+
+   隣の節と地続きにはできない。流しの向きが節ごとに違うため（左から／右から）。
+   だから**端を透明にして、線そのものを無くす。**
+
+   ぼかす長さは vh で持つ。割合（%）だと節の高さで変わり、事業の節（883px）と
+   ほかの節（768px）でぼけ方がずれる。 */
+.st--face::before{
+  mask-image:linear-gradient(to bottom, transparent 0, #000 18vh,
+    #000 calc(100% - 18vh), transparent 100%);
+}
+/* ファーストビューは**下だけ**。上は画面の天井なので、暗いままでよい
+   （ここを透かすと見出しの上の地が薄くなる）。 */
+.st--hero::before{
+  mask-image:linear-gradient(to bottom, #000 0, #000 calc(100% - 18vh), transparent 100%);
 }
 /* ファーストビューの流し。
    指示書 §3 でキューブは**画面の中央**と決まっているので、
