@@ -112,6 +112,28 @@ const ALL: readonly Project[] = [
     approved: true,
   },
 
+  /* Ligula Music。2026-12-08 追加。音楽事業の入口 music.ligula.jp を同日に公開した。
+
+     ── 書いてよい範囲 ────────────────────────────
+     **mion. は未公開。**`https://music.ligula.jp/mion` は 404 なので、ここも
+     入口（music.ligula.jp のトップ）だけを指す。**mion. 個別へリンクしない。**
+     掲載は 4my7 の1曲だけ。曲数・再生数・実績は書かない。
+     表記は `mion.`（小文字＋末尾のピリオド）と `4my7`。
+     キューブには乗せない（`featured: false`）。乗せる枚数を増やす判断は別にする。 */
+  {
+    id: "music",
+    title: "Ligula Music",
+    tags: ["自社事業", "音楽"],
+    status: "続いている",
+    when: "2026〜",
+    summary:
+      "株式会社Ligula の音楽事業。まだ知られていない楽曲を紹介する発掘メディア「mion.」と、" +
+      "自社のアーティスト名義「4my7」の2つで動いています。mion. はいま開発中です。",
+    href: "https://music.ligula.jp/",
+    featured: false,
+    approved: true,
+  },
+
   /* 畑の恵み（はためぐ）。2026-12-05 追加。今井さんが現行のプロジェクトとして挙げたもの。
      台帳では「山口県の農地プロジェクト」の行。前は `draft`（公開してよいもの無し）だったが、
      **サイトはすでに公開されている**（2026-11-16、https://hatake.ligula.jp/）。

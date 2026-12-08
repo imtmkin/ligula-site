@@ -175,7 +175,9 @@ export default function PrivacyPage() {
               <p>本ポリシーに関するお問い合わせは、下記の窓口までお願いいたします。</p>
               <p>
                 株式会社Ligula　代表取締役 今井 智紀
-                <br />神奈川県秦野市鶴巻北
+                {/* 2026-12-08 所在地を最後まで書いた。前は「神奈川県秦野市鶴巻北」で
+                    丁目・番地が落ちていて、/company/ と /law-1/ の表記とずれていた。 */}
+                <br />神奈川県秦野市鶴巻北二丁目5番20号
                 <br /><a href="mailto:info@ligula.jp" className="en">info@ligula.jp</a>
               </p>
             </section>

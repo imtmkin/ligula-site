@@ -305,6 +305,62 @@ export default function ServicePage() {
         </article>
       </section>
 
+      {/* ── 音楽事業 ─────────────────────────────
+          2026-12-08 追加。音楽事業の入口 music.ligula.jp を 2026-12-08 に公開したので、
+          会社サイトからも辿れるようにする。
+
+          **「事業は3つです」と矛盾させない。**このページの頭と「私たちの事業」は
+          BUILD / OPERATE / CREATE の3つで、音楽事業はその3つ目（新規事業開発）の中身にあたる。
+          だから独立した4つ目の事業として並べず、見出しの下でそう断っている。
+
+          ── 書いてよい範囲 ────────────────────────
+          **mion. は未公開。**法務7ページが草案で、ログインの置き場も決まっていない。
+          `https://music.ligula.jp/mion` は 404 なので、**mion. 個別へリンクしない。**
+          出すときは先に music.ligula.jp 側を公開してから、ここのリンクを足す。
+          掲載は 4my7 の1曲だけ。**曲数を増やして書かない。**
+          表記は `mion.`（小文字＋末尾のピリオド）と `4my7`。
+
+          組み方は上の「引き受けている仕事」と同じ1行（`.svc__row`）を借りる。
+          新しい型を足さない。画面写真は置かない（出せる画面が music.ligula.jp そのものなので、
+          写しを貼るよりリンクで見てもらうほうが早い）。 */}
+      <section id="music" className="sec on-navy svc" data-scene="17" aria-labelledby="mus-h">
+        {/* 見出しと前置きは `.prod__say`（1/span 7）を借りる。`.sec` は12列の格子なので、
+            grid-column を持たない段落を直に置くと1列ぶんに押し込まれて縦書きになる。 */}
+        <div className="prod__say">
+          <p className="mono">Music</p>
+          <h2 id="mus-h" className="sec__h">音楽事業</h2>
+          <p className="sec__lead">
+            新規事業開発のひとつとして、2026年に始めた自社の事業です。
+          </p>
+        </div>
+        <ol className="svc__rows">
+          <li className="svc__row">
+            <div className="svc__say">
+              <h3 className="svc__name">Ligula Music</h3>
+              <p className="svc__lead">音楽が、誰かの世界を広げる側に回れるように。</p>
+              {/* **文を行で折らない。**JSX は行の切れ目を半角スペース1つに変えるので、
+                  地の文に空きができる（2026-12-08 実測）。文字列をつないで1本で渡す。 */}
+              <p className="svc__body">
+                {"まだ知られていない楽曲を紹介する発掘メディア「mion.」と、" +
+                 "自社のアーティスト名義「4my7」の2つで動いています。" +
+                 "mion. はいま開発中で、まだ公開していません。"}
+              </p>
+              <p className="svc__time">4my7 は1曲を公開しています</p>
+              <a className="svc__link" href="https://music.ligula.jp/"
+                 target="_blank" rel="noopener noreferrer">
+                Ligula Music を見る<span aria-hidden="true"> →</span>
+              </a>
+            </div>
+            <div className="svc__side">
+              <ul className="svc__does">
+                <li>mion.（開発中）</li>
+                <li>4my7（アーティスト名義）</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
       {/* ── 料金 ───────────────────────────────
           2026-12-05 追加。金額は上の STEPS、正本は maimai_os/ligula/pricing.md。
 
