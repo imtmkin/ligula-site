@@ -1257,6 +1257,10 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .svc__link{ display:inline-block; margin-top:1.6rem; color:var(--accent-ink);
   text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:.15em }
 .svc__link:hover{ color:var(--ink-strong) }
+/* リンクを2本並べるとき、隣り合ったときだけ間を空ける。
+   2026-12-08、音楽事業に mion. への行き先を足したときに要った。
+   新しい型は作らず、既存の .svc__link に隣接の規則を1本足すだけにしてある。 */
+.svc__link + .svc__link{ margin-left:2.4rem }
 /* 「やること」だけの右の列 */
 .svc__side{ display:grid; gap:1.6rem; align-content:start }
 /* 図を細い枠に収める。このサイトは画面写真にも同じ細枠を当てていて、

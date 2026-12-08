@@ -115,8 +115,10 @@ const ALL: readonly Project[] = [
   /* Ligula Music。2026-12-08 追加。音楽事業の入口 music.ligula.jp を同日に公開した。
 
      ── 書いてよい範囲 ────────────────────────────
-     **mion. は未公開。**`https://music.ligula.jp/mion` は 404 なので、ここも
-     入口（music.ligula.jp のトップ）だけを指す。**mion. 個別へリンクしない。**
+     **mion. は 2026-12-08 に公開した。**それまで「開発中」と書いていたが、
+     出来上がっているものを「無い」と言っていたので同日夜に直した。
+     ここは works の1枚なので、行き先は入口（music.ligula.jp のトップ）のままにする。
+     mion. 個別への行き先は `/service#music` に置いた。
      表記は `mion.`（小文字＋末尾のピリオド）。
      キューブには乗せない（`featured: false`）。乗せる枚数を増やす判断は別にする。
 
@@ -134,7 +136,7 @@ const ALL: readonly Project[] = [
     when: "2026〜",
     summary:
       "株式会社Ligula の音楽事業。まだ知られていない楽曲を紹介する発掘メディア「mion.」の開発と、" +
-      "楽曲の提供・BGM・イベントの音まわりの受注。mion. はいま開発中です。",
+      "楽曲の提供・BGM・イベントの音まわりの受注。mion. は2026年12月に公開しました。",
     thumbnail: { src: "/img/works/music-top.webp", w: 784, h: 499 },
     href: "https://music.ligula.jp/",
     featured: false,

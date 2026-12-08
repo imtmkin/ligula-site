@@ -314,10 +314,11 @@ export default function ServicePage() {
           だから独立した4つ目の事業として並べず、見出しの下でそう断っている。
 
           ── 書いてよい範囲 ────────────────────────
-          **mion. は未公開。**法務7ページが草案で、ログインの置き場も決まっていない。
-          `https://music.ligula.jp/mion` は 404 なので、**mion. 個別へリンクしない。**
-          出すときは先に music.ligula.jp 側を公開してから、ここのリンクを足す。
+          **mion. は 2026-12-08 に公開した。**`https://music.ligula.jp/mion` は開く。
+          それまで「開発中。まだ公開していません」と書いていたが、
+          **出来上がっているものを「無い」と言っていた**ので、同日夜に直した。
           表記は `mion.`（小文字＋末尾のピリオド）。
+          法務7ページはまだ草案なので、**規約や料金の中身をここで約束しない。**
 
           **4my7 をここに書かない（2026-12-08 夜に書き直した）。**
           最初の版は「自社のアーティスト名義 4my7」と書いていたが、これは誤り。
@@ -351,8 +352,12 @@ export default function ServicePage() {
               <p className="svc__body">
                 {"会社としてやるのは2つです。まだ知られていない楽曲を紹介する発掘メディア「mion.」と、" +
                  "楽曲の提供、店舗や映像のBGM、イベントの音まわりを引き受ける音楽の受注。" +
-                 "mion. はいま開発中で、まだ公開していません。"}
+                 "mion. は2026年12月に公開しました。"}
               </p>
+              <a className="svc__link" href="https://music.ligula.jp/mion"
+                 target="_blank" rel="noopener noreferrer">
+                mion. を見る<span aria-hidden="true"> →</span>
+              </a>
               <a className="svc__link" href="https://music.ligula.jp/"
                  target="_blank" rel="noopener noreferrer">
                 Ligula Music を見る<span aria-hidden="true"> →</span>
@@ -360,7 +365,7 @@ export default function ServicePage() {
             </div>
             <div className="svc__side">
               <ul className="svc__does">
-                <li>mion.（開発中）</li>
+                <li>mion.（公開中）</li>
                 <li>楽曲の提供</li>
                 <li>店舗・映像のBGM</li>
                 <li>イベントの音まわり</li>
