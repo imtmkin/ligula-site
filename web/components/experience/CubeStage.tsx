@@ -202,6 +202,7 @@ const HOLD = 0.5;
 
 export default function CubeStage() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -463,21 +464,59 @@ export default function CubeStage() {
     /* 飛び出しは**時計で測る**。フレーム数で数えると、描画が遅い端末や
        裏に回ったタブでいつまでも着かない（実測で8秒たっても着かなかった）。 */
     const FLY_MS = 620;
-    let flying: { mesh: THREE.Mesh; t0: number; from: THREE.Vector3 } | null = null;
+    let flying: { href: string; mesh: THREE.Mesh; t0: number; from: THREE.Vector3 } | null = null;
 
-    const onPointerDown = (e: PointerEvent) => {
-      if (!stuck.length || flying) return;
-      pt.x = (e.clientX / innerWidth) * 2 - 1;
-      pt.y = -(e.clientY / innerHeight) * 2 + 1;
-      ray.setFromCamera(pt, camera);
-      const hit = ray.intersectObjects(pieces.map((p) => p.mesh), false)[0];
-      if (!hit) return;
-      const mesh = hit.object as THREE.Mesh;
-      if (!mesh.userData.work) return;        /* 札の無いピースは押せない */
-      if (still.matches) { location.href = mesh.userData.href || "/works/"; return; }
-      flying = { mesh, t0: performance.now(), from: mesh.position.clone() };
+    // 履歴から復元されても、飛び出したピースや遷移予約を残さない。
+    const resetFlight = () => {
+      if (!flying) return;
+      flying.mesh.scale.setScalar(1);
+      flying.mesh.position.copy(flying.from);
+      flying = null;
     };
-    canvas.addEventListener("pointerdown", onPointerDown);
+
+    const meshes = pieces.map(p => p.mesh);
+    const pick = (e: MouseEvent) => {
+      if (stuckAt < 0 || flying) return;
+      pt.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
+      ray.setFromCamera(pt, camera);
+      const mesh = ray.intersectObjects(meshes, false)[0]?.object as THREE.Mesh | undefined;
+      return mesh?.userData.work && stuck.some(r => r.mesh === mesh && r.want && r.tex) ? mesh : undefined;
+    };
+    const label = labelRef.current;
+    let hovered: THREE.Mesh | undefined;
+    let lift = 0;
+    const clearHover = () => {
+      hovered = undefined;
+      lift = 0;
+      canvas.style.cursor = "";
+      if (label) label.hidden = true;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      const mesh = pick(e);
+      if (!mesh || !label) { clearHover(); return; }
+      if (mesh !== hovered) {
+        lift = 0;
+        hovered = mesh;
+        canvas.style.cursor = "pointer";
+        label.textContent = mesh.userData.work;
+        label.hidden = false;
+      }
+      label.style.left = Math.min(e.clientX + 16, innerWidth - label.offsetWidth - 10) + "px";
+      label.style.top = Math.max(8, e.clientY - label.offsetHeight - 14) + "px";
+    };
+    const onClick = (e: MouseEvent) => {
+      const mesh = pick(e);
+      clearHover();
+      if (!mesh) return;
+      if (still.matches) { location.href = mesh.userData.href || "/works/"; return; }
+      flying = { mesh, href: mesh.userData.href || "/works/", t0: performance.now(), from: mesh.position.clone() };
+    };
+    canvas.addEventListener("click", onClick);
+    canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerleave", clearHover);
+    window.addEventListener("scroll", clearHover, { passive: true });
+    window.addEventListener("blur", clearHover);
 
     /* ── 毎フレーム ────────────────────────────── */
     const q = new THREE.Quaternion();
@@ -558,6 +597,11 @@ export default function CubeStage() {
          画像の読み込みは `warm()` が1節前から先にやっているので、
          1節前から貼らなくても待ち時間は出ない。 */
       if (at >= WORKS_AT && at < WORKS_AT + 1) stick(done); else unstick();
+      // applyPartial が毎フレーム復元する座標に、外向きの変位だけを加える。
+      if (hovered && !still.matches) {
+        lift = Math.min(1, lift + (now - last) / 155);
+        hovered.position.y += 0.23 * ease(lift);
+      }
       fade(now - last);
       upright(group.quaternion);
       last = now;
@@ -570,15 +614,26 @@ export default function CubeStage() {
         flying.mesh.position.lerpVectors(flying.from, target, t);
         flying.mesh.scale.setScalar(1 + t * 5);
         if (raw >= 1) {
-          location.href = flying.mesh.userData.href || "/works/";
-          flying = null;
+          const href = flying.href;
+          resetFlight();
+          location.assign(href);
         }
       }
 
       renderer.render(scene, camera);
     };
 
-    const onResize = () => { fit(); measure(); };
+    const onResize = () => { clearHover(); fit(); measure(); };
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      resetFlight();
+      onResize();
+      last = performance.now();
+      cancelAnimationFrame(raf);
+      tick();
+    };
+    window.addEventListener("pagehide", resetFlight);
+    window.addEventListener("pageshow", onPageShow);
     measure();
     fit();
     tick();
@@ -589,12 +644,27 @@ export default function CubeStage() {
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("pagehide", resetFlight);
+      window.removeEventListener("pageshow", onPageShow);
       removeEventListener("resize", onResize);
       ro.disconnect();
-      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("click", onClick);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerleave", clearHover);
+      window.removeEventListener("scroll", clearHover);
+      window.removeEventListener("blur", clearHover);
       sc.dispose();
     };
   }, []);
 
-  return <canvas ref={ref} className="stage__canvas" aria-hidden="true" />;
+  return (
+    <>
+      <canvas ref={ref} className="stage__canvas" aria-hidden="true" />
+      <span ref={labelRef} hidden aria-hidden="true" style={{
+        position: "absolute", pointerEvents: "none", background: "var(--navy)",
+        color: "var(--white)", padding: ".5rem .85rem", fontSize: ".875rem",
+        border: "1px solid var(--steel)", maxWidth: "calc(100vw - 20px)",
+      }} />
+    </>
+  );
 }

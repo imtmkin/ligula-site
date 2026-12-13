@@ -20,7 +20,6 @@
 
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 /* 2026-12-05 今井さんの指示で英語にした。
@@ -198,14 +197,14 @@ export default function Header() {
 
   return (
     <header className="hdr on-dark" data-pinned="false" data-open="false" ref={ref}>
-      <Link href="/" className="hdr__mark" aria-label="株式会社Ligula トップへ">
+      <a href="/" className="hdr__mark" aria-label="株式会社Ligula トップへ">
         {/* ロゴは作り直さず、現行サイトと同じ画像をそのまま使う。
             名前はリンクの aria-label が読み上げるので alt は空にする */}
         <img className="hdr__logo hdr__logo--light" src="/logo-light.png" alt=""
              width={492} height={146} />
         <img className="hdr__logo hdr__logo--dark" src="/logo.png" alt=""
              width={492} height={146} />
-      </Link>
+      </a>
       <nav className="hdr__nav" aria-label="メインメニュー">
         {/* 問い合わせは畳まない。狭い画面でも帯に出したままにする。
             行き先は /inquiry/ ではなく、いま見ているページの最後にある
