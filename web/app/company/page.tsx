@@ -7,21 +7,8 @@ import SiteCube from "@/components/experience/SiteCube";
 export const metadata: Metadata = {
   title: "会社概要",
   description:
-    "株式会社Ligula の会社概要です。社名はラテン語で「型破り」。地域の事業者と一緒に伸びる形で、Webとイベントの現場から仕事をしています。2022年設立。",
+    "株式会社Ligula の会社概要です。地域の事業者と一緒に伸びる形で、Webとイベントの現場から仕事をしています。2022年設立。",
 };
-
-/* 中身は現行サイトの /company/ をそのまま運ぶ。
-   場面は下層ページ用のひと続き（15〜21）を節の順に当て、最後の22を Contact に渡す。
-   11〜14 を使い回すと7節に対して4つしかなく、途中で巻き戻る。
-   文は書き換えない（本人が書いたもの）。並べ方だけ新しい意匠に合わせる。
-   所在地は法定表記として会社の情報の表にだけ置く。
-   地名をブランドの売りとして本文に出さない。 */
-
-const WORDS = [
-  { h: "型紙", body: "同じ文様を何度でも出すための、職人の型。社名の「型破り」はここから来ています。" },
-  { h: "紋紙", body: "織る順番を穴で記した紙。人の手を離れても、同じものが織り上がります。" },
-  { h: "穴をあける道具", body: "仕組みを作る側の道具です。私たちが立つのは、作る側です。" },
-];
 
 const VALUES = [
   { h: "実践値", body: "やってみて出た数字だけを、値として数えます。資料の中で完成させません。" },
@@ -58,7 +45,7 @@ export default function CompanyPage() {
           型を、<br />ひとつ外す。
         </h1>
         <p className="sec__lead">
-          株式会社Ligula の会社概要です。社名はラテン語で「型破り」。
+          株式会社Ligula の会社概要です。
           地域の事業者と一緒に伸びる形で、Webとイベントの現場から仕事をしています。2022年設立。
         </p>
       </section>
@@ -100,26 +87,6 @@ export default function CompanyPage() {
           <p className="pg__sign">株式会社Ligula　代表取締役　今井 智紀</p>
         </div>
 
-      </section>
-
-      <section className="sec on-navy sec--open" data-scene="17" aria-labelledby="co-words">
-        <div className="pg__say">
-          <p className="mono">Vocabulary</p>
-          <h2 id="co-words" className="sec__h">言葉のもとになったもの</h2>
-          <p className="sec__lead">
-            型を破り、世界を広げる。まだ知らない世界を作り出すとともに、
-            挑戦できる人、変化に対応できる人を増やしていきます。
-            殻を破って挑むことを、私たちは「リグる」と呼んでいます。
-          </p>
-        </div>
-        <ul className="cards pg__full">
-          {WORDS.map((w) => (
-            <li key={w.h} className="card">
-              <h3 className="card__h">{w.h}</h3>
-              <p>{w.body}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="sec on-dark sec--open" data-scene="18" aria-labelledby="co-values">
