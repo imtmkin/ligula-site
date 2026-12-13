@@ -8,7 +8,7 @@ import Estimate from "@/components/estimate/Estimate";
 export const metadata: Metadata = {
   title: "イベント受付代行",
   description:
-    "受付の流れを設計して、当日は現地に立ちます。写真の記録と、終わったあとの報告まで引き受けます。",
+    "イベント受付代行のご案内。開催地、日時、必要な人数を伺い、スタッフの確保と会場までの移動が可能か確認してお返事します。",
 };
 
 /* 現行サイトの /service/event/ を新しい意匠で組み直す。文は書き換えない。
@@ -41,10 +41,13 @@ export default function ServiceEventPage() {
       <section className="sec lede on-dark sec--open" data-scene="15" aria-labelledby="se-h">
         <p className="mono">Event Desk</p>
         <h1 id="se-h" className="sec__h lede__h">
-          イベント当日だけ、<br />人が入る。
+          イベントの<br />受付代行。
         </h1>
         <p className="sec__lead">
-          受付の流れを設計して、当日は現地に立ちます。写真の記録と、終わったあとの報告まで引き受けます。
+          まずは会場の所在地、開催日時、必要な人数をお知らせください。スタッフの予定と会場までの移動手段を確認してお返事します。開催地や時間帯によっては、少人数でもお引き受けできない場合があります。
+        </p>
+        <p className="sec__lead">
+          大学生への告知もご相談いただけます。イベントの内容や地域に応じて、学生同士のつながりを通じてお知らせできるか、受付代行とは別に確認します。
         </p>
       </section>
 
@@ -90,7 +93,8 @@ export default function ServiceEventPage() {
           </div>
         </div>
         <div className="pg__full">
-          <Estimate kind="event" subject="イベント受付" />
+          <p>概算は料金の目安です。スタッフの確保や予約は確定しません。</p>
+          <Estimate kind="event" subject="イベント受付代行" />
         </div>
       </section>
 

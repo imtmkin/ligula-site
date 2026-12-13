@@ -89,12 +89,12 @@ const WORK: ReadonlyArray<Work> = [
     fig: "event" as const,
     ja: "イベント受付代行",
     en: "Event Operations",
-    lead: "受付の流れを設計して、当日は現地に立ちます。",
+    lead: "会場までの移動と当日の人員を確認し、対応できるかをお伝えします。",
     body:
-      "前もって名簿の作り方、当日の導線、必要な人数と道具を決めてお渡しします。" +
-      "当日は人が現地に入り、受付から撤収まで。終わったあと、来場者数と集まった声と写真をまとめた1枚をお送りします。",
+      "開催地・日時・必要人数をお知らせください。移動手段やスタッフの確保状況によっては、お引き受けできない場合があります。" +
+      "お引き受けした場合は、受付の流れを設計し、当日のご案内から開催後の報告まで担当します。",
     does: ["受付の流れの設計", "当日の受付と案内", "写真の記録", "事後の1枚"],
-    time: "毎月の契約ではなく、日程が決まった日だけ",
+    time: "イベントごとに対応可否を確認",
     href: "/service/event/",
   },
 ];
@@ -168,8 +168,7 @@ export default function ServicePage() {
           技術をつくる。<br />事業を、共につくる。
         </h1>
         <p className="sec__lead">
-          事業は3つです。どれも、つくって納めて終わりにしません。
-          現場に入って、実際に業務を担って、そこで見つけた課題を技術で直すところまでを仕事にしています。
+          まずは、いつもの仕事で手が回らないことや、街で始めてみたいことを聞かせてください。現場で手を動かしながら、一緒に方法を探します。
         </p>
       </section>
 
@@ -178,6 +177,21 @@ export default function ServicePage() {
           **id を変えない。**build / operate / create の3つ。
           下の「引き受けている仕事」は、この3事業の中身にあたる。 */}
       <section className="sec on-navy biz-sec" data-scene="12" aria-labelledby="svc-biz-h">
+        <nav className="needs" id="needs" aria-labelledby="needs-h">
+          <h2 className="sec__h" id="needs-h">お困りごとから探す</h2>
+          <ul>
+            {[
+              ["お店の情報を更新する時間がない", "ホームページの制作・運営", "/service/web/"],
+              ["予約の転記や集計に手間がかかる", "業務システム開発・自動化", "#system"],
+              ["大学生にイベントを知ってほしい", "大学生への告知のご相談", "/service/event/"],
+              ["イベント当日の人手が足りない", "受付代行の対応条件", "/service/event/"],
+              ["来場者の声を次の企画に活かしたい", "たらればボード", "/service/tarareba-board/"],
+              ["街の仲間と新しい事業を始めたい", "共同事業の相談", "#say"],
+            ].map(([need, offer, href]) => (
+              <li key={need}><a href={href}><span>{need}</span><span>{offer} <span aria-hidden="true">→</span></span></a></li>
+            ))}
+          </ul>
+        </nav>
         <h2 id="svc-biz-h" className="sec__h">私たちの事業</h2>
         <ol className="biz biz--page">
           {BUSINESS.map((b) => (
@@ -245,7 +259,7 @@ export default function ServicePage() {
               「引き受けた仕事だけではありません。自分たちでつくって…」の3行。
               見出しが「自社プロダクト」と言っていて、すぐ下に実物の画面が出るので、
               同じことを文章で先に言う必要がない。 */}
-          <h2 id="prod-h" className="sec__h">自社プロダクト</h2>
+          <h2 id="prod-h" className="sec__h">イベントで使えるツール</h2>
         </div>
 
         <article className="prod__i">
@@ -455,9 +469,8 @@ export default function ServicePage() {
         </div>
         <div className="svc__why-body">
           <p className="sec__lead">
-            イベントの受付なら、人を手配するだけでは終わりません。業務の流れを設計し、
-            必要なら受付の仕組みそのものをつくり、当日は現地に立ち、終わってから直します。
-            分けずに一体で持つから、現場でしか見つからない課題が見つかります。
+            受付代行を担当する際は、来場者の列がどこで止まるか、案内が分かりにくい場所はどこかを見ます。
+            そこで気づいたことを主催者と共有し、次回の受付方法を一緒に考えます。
           </p>
           <p className="svc__note">
             システム開発の料金は上に、そのほかの料金は各ページに出しています。

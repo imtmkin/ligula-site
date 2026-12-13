@@ -45,10 +45,10 @@ import { useEffect, useRef } from "react";
    行き先の URL は既存のものを使う（§8「既存URLは可能な限り維持する」）。
    VISION だけ新しい（/vision/）。 */
 const NAV = [
-  { label: "ABOUT", href: "/thoughts/" },
-  { label: "BUSINESS", href: "/service/" },
-  { label: "PROJECTS", href: "/works/" },
-  { label: "VISION", href: "/vision/" },
+  { label: "ABOUT", ja: "私たちについて", href: "/thoughts/" },
+  { label: "BUSINESS", ja: "事業紹介", href: "/service/" },
+  { label: "PROJECTS", ja: "プロジェクト", href: "/works/" },
+  { label: "VISION", ja: "長期ビジョン", href: "/vision/" },
 ];
 
 /* 面の class から、ヘッダーに当てる地の class を引く。
@@ -222,11 +222,27 @@ export default function Header() {
         <button className="hdr__burger" type="button" aria-label="メニュー"
                 popoverTarget="hdr-menu" popoverTargetAction="toggle"
                 aria-controls="hdr-menu">
-          <span className="hdr__burger-bars" aria-hidden="true" />
+          <span className="nav-cube" aria-hidden="true">
+            {[0, 1, 2].map(row => (
+              <span className="nav-cube__layer" key={row}>
+                <span className="nav-cube__front" />
+                <span className="nav-cube__side" />
+                <span className="nav-cube__top" />
+              </span>
+            ))}
+          </span>
         </button>
         <ul className="hdr__links" id="hdr-menu">
           {NAV.map((n) => (
-            <li key={n.href}><a href={n.href}>{n.label}</a></li>
+            <li key={n.href}>
+              <a href={n.href}>
+                <span className="hdr__tiles" aria-hidden="true">
+                  {Array.from({ length: 9 }, (_, i) => <i key={i} />)}
+                </span>
+                <span className="en">{n.label}</span>
+                <span className="hdr__ja" lang="ja">{n.ja}</span>
+              </a>
+            </li>
           ))}
         </ul>
       </nav>

@@ -11,24 +11,12 @@ export const metadata: Metadata = {
     "株式会社Ligulaがいま動かしているプロジェクト。自社で立ち上げた事業と、山口大学の学生や企業と一緒に進めている共創の取り組み。終えた事業は「これまでの事業」にまとめています。",
 };
 
-/* プロジェクト一覧。2026-12-05、情報設計の指示書 §7.04 に沿って組み直した。
-
-   ── 前の形から変えたところ ──────────────────────────
-   前は「引き受けた案件」「いま動いているもの」「終えたもの、譲ったもの」の
-   3つの段に分かれていて、段ごとに件数を手で書いていた。増えるたびに手が要る。
-   いまは**1つの格子**にして、区分で絞り込む。件数も数えて出す。
-
-   ── 区分をやめた（2026-12-05）───────────────────────
-   事業区分（開発／業務支援／新規事業／沿革）→「いま動いている／これまで」と
-   引き直したが、どちらも合わなかった（今井さん「開発実績はまた全然別」）。
-   **終えた事業をここから外したので、分ける相手がいなくなった。**絞り込みごと消した。
-   いま並ぶのは**いま動いている共創だけ。**終えたものは `/past-projects/`。
-   受託の開発実績は別の軸なので、許可が取れた案件がそろってから別に立てる。
-
-   ── 中身の正本 ─────────────────────────────────
-   プロジェクトの文章と画像は content/projects.ts にある。
-   トップのキューブも同じファイルを読んでいるので、片方だけずれることがない。
-   掲載の許可が下りていないものは、そちらで公開データから外している。 */
+const groups = [
+  { label: "地域の人や企業と進める事業", ids: ["hatameg", "hatchup"] },
+  { label: "イベントで使えるツール", ids: ["board"] },
+  { label: "Ligulaの事業と自主企画", ids: ["music", "liguee", "yume"] },
+];
+const groupedIds = new Set(groups.flatMap((group) => group.ids));
 
 /* タイル1枚。名前のリンクが面いっぱいに広がるので、タイルのどこを押しても行ける。
    リンクの無いものは名前がそのまま見出しになる。
@@ -80,18 +68,24 @@ export default function WorksPage() {
         <p className="mono wk__label">Projects</p>
         <h1 id="wk-h" className="sec__h lede__h">共創プロジェクト</h1>
         <p className="sec__lead">
-          いま動いているものだけを置いています。自社で立ち上げたもの、
-          誰かと一緒に動かしているもの。終えた事業は
+          地域の仲間と取り組む事業、イベントで使えるツール、Ligulaが運営する事業と自主企画を紹介します。終えた事業は
           <a href="/past-projects/">これまでの事業</a> にまとめています。
         </p>
       </section>
 
       <section className="sec on-paper wkbox" data-scene="13" aria-labelledby="wk-list-h">
         <h2 id="wk-list-h" className="sr">プロジェクト一覧</h2>
-
-        <ul className="wkg">
-          {PROJECTS.map((p) => <Tile key={p.id} p={p} />)}
-        </ul>
+        {[...groups, { label: "その他の取り組み", ids: PROJECTS.filter(p => !groupedIds.has(p.id)).map(p => p.id) }].map(({ label, ids }) => {
+          const items = ids.flatMap(id => PROJECTS.filter(p => p.id === id));
+          return items.length ? (
+            <div className="project-group" key={label}>
+              <h2 className="wkg__band">{label}</h2>
+              <ul className="wkg">
+                {items.map(p => <Tile key={p.id} p={p} />)}
+              </ul>
+            </div>
+          ) : null;
+        })}
 
         <p className="wk__more">
           終えた事業のくわしい経緯は <a href="/past-projects/">これまでの事業</a> に残しています。

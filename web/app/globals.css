@@ -198,28 +198,52 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
   display:none;        /* 広い画面では要らない */
   anchor-name:--hdr-burger;
   appearance:none; background:none; cursor:pointer;
-  border:1px solid var(--rule); border-radius:999px;
-  padding:.62em; color:var(--ink);
+  border:0; padding:0; color:var(--ink-strong);
   align-items:center; justify-content:center;
-  font:inherit; font-size:var(--t--1);
-  transition:border-color .25s var(--ease-out), color .25s var(--ease-out);
 }
-.hdr__burger:hover{ border-color:var(--brand); color:var(--ink-strong) }
-/* 三本線。色は文字と同じトークンから採る（章ごとに変わる） */
-.hdr__burger-bars{
-  width:1.15em; height:.72em; flex:none;
-  border-top:1px solid currentColor; border-bottom:1px solid currentColor;
-  position:relative;
+.hdr__ja, .hdr__tiles{ display:none }
+/* 3段の正面と右面は一辺24px。開いたとき右面の対角に5ピースを残す。 */
+.nav-cube, .nav-cube__layer{
+  display:block; width:24px; transform-style:preserve-3d;
 }
-.hdr__burger-bars::before{
-  content:""; position:absolute; inset-inline:0; inset-block-start:calc(50% - .5px);
-  border-top:1px solid currentColor;
+.nav-cube{
+  pointer-events:none; height:24px;
+  transform:rotateX(-26deg) rotateY(-34deg);
+}
+.nav-cube__layer{ height:8px; position:relative }
+.nav-cube__layer > span{
+  position:absolute; inset:0; backface-visibility:hidden;
+  background:repeating-linear-gradient(90deg,currentColor 0 6.6px,transparent 6.6px 8px)
+    .7px .7px / 24px 6.6px no-repeat;
+}
+.nav-cube__front{ transform:translateZ(12px); opacity:.78 }
+.nav-cube__side{ transform:rotateY(90deg) translateZ(12px); opacity:.48 }
+.nav-cube__layer:not(:first-child) .nav-cube__top{ display:none }
+.nav-cube__layer .nav-cube__top{
+  height:24px; top:-8px; transform:rotateX(90deg) translateZ(4px);
+  background-repeat:repeat-y; background-size:24px 8px; background-position:.7px 0;
+  mask-image:repeating-linear-gradient(transparent 0 .7px,black .7px 7.3px,transparent 7.3px 8px);
+}
+.hdr__burger:has(+ :popover-open) .nav-cube{ transform:rotateX(0) rotateY(0) }
+.hdr__burger:has(+ :popover-open) .nav-cube__layer{ transform:rotateY(-90deg) }
+.hdr__burger:has(+ :popover-open) .nav-cube__side{
+  opacity:1; clip-path:polygon(0 0, 33% 0, 33% 100%, 67% 100%, 67% 0, 100% 0, 100% 100%, 0 100%);
+}
+.hdr__burger:has(+ :popover-open) .nav-cube__layer:nth-child(2) .nav-cube__side{
+  clip-path:inset(0 33%);
+}
+@media (prefers-reduced-motion:no-preference){
+  .nav-cube{ transition:transform .38s var(--ease-out) }
+  .nav-cube__layer{ transition:transform .34s var(--ease-out) }
+  .nav-cube__layer:nth-child(2){ transition-delay:60ms }
+  .nav-cube__layer:last-child{ transition-delay:120ms }
+  .nav-cube__side{ transition:opacity .25s }
 }
 
 @media (max-width:640px){
   .hdr__nav{ flex-wrap:wrap; justify-content:flex-end; gap:.6rem .9rem }
   /* 指で押す的は 44×44 を下回らない。余白だけだと 32×27 にしかならない */
-  .hdr__burger{ display:inline-flex; min-width:44px; min-height:44px }
+  .hdr__burger:has(+ [popover]){ display:inline-flex; width:44px; height:44px }
   /* popover が付くのは、使える環境だけ（Header.tsx が付ける）。
      付かなかったときは、折り返して2段になる。JavaScript なしでも、
      popover が効かない環境でも、4ページに行ける形で残る。 */
@@ -231,21 +255,50 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
     inset-block-start:calc(var(--hdr-h, 5rem) + .4rem);
     inset-block-start:calc(anchor(--hdr-burger bottom) + .4rem);
     inset-inline-end:var(--gutter);
-    inline-size:max-content; min-inline-size:11rem;
+    inline-size:24rem;
     max-inline-size:calc(100dvw - 2 * var(--gutter));
     max-block-size:calc(100dvh - var(--hdr-h, 5rem) - 2rem);
-    overflow:auto;
-    margin:0; border:1px solid var(--rule);
-    background:var(--ground);
-    padding:.4rem;
-    flex-direction:column; align-items:stretch;
-    gap:0;
+    overflow:auto; overscroll-behavior:contain;
+    margin:0; border:0; background:transparent;
+    padding:0; flex-direction:column; align-items:stretch; gap:3px;
+    perspective:800px;
   }
+  .hdr__links[popover]::backdrop{
+    background:linear-gradient(transparent 0 var(--hdr-h,5rem),rgba(13,18,28,.58) var(--hdr-h,5rem)); pointer-events:none;
+  }
+  .hdr__links[popover] li{ flex:none; transform-origin:right center; background:var(--navy) }
+  .hdr__links[popover] li:nth-child(2){ background:#33415c }
+  .hdr__links[popover] li:nth-child(3){ background:#465674 }
+  .hdr__links[popover] li:nth-child(4){ background:var(--brand) }
   .hdr__links[popover] a{
-    display:block; padding:.85em 1em;
-    font-size:var(--t-0); color:var(--ink-strong);
+    display:grid; grid-template-columns:28px 1fr auto; gap:.25rem 1.1rem;
+    padding:clamp(.85rem,2.3dvh,1.4rem) 1.25rem; align-items:center;
+    color:var(--white); line-height:1.3; letter-spacing:.05em;
+    font-size:clamp(1.05rem,5vw,1.35rem);
   }
-  .hdr__links[popover] li + li{ border-top:1px solid var(--rule) }
+  .hdr__links[popover] a:focus-visible{ outline:2px solid white; outline-offset:-5px }
+  .hdr__links[popover] a:is(:active,:hover){ background:rgba(0,0,0,.16) }
+  .hdr__links[popover] a::after{ content:""; grid-area:1 / 3 / 3 / 4; width:.52rem; height:.52rem; border-top:1.5px solid; border-right:1.5px solid; transform:rotate(45deg) }
+  .hdr__links[popover] .hdr__ja{ display:block; grid-column:2; font-size:.8rem; letter-spacing:.04em }
+  .hdr__links[popover] .hdr__tiles{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+    grid-row:1 / 3; width:28px; height:28px;
+  }
+  .hdr__tiles i{ background:currentColor; opacity:.24 }
+  .hdr__links li:first-child i:nth-child(-n+3),
+  .hdr__links li:nth-child(2) i:nth-child(3n),
+  .hdr__links li:nth-child(3) i:nth-child(n+7),
+  .hdr__links li:last-child i:nth-child(3n+1){ opacity:1 }
+  @media (prefers-reduced-motion:no-preference){
+    .hdr__links:popover-open li{ animation:menu-turn .38s var(--ease-out) backwards }
+    .hdr__links:popover-open li:nth-child(2){ animation-delay:55ms }
+    .hdr__links:popover-open li:nth-child(3){ animation-delay:110ms }
+    .hdr__links:popover-open li:nth-child(4){ animation-delay:165ms }
+    @keyframes menu-turn{
+      from{ transform:rotateX(-78deg) translateY(-10px); opacity:0 }
+      to{ transform:none; opacity:1 }
+    }
+  }
 
   /* 閉じているあいだは組まない。
      ブラウザは [popover]:not(:popover-open) を display:none にするが、
@@ -258,21 +311,7 @@ html{ scroll-padding-top:calc(var(--hdr-h, 5rem) + 1.5rem) }
     display:none;
   }
 
-  /* 開け閉めに動きは付けない。4項目のメニューに淡く消える動きは要らないし、
-     付けると消せない事故が2つ出る。
-
-     1. popover 属性は Header.tsx が読み込みのあとで付ける。付く前のメニューは
-        「折り返して2段」で見えているので、属性が付いた瞬間に
-        見えている→閉じている の遷移が1回走る。そのあいだパネルは
-        display:flex のまま本文に重なる。
-     2. 閉じた状態の display:none はこの @media (max-width:640px) の中にある。
-        だから 640px をまたぐだけで、開け閉めしていなくても遷移が走る。
-
-     どちらも「遷移を切る印を JavaScript で立てる」で塞げるが、
-     印を立てる前に遷移が始まるかどうかは、幅が変わる瞬間の順番しだいで、
-     こちらでは測れない（プレビューのペインは幅を変えても resize も
-     matchMedia の change も飛ばさない）。
-     測れないものを足さない。開け閉めは即時でいい。 */
+  /* パネルの表示切替は即時。開いたときの各行だけを回す。 */
 }
 
 /* ══════════════════════════════════════════════
@@ -2011,3 +2050,41 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .th__more-list{ display:flex; flex-wrap:wrap; gap:1rem 2rem;
   margin:1.6rem 0 0; padding:0; list-style:none }
 .th__fde p, .th__fde h2{ grid-column:1 / span 7 }
+
+/* 相談の入口とプロジェクト一覧 */
+.needs, .project-group{ grid-column:1 / -1 }
+.needs{ margin-bottom:var(--section-y); scroll-margin-top:6rem }
+.needs ul{ list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--rule) }
+.needs a{
+  display:grid; grid-template-columns:1fr 1fr; gap:.5rem var(--col-gap);
+  padding-block:1.25rem; border-bottom:1px solid var(--rule);
+  color:var(--ink-strong); text-decoration:none; line-height:1.7;
+}
+.needs a > span:last-child{ color:var(--ink); display:flex; justify-content:space-between; gap:.5rem }
+.needs a:is(:hover,:focus-visible) > span:first-child{ text-decoration:underline; text-underline-offset:.3em }
+.project-group .wkg:has(> :only-child){ --wkg:1 }
+@media (min-width:901px){
+  .project-group .wkg:has(> :nth-child(2):last-child){ --wkg:2 }
+  .project-group .wkc:only-child{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--col-gap); align-content:start }
+  .project-group .wkc:only-child .wkc__shot{ grid-row:1 / 5; grid-column:1; margin:0 }
+  .project-group .wkc:only-child > :not(.wkc__shot){ grid-column:2 }
+}
+@media (max-width:900px){
+  .needs a{ grid-template-columns:1fr }
+  .needs a > span:last-child{ font-size:var(--t--1) }
+  .project-group .wkg:has(> :only-child){ max-width:34rem }
+}
+#co-hello, #se-scope{ scroll-margin-top:7rem }
+
+/* 動く面の明るさに左右されないよう、本文の高さに合わせて陰を置く。 */
+.st--hero .st__bottom > div, .st--hero .st__top{ position:relative; isolation:isolate }
+.st--hero .st__bottom > div::before, .st--hero .st__top::before{
+  content:""; position:absolute; inset:-1.2rem -1rem; pointer-events:none; z-index:-1;
+  background:radial-gradient(ellipse closest-side, rgba(23,29,41,.92) 30%, transparent 100%);
+  transform:scale(1.55,1.65); transform-origin:35% 50%;
+}
+.st--hero .st__top::before{ opacity:.62; max-width:48rem }
+.st--hero .st__note{ color:var(--ink) }
+.st--hero .st__bottom > div{ max-width:38rem }
+.st--hero .st__body--lead{ text-wrap:balance }
+.st--hero{ overflow-x:clip }

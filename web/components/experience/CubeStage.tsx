@@ -32,7 +32,7 @@ import {
   buildModularCube, applyPartial, commit, outwardSlot, uprightTurns,
   type Move, type CubeScene, type Piece,
 } from "@/lib/modularCube";
-import { FEATURED, anchorOf } from "@/content/projects";
+import { PROJECTS, anchorOf } from "@/content/projects";
 
 /* 停留所ごとの手。全部ちがう層にする。同じ層を続けて回すと
    「さっきと同じ動き」に見えて、パズルが動いている感じが出ない。 */
@@ -114,12 +114,72 @@ const STOPS: Stop[] = [
 /* WORKS の停留所。STOPS の並びと同じ番号。ここを動かすと札を貼る場所も動く。 */
 const WORKS_AT = 3;
 
-/* キューブに乗せる画像。正本（content/projects.ts）の featured から作る。 */
-const SHOTS = FEATURED.filter((p) => p.thumbnail).map((p) => ({
-  src: p.thumbnail!.src,
-  name: p.title,
-  href: `/works/#${anchorOf(p)}`,
-}));
+/* 立体の面にだけ貼る正方形の線画。一覧の画面写真とは分けておく。 */
+function illustration(art: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 160 160">
+    <rect width="160" height="160" fill="#F4F3EF"/>
+    <g fill="none" stroke="#202735" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      ${art}
+    </g>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+const ART: Record<string, string> = {
+  // スマートフォンから会場のスクリーンへ届く声
+  board: illustration(`
+    <path d="M38 30H137V103H38ZM85 104V121M65 122H107M39 89H136"/>
+    <path fill="#606F8C" stroke="none" d="M61 44H119V69H91L77 81V69H61Z"/>
+    <path stroke="#F4F3EF" d="M74 56H75M89 56H90M104 56H105"/>
+    <rect x="19" y="64" width="37" height="68" rx="5" fill="#F4F3EF"/>
+    <path d="M20 117H55M34 124H41"/>
+    <path stroke="#606F8C" d="M29 83H45M29 94H39"/>`),
+  // ふたりの対話と、吹き出しの中の星
+  yume: illustration(`
+    <path d="M35 25H125V75H106L117 89L86 75H74L43 89L54 75H35Z"/>
+    <path fill="#606F8C" stroke="none" d="M80 31Q83 48 100 50Q83 53 80 69Q77 53 60 50Q77 48 80 31"/>
+    <circle cx="40" cy="105" r="10"/><circle cx="120" cy="105" r="10"/>
+    <path d="M20 134Q24 111 52 122L66 132H94L108 122Q136 111 140 134M71 111H89L85 122H75Z"/>`),
+  // 糸の鳥を胸にあしらったシャツと、裾から伸びる糸
+  liguee: illustration(`
+    <path d="M62 28L40 35L17 66L39 80L48 68V125H112V68L121 80L143 66L120 35L98 28Q80 41 62 28Z"/>
+    <path d="M60 30Q80 67 100 30M48 115H112M23 59L43 72M117 72L137 59"/>
+    <path stroke="#606F8C" d="M62 66Q82 69 84 85Q86 66 102 63Q92 71 92 82Q91 95 78 90Q66 86 62 66ZM79 91C52 115 150 101 130 128Q123 137 93 136"/>`),
+  music: illustration(`
+    <circle cx="73" cy="82" r="51"/><path d="M36 78Q39 54 62 47M42 88Q46 104 59 110"/>
+    <circle cx="73" cy="82" r="15" fill="#606F8C"/><circle cx="73" cy="82" r="3" fill="#F4F3EF"/>
+    <path d="M129 33V94L110 109" stroke-width="7"/><rect x="119" y="24" width="20" height="20" fill="#F4F3EF"/>`),
+  hatameg: illustration(`
+    <path d="M80 91V59M80 77Q39 78 33 38Q79 37 80 77Z"/>
+    <path fill="#606F8C" d="M80 60Q81 22 126 24Q121 59 80 60Z"/>
+    <path d="M21 98Q80 79 139 98M32 125L62 94M80 134V105M128 125L98 94"/>`),
+  hatchup: illustration(`
+    <path d="M19 101H50V75H80V50H111V24H140M20 132H140"/>
+    <circle cx="41" cy="45" r="10"/><path d="M21 78Q21 62 41 62H52L65 48"/>
+    <path stroke="#606F8C" stroke-width="6" d="M77 115L129 63M100 63H129V92"/>`),
+  ad2020: illustration(`
+    <path d="M21 36H139V108H21ZM55 109V132M105 109V132M40 132H120M21 96H139"/>
+    <path fill="#606F8C" d="M50 60H67L96 47V85L67 73H50Z"/>
+    <path d="M59 74L63 85H72L68 74M108 66H119M106 54L115 48M106 78L115 84"/>`),
+  spalie: illustration(`
+    <path d="M80 67V54C102 39 84 17 69 30Q64 34 64 41M80 67L24 100Q15 110 30 110H130Q145 110 136 100Z"/>
+    <path fill="#F4F3EF" d="M54 89H106V134H54Z"/>
+    <path stroke="#606F8C" d="M69 122Q67 102 94 100Q91 124 69 122L84 110"/>`),
+  radio: illustration(`
+    <rect x="61" y="23" width="38" height="69" rx="19" fill="#606F8C"/>
+    <path d="M47 65V74A33 33 0 0 0 113 74V65M80 108V135M57 135H103M31 50Q19 66 31 82M129 50Q141 66 129 82"/>
+    <path stroke="#F4F3EF" d="M62 46H73M62 59H73M87 46H98M87 59H98"/>`),
+};
+
+const SHOTS = [
+  ...["board", "yume", "liguee", "music", "hatameg", "hatchup"].flatMap(id => {
+    const project = PROJECTS.find(p => p.id === id);
+    return project ? [{ src: ART[id], name: project.title, href: `/works/#${anchorOf(project)}` }] : [];
+  }),
+  { src: ART.ad2020, name: "Ligula広告 20_20", href: "/past-projects/#ad2020" },
+  { src: ART.spalie, name: "Spalie", href: "/past-projects/#spalie" },
+  { src: ART.radio, name: "LiguRadio", href: "/past-projects/#radio" },
+];
 
 /* 上の面の席順。四隅 → 真ん中 → 辺。 */
 function seatRank(p: Piece): number {
@@ -343,9 +403,6 @@ export default function CubeStage() {
       for (const r of stuck) r.want = 0;  /* 前の顔ぶれは消えていく */
 
       /* WORKS の面は +Y。いま上にいる9個のうち、**角から順に**貼る。
-         トップに出すのは代表的なものだけ（指示書 §7.04 の目安は3〜6件）なので、
-         9マスは埋まらない。端から詰めると歯抜けに見えるが、四隅に置けば
-         空きが意図に見える。4枚を超えたら真ん中、そのあと辺。
          ピースが回れば札もいっしょに回る。本物の貼り紙と同じ。 */
       const top = pieces
         .filter((p) => Math.round(p.c.y) === 1)

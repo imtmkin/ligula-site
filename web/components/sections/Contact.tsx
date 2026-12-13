@@ -8,7 +8,7 @@
 
 import AskLine from "./AskLine";
 import JapaneseHeading from "@/components/typography/JapaneseHeading";
-import { contact as copy } from "@/content/copy/home";
+import { contact as copy } from "@/content/copy/cube";
 
 export default function Contact({ scene = "10" }: { scene?: string }) {
   return (
@@ -17,14 +17,9 @@ export default function Contact({ scene = "10" }: { scene?: string }) {
         <p className="mono mono--asis contact__label">{copy.label}</p>
         <JapaneseHeading
           as="h2" id="contact-h" className="contact__h"
-          segments={copy.headlineSegments}
+          segments={copy.headline}
         />
-        {copy.body?.map((t) => (
-          <p key={t} className="contact__lead">{t}</p>
-        ))}
-        <p className="contact__lead">
-          いま困っていることを、一行だけ書いて送ってください。
-        </p>
+        <p className="contact__lead">{copy.body}</p>
         {/* 一行の入力欄。現行サイトの #say にあったもの。
             上のリードが「一行だけ書いて送ってください」と言っているので、
             書く場所がここに要る。押すとメールソフトが開くだけで、送信はしない。 */}

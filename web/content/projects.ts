@@ -71,12 +71,12 @@ const ALL: readonly Project[] = [
   },
   {
     id: "yume",
-    title: "夢を語る会",
-    tags: ["専用ツール", "受付"],
+    title: "夢を語る会 by Liguee",
+    tags: ["自主企画", "Liguee"],
     status: "続いている",
     when: "2022〜",
     summary:
-      "月に一度、自分のやりたいことや将来を語り合う集まり。2026年8月に、申し込みから当日の受付までをまとめた専用のツールを公開しました。",
+      "Ligueeの活動として、月に一度、自分のやりたいことや将来を語り合う集まり。2026年8月に、申し込みから当日の受付までをまとめた専用のツールを公開しました。",
     thumbnail: { src: "/img/works/yume-top.webp", w: 784, h: 499 },
     href: "https://yume.liguee.net/",
     featured: true,
@@ -85,11 +85,11 @@ const ALL: readonly Project[] = [
   {
     id: "board",
     title: "たらればボード",
-    tags: ["自社プロダクト", "イベント"],
+    tags: ["アンケート", "イベント"],
     status: "続いている",
     when: "2026〜",
     summary:
-      "イベント当日に来場者の声を集めて、会場のモニターに出す仕組み。自社でつくって、自分たちで現地に持ち込んでいます。",
+      "イベント当日に来場者の声を集めて、会場のモニターに出す仕組み。スマートフォンから参加でき、集まった声や投票結果を次の企画に活かせます。",
     thumbnail: { src: "/img/works/board-monitor.webp", w: 1400, h: 787 },
     href: "/service/tarareba-board/",
     featured: true,
@@ -105,7 +105,7 @@ const ALL: readonly Project[] = [
     status: "続いている",
     when: "2022〜",
     summary:
-      "「一歩踏み出したい人のためのブースター」を掲げたアパレル。糸の鳥がトレードマークです。受注生産で公式ショップを続けています。",
+      "「一歩踏み出したい人のためのブースター」を掲げたアパレル。糸の鳥がトレードマークです。受注生産の公式ショップと、月に一度の「夢を語る会」を運営しています。",
     thumbnail: { src: "/img/works/liguee-top.webp", w: 784, h: 499 },
     href: "https://liguee.net/",
     featured: true,

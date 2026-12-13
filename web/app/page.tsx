@@ -36,7 +36,7 @@ export default function Home() {
       <main className="cubepage">
         {/* ── 01 HERO ─────────────────────────────
             ファーストビューだけで事業領域が分かるようにする。
-            理念だけを出して終わらせない。本文で3事業を名指ししている。 */}
+            理念だけを出して終わらせない。身近な相談例を添える。 */}
         <section
           className="st st--hero" data-stop data-ground={hero.ground}
           aria-labelledby="hero-h"
@@ -49,7 +49,10 @@ export default function Home() {
             />
           </div>
           <div className="st__bottom">
-            <p className="st__body st__body--lead">{hero.body}</p>
+            <div>
+              <p className="st__body st__body--lead">{hero.body}</p>
+              <p className="st__note">{hero.detail}</p>
+            </div>
             <p className="st__act">
               {hero.ctas.map((c, i) => (
                 <a key={c.href} className={i === 0 ? "btn" : "btn btn--quiet"} href={c.href}>

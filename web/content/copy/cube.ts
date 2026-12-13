@@ -47,15 +47,16 @@ export type Section = {
 
 /* ── 01 HERO ──────────────────────────────────
    ファーストビューだけで事業領域が分かるようにする。
-   理念だけを出して終わらせない。本文で3事業を名指しする。 */
+   理念だけを出して終わらせない。本文の下に具体的な相談例を添える。 */
 export const hero = {
   en: "Possibilities are endless.",
   headline: ["組み合わせは、", "無限だ。"],
   body:
-    "株式会社Ligulaは、Web・システム開発、業務運用、新規事業開発を手がける共創型の事業開発会社です。",
+    "地域にある強みをつなぎ、まだない事業を共につくる。",
+  detail: "お店のホームページの更新から、イベントの告知、予約の仕組みづくりまで。地域の事業者と一緒に、日々の仕事から始めます。",
   ctas: [
     { label: "事業紹介", href: "#business" },
-    { label: "私たちについて", href: "/thoughts/" },
+    { label: "お困りごとから探す", href: "/service/#needs" },
   ] as const,
   ground: "dark" as Ground,
 };
@@ -82,7 +83,7 @@ export const BUSINESS: readonly Business[] = [
     en: "BUILD",
     ja: "開発事業",
     body:
-      "Webサイトや業務システムの開発を通じて、事業の課題やアイデアを形にします。企画から設計、開発まで一貫して支援します。",
+      "電話やメールで届く予約を一か所で管理したい。そんな相談から、仕事の流れに合うWebサイトやシステムをつくります。",
     does: ["Webサイト制作", "Webアプリケーション開発", "業務システム開発", "AI活用・業務自動化"],
     cta: { label: "開発事業について", href: "/service/#build" },
   },
@@ -92,8 +93,8 @@ export const BUSINESS: readonly Business[] = [
     en: "OPERATE",
     ja: "業務支援事業",
     body:
-      "Web運営やイベント受付などの業務を支援します。現場で得られた知見を活かし、業務の効率化と継続的な改善に取り組みます。",
-    does: ["Webサイト運営", "メディア運用", "BPO", "イベント受付・運営支援", "業務改善・自動化"],
+      "お店のお知らせが更新できない。イベント当日の人手が足りない。Web運営を支え、イベントの受付代行は開催地や日程、必要な人数を伺って対応可否をお伝えします。",
+    does: ["Webサイト運営", "メディア運用", "イベント告知の支援", "イベント受付代行", "業務改善・自動化"],
     cta: { label: "業務支援事業について", href: "/service/#operate" },
   },
   {
@@ -102,7 +103,7 @@ export const BUSINESS: readonly Business[] = [
     en: "CREATE",
     ja: "新規事業開発",
     body:
-      "企業や人の強みを掛け合わせ、新しいサービスや事業を生み出します。自社プロダクトの開発や、パートナーとの共同事業に取り組んでいます。",
+      "お店の得意なことを、新しい商品やサービスにしたい。地域の事業者と一緒に企画を練り、小さく試して、お客さまの声をもとに育てます。",
     does: ["自社サービス開発", "共同事業開発", "プロダクト開発", "新規事業の企画・実装"],
     cta: { label: "新規事業開発について", href: "/service/#create" },
   },
@@ -112,7 +113,7 @@ export const business: Section = {
   id: "business",
   label: "BUSINESS",
   headline: ["私たちの事業"],
-  body: "企画から開発、運用まで。企業の事業づくりを、3つの形で支援します。",
+  body: "実際に仕事を手伝うと、手間のかかる作業や、新しい商いのヒントが見えてきます。",
   ground: "navy",
 };
 
@@ -123,21 +124,20 @@ export const about: Section = {
   id: "about",
   label: "ABOUT",
   headline: ["型を破り、", "世界を広げる。"],
-  body: "企業や人の強みを掛け合わせ、新しい価値を生み出す。共創は、私たちの事業の原点です。",
-  ctas: [{ label: "私たちについて", href: "/thoughts/" }],
+  body: "代表の今井が高校生の頃、同い年で起業した人に出会い、将来の選択肢が広がりました。今度は私たちが、街で新しいことを始める人と、力を貸せる人をつなぐ。これがLigulaの考える共創です。",
+  ctas: [{ label: "創業のきっかけを読む", href: "/company/#co-hello" }],
   ground: "paper",
 };
 
 /* ── 04 WORKS ─────────────────────────────────
-   代表的なものだけ。全部はプロジェクト一覧に置く。
-   キューブに乗る枚数は content/projects.ts の `featured` が決める。 */
+   現在のプロジェクトと過去の事業を合わせて紹介する。 */
 export const works: Section = {
   id: "works",
   label: "WORKS",
   headline: ["共創プロジェクト"],
-  body: "私たちが手がけてきたプロジェクトをご紹介します。",
-  note: "キューブのピースを押すと、そのプロジェクトに移ります。",
-  ctas: [{ label: "すべてのプロジェクトを見る", href: "/works/" }],
+  body: "地域の人と進める共同事業、イベントの現場で使うツール、Ligulaから生まれた活動を紹介します。",
+  note: "キューブの9つの絵から、現在のプロジェクトと過去の事業をご覧いただけます。",
+  ctas: [{ label: "現在のプロジェクト", href: "/works/" }, { label: "これまでの事業", href: "/past-projects/" }],
   ground: "dark",
 };
 
@@ -148,7 +148,7 @@ export const vision: Section = {
   id: "vision",
   label: "VISION",
   headline: ["共創の、", "その先へ。"],
-  body: "テクノロジーで、時間を。事業で、幸福を。資本で、未来を。",
+  body: "街で長く続いてきた仕事と、自分の力で何かを始めたい人が出会う。そんな出会いから、地域の仕事が次の世代へつながる未来を目指します。",
   ctas: [{ label: "私たちの長期ビジョン", href: "/vision/" }],
   ground: "navy",
 };
@@ -158,8 +158,8 @@ export const vision: Section = {
 export const contact = {
   id: "say",
   label: "CONTACT",
-  headline: ["次の可能性を、", "一緒に。"],
-  body: "開発・業務支援・共同事業に関するご相談をお待ちしています。",
+  headline: ["お仕事のこと、", "聞かせてください。"],
+  body: "「お店の情報が古いまま」「大学生にイベントを知ってほしい」。何を頼むか決まっていなくても、気になることを一つ、お聞かせください。",
   mail: "info@ligula.jp",
   ground: "brand" as Ground,
 };

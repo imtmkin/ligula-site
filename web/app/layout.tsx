@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s｜株式会社Ligula",
   },
   description:
-    "株式会社Ligulaは、異なる可能性を組み合わせ、共創によって新しい価値と事業を生み出す会社です。共創型開発、BPO・業務運用、自社プロダクト・新規事業。",
+    "株式会社Ligulaは、地域に根ざした事業者とともに、Webサイトや業務システムの開発、日々の業務支援、イベント受付代行、新規事業開発に取り組んでいます。",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
