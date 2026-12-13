@@ -80,4 +80,4 @@ SaaS テンプレート風の UI / Bento Grid / アイコン付きの三列カ�
 | 公開してよい実績・写真 | `publication-control.md` |
 | 引いたデザインの型の履歴 | `../manuals/design-directions.md` |
 
-このリポジトリの中では `docs/INFORMATION-ARCHITECTURE.md`(サイトマップ・ナビ)と `docs/IMPLEMENTATION.md`(実装の記録)。
+サイトマップ・ナビは `site-docs/INFORMATION-ARCHITECTURE.md`、実装の記録は `site-docs/IMPLEMENTATION.md`(どちらも同じ社内フォルダ)。

@@ -57,7 +57,7 @@ const ALL: readonly Project[] = [
      **理由は許可ではなく今井さんの判断。**「結構前の案件で、クオリティもそこそこだから
      出さなくてよい」。先に画面の写しだけを下げたが、そのあと案件ごと取り下げになった。
      行は消さない。戻すときの材料（社名・リンク・区分）がここにしか無いため。
-     戻すなら `approved: true` に。画像は docs/pending-assets/hotta-top.webp。
+     戻すなら `approved: true` に。画像は maimai_os/ligula/web/site-docs/pending-assets/hotta-top.webp(社内)。
      そのときは maimai_os/ligula/web/publication-control.md の行も直す。 */
   {
     id: "hotta",
@@ -195,7 +195,7 @@ const ALL: readonly Project[] = [
      `app/past-projects/page.tsx` が経緯つきで持っている。**二重に持たない。** */
 
   /* N-Match は 2026-12-05 に外した。今井さんの「許可前なので下げて」による。
-     許可が下りたら `approved` を真にする。画像は docs/pending-assets/n-match.webp。
+     許可が下りたら `approved` を真にする。画像は maimai_os/ligula/web/site-docs/pending-assets/n-match.webp(社内)。
      区分は要確認（自社の事業か、寮から引き受けた案件か）。 */
   {
     id: "n-match",

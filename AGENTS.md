@@ -23,6 +23,7 @@ GitHub `imtmkin/ligula-site` は **public(誰でも読める)**。ここに書�
 | **`TASKS.md`** | 進行中・未着手・完了のタスク | **`/Users/imaitomoki/work/maimai_os/ligula/web/ai/TASKS.md`**(非公開) |
 | 方針・決定の経緯・要確認 | `plan.md` ほか | `/Users/imaitomoki/work/maimai_os/ligula/web/`(非公開) |
 | 料金の正本 | `pricing.md` | `/Users/imaitomoki/work/maimai_os/ligula/pricing.md`(非公開) |
+| 実装メモ・文言レビュー・承認待ちの素材 | `IMPLEMENTATION.md` ほか | `/Users/imaitomoki/work/maimai_os/ligula/web/site-docs/`(非公開) |
 
 `maimai_os` は今井の私的な司令室で、**このリポジトリとは別の git リポジトリ**。
 HANDOVER と TASKS を書き換えたら、**`maimai_os` 側でコミットする**(手順は 5 章)。
@@ -38,7 +39,7 @@ HANDOVER と TASKS を書き換えたら、**`maimai_os` 側でコミットす�
 | 見た目 | `web/app/globals.css`(色・文字・余白の変数は冒頭。詳細は `DESIGN.md`) |
 | 配信 | **Xserver(`sv12775`)だけ。**`deploy/push-to-xserver.sh` が `web/out/` を rsync で送る |
 | 転送設定 | `deploy/htaccess`(旧 URL の 301 転送。送るとき `.htaccess` に名前を変える) |
-| 記録 | `docs/`(実装メモ・情報設計・文言レビュー)、もう使っていないものは `_archive/` |
+| 記録 | 実装メモ・情報設計・文言レビュー・承認待ちの素材は**非公開側** `/Users/imaitomoki/work/maimai_os/ligula/web/site-docs/`(2026-12-14 に移した)。もう使っていないものは `_archive/` |
 
 **GitHub に push しても本番には出ない。**GitHub Actions も GitHub Pages も Netlify も使っていない(2026-12-05 に廃止)。
 本番に出るのは、人が `deploy/push-to-xserver.sh --go` を走らせたときだけ。
@@ -72,7 +73,8 @@ sh tools/preflight.sh               # 本番に出す前の検査一式(型・�
 9. `web/components/estimate/Estimate.tsx`(見積りの計算機)は**凍結中**。今井から解除の指示があるまで触らない。
    金額を変えるときは社内の `pricing.md` が先(サイトだけ直すとずれる)。
 10. `web/out/` の HTML を手で直さない。直すのは `web/` の元のほう。
-11. 公開しない素材(案件写真・社内資料)をここに置かない。置き場は社内の `maimai_os/ligula/web/_unused-assets/`。
+11. 公開しない素材(案件写真・社内資料・作業メモ)をここに置かない。置き場は社内の `maimai_os/ligula/web/_unused-assets/` と `site-docs/`。
+    **コードのコメントにも、今井の発言の引用・顧客の評価・金額の交渉を書かない**(コメントも public で読める)。
 
 ## 4. 作業を始めるとき(毎回)
 

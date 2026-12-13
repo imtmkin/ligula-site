@@ -21,7 +21,6 @@ Claude 固有のことは `CLAUDE.md`、見た目の決まりは `DESIGN.md`。
 | --- | --- |
 | `web/` | **サイトの正本。**Next.js（App Router、`output: "export"`）。書き出し先は `web/out/` |
 | `deploy/` | Xserver へ送るスクリプトと `.htaccess`（旧 URL の301転送を持っている） |
-| `docs/` | 実装メモ、情報設計、文言レビュー、スクリーンショット |
 | `tools/` | `extract-copy.py`。書き出した全ページから画面に出る文言だけを1枚に抜く |
 | `_archive/` | もう動いていないもの（2026-11 までの手書きサイト、その生成スクリプト、Netlify 設定） |
 
@@ -48,6 +47,8 @@ cd /Users/imaitomoki/work/ligula-site && XS_SRC=web/out sh deploy/push-to-xserve
 公開前は Taste Skill の `inspect.mjs` を **`web/out/` の中から**走らせる（cwd が HTTP ルートになるため）。
 
 ## 台帳はここには無い
+
+実装メモ・情報設計・文言レビュー・承認待ちの素材も、2026-12-14 に社内の `maimai_os/ligula/web/site-docs/` へ移した(public に置けない中身だったため)。
 
 方針・要確認・料金の正本・クレドは、社内の別リポジトリにある。**このリポジトリは public。**
 
