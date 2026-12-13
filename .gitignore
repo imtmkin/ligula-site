@@ -4,3 +4,10 @@
 
 # 文言を見るための抜き出し。tools/extract-copy.py で作り直せるので置かない
 サイトの文言一覧.html
+
+# 鍵・認証情報は入れない（AGENTS.md 3章）
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json

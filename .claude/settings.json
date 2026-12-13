@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/Users/imaitomoki/work/maimai_os/ligula/web/ai"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git add -A:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)"
+    ],
+    "ask": [
+      "Bash(sh deploy/push-to-xserver.sh --go:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

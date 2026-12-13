@@ -9,6 +9,12 @@
 GitHub Pages と Netlify は 2026-12-05 にやめた（経緯は `_archive/README.md`）。
 **push では本番に出ない。**出すのは下のコマンドを自分で走らせたときだけ。
 
+## AI で作業するとき
+
+Claude Code と Codex を併用している。**先に `AGENTS.md`（共通ルール）を読む。**
+Claude 固有のことは `CLAUDE.md`、見た目の決まりは `DESIGN.md`。
+引き継ぎとタスク一覧は、社内の非公開リポジトリ側にある（場所は `AGENTS.md`）。
+
 ## 構成
 
 | | |
