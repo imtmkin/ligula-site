@@ -1,6 +1,6 @@
 # AGENTS.md — ligula.jp の共通ルール(Claude Code と Codex の両方が読む)
 
-株式会社Ligula の自社サイト ligula.jp の正本。**Claude Code と OpenAI Codex が同じこのフォルダで交代・並行して作業する。**
+株式会社Ligula の自社サイト ligula.jp の正本。**Claude Code と OpenAI Codex が同じリポジトリを使い、交代時は同じフォルダ、並行時は別の作業フォルダで開発する。**
 このファイルが両者に共通の決まり。Claude Code 固有のことは `CLAUDE.md`、見た目の決まりは `DESIGN.md`。
 
 返答・コミットメッセージ・文書はすべて日本語。依頼者(今井)はエンジニアではないので、技術用語はかみ砕く。
@@ -26,7 +26,7 @@ GitHub `imtmkin/ligula-site` は **public(誰でも読める)**。ここに書�
 | 実装メモ・文言レビュー・承認待ちの素材 | `IMPLEMENTATION.md` ほか | `/Users/imaitomoki/work/maimai_os/ligula/web/site-docs/`(非公開) |
 
 `maimai_os` は今井の私的な司令室で、**このリポジトリとは別の git リポジトリ**。
-HANDOVER と TASKS を書き換えたら、**`maimai_os` 側でコミットする**(手順は 5 章)。
+引き継ぎの変更は社内側だけに残す。両リポジトリとも承認がない限り未コミットで終了する。
 
 ## 2. 技術構成
 
@@ -76,64 +76,37 @@ sh tools/preflight.sh               # 本番に出す前の検査一式(型・�
 11. 公開しない素材(案件写真・社内資料・作業メモ)をここに置かない。置き場は社内の `maimai_os/ligula/web/_unused-assets/` と `site-docs/`。
     **コードのコメントにも、今井の発言の引用・顧客の評価・金額の交渉を書かない**(コメントも public で読める)。
 
-## 4. 作業を始めるとき(毎回)
+## 4. 作業を始めるとき
 
-```
-git -C /Users/imaitomoki/work/ligula-site status --short --branch
-git -C /Users/imaitomoki/work/ligula-site worktree list
-git -C /Users/imaitomoki/work/ligula-site fetch && git -C /Users/imaitomoki/work/ligula-site log --oneline -5 origin/main
-```
+1. 対象が公式サイトか確認し、この文書と関連資料を読む。現行は Next.js。旧 Python 版はアーカイブ。既存の TypeScript の型・部品・CSS 変数を再利用し、文言は既存のデータ配置と表記に合わせる。外観は DESIGN.md、経緯は必要な範囲で社内の plan.md を参照する。
+2. 今開いている作業フォルダで次を実行する。本体と別の worktree を取り違えない。
 
-1. 上の3つで、**今いるブランチ・未コミットの変更・ほかの worktree** を確かめる。
-   未コミットの変更が自分のものでなければ、それはほかの AI の作業中のもの。**触らない**(3章の3)。
-2. **`HANDOVER.md` を読む**(「いまの状態」と、変更履歴の先頭数件)。
-3. **`TASKS.md` を読み**、これからやるタスクを「進行中」に移し、担当(Claude / Codex)とブランチを書く。
-4. 話題に当たる方針を読む(デザインなら `DESIGN.md`、経緯なら社内の `plan.md`)。
-
-## 5. 作業を終えるとき(毎回)
-
-1. 型検査とビルドを通す(`npm --prefix web run typecheck`、`npm --prefix web run build`)。
-2. 自分の変更だけをコミットする(`git add <パス>`、メッセージは日本語1行。例「ligula: 会社概要の住所の表記を揃えた」)。
-3. **`HANDOVER.md` を更新する。**「いまの状態」を直し、変更履歴の**先頭に1件**足す(日付・誰が・ブランチ・何をした・残り)。
-4. **`TASKS.md` を更新する。**終わったものは「完了」へ、新しく見つかったものは「未着手」へ。
-5. HANDOVER と TASKS は `maimai_os` 側でコミットする(この2ファイルだけを名前で挙げる):
-
-```
-git -C /Users/imaitomoki/work/maimai_os add ligula/web/ai/HANDOVER.md ligula/web/ai/TASKS.md
-git -C /Users/imaitomoki/work/maimai_os commit -m "ligula: サイトの引き継ぎを更新(<何をしたか>)"
+```sh
+git rev-parse --show-toplevel
+git status --short --branch
+git worktree list
+git diff --stat
+git diff --cached --stat
+git -C ~/work/maimai_os status --short --branch -- ligula/web/ai
 ```
 
-6. **push と本番反映はしない。**どちらも今井の指示があったときだけ。
+3. HANDOVER.md の現状と最新履歴、TASKS.md の担当と対象を読む。交代時は前任の編集停止を確認する。起動中の有無だけで判断しない。競合中・不明なら編集を始めず報告する。
+4. 目的・対象ファイル・完了条件を明示し、担当とブランチを記録する（並行時は6章）。引き継いだ差分と自分の変更を区別する。必要なら接続可能なときに origin の最新状態を確認し、手元の記録と区別する。
 
-途中で止まる(利用制限・時間切れ)ときも、できる範囲で 3〜5 をやる。
-書けないまま止まったら、次に入った AI が `git status` と `git diff` から状態を復元し、HANDOVER に書き足す。
+## 5. 終了・交代と承認
 
-## 6. 並行して作業するとき
+- **サイト・社内台帳とも、コミット、push、マージ、本番反映はそれぞれ今井が対象を明示して承認した操作だけ行う。** 社内の一般的な終了時コミットの例外。作業依頼や他の操作の許可から推定しない。強制 push は禁止。リモート設定は変えない。
+- 変更ファイルを確認し、実装変更は開発サーバー停止を確認して `sh tools/preflight.sh --local` とブラウザ確認を行う。文書だけなら参照先と記述の整合性を確認する。両リポジトリで対象の git status、git diff、git diff --cached、git diff --check と未追跡ファイルを確認する。
+- 承認されたコミットは対象ファイルだけを指定し、既存のステージ済み変更を巻き込まない。日本語1行で記録する。push 前に送る全コミットを確認し、無関係な変更があれば止める。
+- HANDOVER.md の現状を直し、履歴の先頭に日時（JST）・担当・ブランチ・実施内容・変更ファイル・未完了・エラー・検証結果・コミット・push・本番状況・次の一手を記録する。TASKS.md の状態も更新する。並行時は6章に従う。未解決点と本番反映の有無を含め、日本語で報告する。
+- 利用制限の前や作業の節目にも記録する。急停止なら後任は停止確認後に未追跡・ステージ済みを含む差分から復元し、推定と確認済みを分ける。台帳に書けなければ更新文を返し、公開側に代替ファイルを置かない。
 
-**同じフォルダで2つの AI を同時に動かさない。**同じファイルを2つが書くと、後から保存したほうが先の変更を黙って消す。
+## 6. 並行作業
 
-- 本体のフォルダ `/Users/imaitomoki/work/ligula-site`(`main`)は **1つの AI だけ**が使う。
-- 2つ目以降は **git worktree** で別フォルダ・別ブランチを作って、そちらで作業する:
-
-```
-cd /Users/imaitomoki/work/ligula-site
-git worktree add /Users/imaitomoki/work/ligula-site-worktrees/<作業名> -b <ai名>/<作業名>
-npm --prefix /Users/imaitomoki/work/ligula-site-worktrees/<作業名>/web ci
-```
-
-- ブランチ名は `claude/<作業名>` または `codex/<作業名>`(例 `codex/news-list`)。
-- worktree で開発サーバーを動かすときは**ポートを変える**:`cd web && npx next dev -p 8792`(本体は 8791)。
-- **TASKS.md の「進行中」に担当とブランチを書いてから**始める。同じファイルを触るタスクを2つ同時に進めない。
-- 終わったら本体(`main`)に取り込む。取り込みは本体のフォルダを持っている AI か今井が行う:
-
-```
-git -C /Users/imaitomoki/work/ligula-site merge --no-ff <ブランチ名>
-git -C /Users/imaitomoki/work/ligula-site worktree remove /Users/imaitomoki/work/ligula-site-worktrees/<作業名>
-git -C /Users/imaitomoki/work/ligula-site branch -d <ブランチ名>
-```
-
-- 衝突(コンフリクト)が出たら、どちらかの変更を勝手に捨てない。両方の意図を残して直すか、今井に聞く。
-- **本番に出すのは、`main` に取り込んだあと、本体のフォルダからだけ。**worktree から送らない。
+- 本体は1人だけが使う。追加担当は確認済みの基点から `git worktree add -b <AI名>/<作業名> <別の空きパス> <基点>` で分離する。例は `codex/news-list`、`claude/footer`。Codex デスクトップは指定の worktrees 配下で作成しチャットに関連付ける。未コミットの内容は引き継がれない。共有ルールも各作業先で最新版か確認する。
+- 調整役1人だけが HANDOVER.md と TASKS.md を更新する。開始前に担当・対象・ブランチ・完了条件を登録する。対象が重なれば順番に行う。追加担当は非公開の台帳と同じ場所の専用メモ（例 `codex-news-list.md`）だけを更新し、調整役が節目に集約する。担当交代時もこのメモを読む。
+- 別フォルダでは必要に応じて `npm --prefix web ci`。本体の8791と重ならないよう、別側は例として `cd web && npx next dev -p 8792`。本体での統合は担当者が承認後に行い、競合は双方の意図を確認する。作業フォルダやブランチを自動削除しない。
+- 本番へは統合・再検証した本体の main からのみ送る。
 
 ## 7. 本番に出すとき(今井の承認が必須)
 
