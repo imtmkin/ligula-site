@@ -84,7 +84,7 @@ export default function Header() {
     if (!hdr) return;
 
     const els = Array.from(
-      document.querySelectorAll<HTMLElement>(".hero, .sec, .ftr")
+      document.querySelectorAll<HTMLElement>(".hero, .sec, .ftr, [data-band]")
     ).filter((el) => groundOf(el));
     if (!els.length) return;
 

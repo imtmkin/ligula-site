@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
+import Contact from "@/components/sections/Contact";
 import DesignCompare from "@/components/diagnosis/DesignCompare";
 import offer from "@/components/diagnosis/offer.json";
 import s from "./diagnosis.module.css";
@@ -28,9 +31,9 @@ const VALUES = [
 ];
 
 const PLANS = [
-  { name: "ホームページ診断＋デザイン3案", price, tax: "税込", body: "いまのサイトの改善点を優先順位つきでPDFに。最初の画面の修正案を3つお届けします。", href: "#order", label: "申込内容を見る ↓" },
-  { name: "LP制作", price: "10万円〜", tax: "税別", body: "商品やサービスをひとつに絞り、問い合わせや購入につなげる1ページを制作します。", href: "mailto:info@ligula.jp?subject=LP制作について", label: "LP制作を相談する ↗" },
-  { name: "ホームページ全体改修", price: "50万円〜", tax: "税別", body: "構成、文章、デザインから見直し、事業の伸ばし方に合わせてサイト全体をつくり直します。", href: "mailto:info@ligula.jp?subject=ホームページ全体改修について", label: "全体改修を相談する ↗" },
+  { name: "ホームページ診断＋デザイン3案", price, tax: "税込", body: "いまのサイトの改善点を優先順位つきでPDFに。最初の画面の修正案を3つお届けします。", href: "#order", ask: undefined, label: "申込内容を見る ↓" },
+  { name: "LP制作", price: "10万円〜", tax: "税別", body: "商品やサービスをひとつに絞り、問い合わせや購入につなげる1ページを制作します。", href: "#say", ask: "LP制作について相談したい", label: "LP制作を相談する ↓" },
+  { name: "ホームページ全体改修", price: "50万円〜", tax: "税別", body: "構成、文章、デザインから見直し、事業の伸ばし方に合わせてサイト全体をつくり直します。", href: "#say", ask: "ホームページの全体改修について相談したい", label: "全体改修を相談する ↓" },
 ];
 
 const applyHref = "mailto:info@ligula.jp?subject=" + encodeURIComponent("ホームページ診断の申し込み") +
@@ -54,11 +57,11 @@ function Sample() {
 }
 
 export default function DiagnosisPage() {
-  return <main className={s.page}>
+  return <>
+  <Header />
+  <main className={s.page}>
     {test && <div className={s.test}>テスト決済専用　／　実際の請求・診断の受付は行いません。</div>}
-    <header><a href="/"><img src="/logo-light.png" width="110" alt="Ligula" /></a>
-      <a href="#sample">提案例を見る ↓</a></header>
-    <section className={s.hero}>
+    <section className={`${s.hero} on-navy`} data-band>
       <div>
         <small>経営の戦略パートナー　 /　 株式会社Ligula</small>
         <h1>ホームページの先の、<br/>利益まで。</h1>
@@ -67,14 +70,15 @@ export default function DiagnosisPage() {
         <p className={s.offer}>はじめの一歩に　サイト改善点のPDF＋3つの修正案</p>
         <div className={s.price}><b>{price}</b> 税込　／　1サイト・1回限り</div>
         <a className={s.cta} href="#order">診断の申込内容を確認する　↓</a>
+        <a className={s.sub} href="#sample">提案例を見る ↓</a>
       </div>
       <Sample />
     </section>
-    <section className={s.partner}>
+    <section className={`${s.partner} on-paper`} data-band>
       <h2>売上が伸び、利益が残る<br/>ところまで。</h2>
       <dl>{VALUES.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </section>
-    <section className={s.report}>
+    <section className={`${s.report} on-paper`} data-band>
       <div><small>01　 /　 REPORT</small><h2>まず、何から直すかを<br/>一緒に整理します。</h2>
         <p>「スマホからの問い合わせが少ない」「自社の強みが伝わらない」。公開中のサイトを訪問者の目線で確認し、実際の画面に沿って改善策をPDFにまとめます。</p>
       </div>
@@ -88,25 +92,25 @@ export default function DiagnosisPage() {
         </dl>
       </div>
     </section>
-    <section id="sample" className={s.demo}>
+    <section id="sample" className={`${s.demo} on-paper`} data-band>
       <small>02　 /　 DESIGN STUDY</small>
       <h2>同じ宿、3つの表情。</h2>
       <p>ファーストビューとは、ページを開いたとき最初に見える範囲です。架空の宿を例に、同じ写真と言葉が色や書体でどう変わるか、3案を切り替えてご覧ください。</p>
       <DesignCompare />
       <p>お届けするのは、お申し込みのサイトに合わせた静止画のデザイン案です。画面上の切り替えは比較用の見本です。</p>
     </section>
-    <section id="price" className={s.plans}>
+    <section id="price" className={`${s.plans} on-paper`} data-band>
       <small>03　 /　 PRICE</small>
       <h2>料金</h2>
       <ul>{PLANS.map(p => <li key={p.name}>
         <h3>{p.name}</h3>
         <div className={s.price}><b>{p.price}</b> {p.tax}</div>
         <p>{p.body}</p>
-        <a href={p.href}>{p.label}</a>
+        <a className="btn" href={p.href} data-ask={p.ask}>{p.label}</a>
       </li>)}</ul>
-      <p>LP制作と全体改修は、内容を伺ってからお見積もりします。公開後の毎月の伴走も、<a href="mailto:info@ligula.jp?subject=ホームページの運営について">ご相談ください</a>。</p>
+      <p>LP制作と全体改修は、内容を伺ってからお見積もりします。公開後の毎月の伴走も、<a href="#say" data-ask="公開後の毎月の伴走について相談したい">ご相談ください</a>。</p>
     </section>
-    <section id="order" className={s.order}>
+    <section id="order" className={`${s.order} on-navy`} data-band>
       <div><small>04　 /　 ORDER</small><h2>ホームページ診断<br/>＋ UIデザイン3案</h2>
         <div className={s.price}><b>{price}</b> 税込</div>
         <p>カード一括払い・自動更新なし。申込期限はありません。<br/>リニューアルの契約は不要です。</p><p><strong>5営業日以内に納品　／　納品前は全額返金</strong></p>
@@ -127,9 +131,12 @@ export default function DiagnosisPage() {
         <p>{offer.refund}</p>
         <p><a href="/diagnosis/legal/">特定商取引法に基づく表記</a>と<a href="/privacy-policy/">個人情報の取り扱い</a>をご確認ください。</p>
         {link ? <a className={s.cta} href={link} target="_blank" rel="noopener noreferrer">{test && "テスト用 ｜ "}{price}の決済画面へ ↗</a> :
-          <a className={s.cta} href={applyHref}>メールで申し込む ↗</a>}
+          <><a className={s.cta} href={applyHref}>メールで申し込む ↗</a>
+          <p className={s.fallback}>メールソフトが開かない場合は、お名前と公開URLを info@ligula.jp へお送りください。</p></>}
       </div>
     </section>
-    <footer><a href="/">株式会社Ligula</a><a href="#sample">提案例に戻る ↑</a></footer>
-  </main>;
+  </main>
+  <Contact scene="21" />
+  <Footer />
+  </>;
 }

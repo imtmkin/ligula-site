@@ -1,6 +1,5 @@
 .page{color:var(--navy);background:var(--paper);font-size:1rem}
-.page section,.page header,.page footer{padding:var(--section-y) max(6vw,(100% - 1170px)/2)}
-.page header,.page footer{display:flex;align-items:center;justify-content:space-between;padding-block:1.4rem;background:var(--dark);color:var(--white);font-size:var(--t--1)}
+.page section{padding:var(--section-y) max(6vw,(100% - 1170px)/2)}
 .page a{text-underline-offset:.4em}
 .page small{display:block;font:var(--t--1)/1.7 var(--font-mono),var(--font-jp);letter-spacing:.1em;color:var(--brand);margin-bottom:1.5rem}
 .page h1,.page h2{letter-spacing:-.04em;line-height:1.4;margin-bottom:1.6rem}
@@ -38,7 +37,9 @@
 .order li{padding:1rem .25rem;border-top:1px solid var(--brand);margin-left:1.5rem}
 .order p{font-size:var(--t--1);color:var(--steel-light)}
 .page :is(p,dd,h3){word-break:auto-phrase}
-.page .hero{padding-block:clamp(2.5rem,6vh,4.5rem)}
+.page .hero{padding-block:calc(var(--hdr-h,5rem) + clamp(1.5rem,5vh,3.5rem)) clamp(2.5rem,6vh,4.5rem)}
+.sub{display:inline-block;margin-left:1.6rem;font-size:var(--t--1)}
+.page .fallback{margin-top:1rem}
 .page .lead{font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.75;font-weight:500}
 .page .offer{margin:1.6rem 0 0;padding-top:1.2rem;border-top:1px solid var(--steel)}
 .offer+.price{margin:.7rem 0 1.4rem}
@@ -48,10 +49,11 @@
 .partner dt{font-size:var(--t-1);font-weight:500;margin-bottom:.5rem}
 .page .plans{padding-top:0}
 .plans ul{list-style:none;padding:0;margin:0 0 2rem}
-.plans li{display:grid;grid-template-columns:1.35fr .8fr 1.4fr 9.5rem;gap:2rem;align-items:baseline;padding:1.6rem 0;border-top:1px solid var(--steel)}
+.plans li{display:grid;grid-template-columns:1.35fr .8fr 1.3fr 12.5rem;gap:2rem;align-items:baseline;padding:1.6rem 0;border-top:1px solid var(--steel)}
 .plans li:last-child{border-bottom:1px solid var(--steel)}
 .plans li :is(h3,p,.price){margin:0}
-.plans li p,.plans li a,.plans>p{font-size:var(--t--1)}
+.plans li a{justify-content:center;white-space:nowrap;padding-inline:1em}
+.plans li p,.plans>p{font-size:var(--t--1)}
 @media(max-width:880px){
  .partner{grid-template-columns:minmax(0,1fr);gap:1rem}
  .plans li{grid-template-columns:minmax(0,1fr);gap:.8rem}
@@ -63,5 +65,7 @@
  .page .demo{padding-top:0}
  .hero p br{display:none}
  .cta{padding:1rem;font-size:.95rem}
+ .sub{margin:1.2rem 0 0;display:table}
+ .plans li a{justify-self:start}
 }
-.test{background:var(--brand);color:white;text-align:center;padding:.65rem 1rem;font-size:var(--t--1)}
+.test{padding-top:calc(var(--hdr-h,5rem) + .65rem)!important;background:var(--brand);color:white;text-align:center;padding:.65rem 1rem;font-size:var(--t--1)}

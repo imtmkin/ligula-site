@@ -11,7 +11,7 @@
 
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 const TO = "info@ligula.jp";
 
@@ -34,6 +34,17 @@ function mailtoFor(line: string) {
 export default function AskLine() {
   const id = useId();
   const [line, setLine] = useState("");
+
+  /* data-ask を持つリンクを押したら、その相談内容を欄に入れておく。
+     リンク自体は #say へ飛ぶだけなので、JavaScript が無くても行き先はある。 */
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const ask = (e.target as Element | null)?.closest?.<HTMLElement>("[data-ask]")?.dataset.ask;
+      if (ask) setLine(ask);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   return (
     <div className="ask">

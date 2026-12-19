@@ -60,6 +60,15 @@ export default function Home() {
                 </a>
               ))}
             </p>
+            {/* 2026-12-19 診断ページへの入口。最初の画面から直接行けるようにする。 */}
+            <a className="dxb on-paper" href="/service/web/">
+              <img src="/img/diagnosis/suite.webp" alt="" width={1672} height={941} />
+              <span className="dxb__say">
+                <span className="dxb__h">経営の視点で、<br />ホームページを診断。</span>
+                <span className="dxb__body">改善点のPDF＋修正案3つ</span>
+                <span className="dxb__price"><b className="en">19,800円</b> 税込<span className="dxb__go" aria-hidden="true">→</span></span>
+              </span>
+            </a>
             <p className="st__hint mono" aria-hidden="true">Scroll</p>
           </div>
         </section>
