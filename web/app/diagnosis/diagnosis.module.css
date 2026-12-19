@@ -3,11 +3,12 @@
 .page a{text-underline-offset:.4em}
 .page small{display:block;font:var(--t--1)/1.7 var(--font-mono),var(--font-jp);letter-spacing:.1em;color:var(--brand);margin-bottom:1.5rem}
 .page h1,.page h2{letter-spacing:-.04em;line-height:1.4;margin-bottom:1.6rem}
-.page h1{font-size:clamp(2.1rem,3.9vw,3.6rem)}
+.page h1{font-size:max(min(2.1rem,8.5vw),min(3.7vw,3.3rem))}
 .page h2{font-size:var(--t-3)}
 .page h3{font-size:var(--t-1);margin-bottom:1.25rem}
+.page :is(p,dd,h3,li){word-break:auto-phrase}
 .page p{max-width:42em;margin-bottom:1.25rem}
-.hero,.report,.order{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.hero,.report,.order{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:min(6vw,5.5rem)}
 .hero,.order{background:var(--navy);color:var(--white)}
 .hero{background:linear-gradient(115deg,var(--navy) 56%,var(--brand) 56%);overflow:hidden}
 .hero small,.order small{color:var(--steel-light)}
@@ -36,7 +37,6 @@
 .order{align-items:start}
 .order li{padding:1rem .25rem;border-top:1px solid var(--brand);margin-left:1.5rem}
 .order p{font-size:var(--t--1);color:var(--steel-light)}
-.page :is(p,dd,h3){word-break:auto-phrase}
 .page .hero{padding-block:calc(var(--hdr-h,5rem) + clamp(1.5rem,5vh,3.5rem)) clamp(2.5rem,6vh,4.5rem)}
 .sub{display:inline-block;margin-left:1.6rem;font-size:var(--t--1)}
 .page .fallback{margin-top:1rem}

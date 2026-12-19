@@ -3,6 +3,7 @@ import Footer from "@/components/site/Footer";
 import CubeStage from "@/components/experience/CubeStage";
 import GroundWatch from "@/components/experience/GroundWatch";
 import JapaneseHeading from "@/components/typography/JapaneseHeading";
+import DiagnosisBand from "@/components/sections/DiagnosisBand";
 import AskLine from "@/components/sections/AskLine";
 import { hero, BUSINESS, business, about, works, vision, contact } from "@/content/copy/cube";
 
@@ -60,18 +61,12 @@ export default function Home() {
                 </a>
               ))}
             </p>
-            {/* 2026-12-19 診断ページへの入口。最初の画面から直接行けるようにする。 */}
-            <a className="dxb on-paper" href="/service/web/">
-              <img src="/img/diagnosis/suite.webp" alt="" width={1672} height={941} />
-              <span className="dxb__say">
-                <span className="dxb__h">経営の視点で、<br />ホームページを診断。</span>
-                <span className="dxb__body">改善点のPDF＋修正案3つ</span>
-                <span className="dxb__price"><b className="en">19,800円</b> 税込<span className="dxb__go" aria-hidden="true">→</span></span>
-              </span>
-            </a>
-            <p className="st__hint mono" aria-hidden="true">Scroll</p>
           </div>
         </section>
+
+        {/* 診断ページへのバナー。最初の画面の下端から顔を出す。
+            停留所（data-stop）にはしない。キューブの動きの数を変えないため。 */}
+        <DiagnosisBand />
 
         {/* ── 02 BUSINESS ─────────────────────────
             3つの事業。キューブの角から3面が同時に見える位置に合わせてある。

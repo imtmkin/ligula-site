@@ -1,3 +1,4 @@
+import JapaneseHeading from "@/components/typography/JapaneseHeading";
 import type { Metadata } from "next";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
@@ -64,7 +65,7 @@ export default function DiagnosisPage() {
     <section className={`${s.hero} on-navy`} data-band>
       <div>
         <small>経営の戦略パートナー　 /　 株式会社Ligula</small>
-        <h1>ホームページの先の、<br/>利益まで。</h1>
+        <JapaneseHeading as="h1" segments={["ホームページの先の、", "利益まで。"]} />
         <p className={s.lead}>私たちは、ただのWeb制作会社ではありません。<br/>経営の視点からあなたのビジネスを伸ばす、戦略パートナーです。</p>
         <p>どうすれば売上が伸びるのか。どうすれば利益が残るのか。ホームページをつくるだけで終わらず、その答えを一緒に探し、伴走します。</p>
         <p className={s.offer}>はじめの一歩に　サイト改善点のPDF＋3つの修正案</p>
@@ -75,11 +76,11 @@ export default function DiagnosisPage() {
       <Sample />
     </section>
     <section className={`${s.partner} on-paper`} data-band>
-      <h2>売上が伸び、利益が残る<br/>ところまで。</h2>
+      <JapaneseHeading as="h2" segments={["売上が伸び、", "利益が残る", "ところまで。"]} />
       <dl>{VALUES.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </section>
     <section className={`${s.report} on-paper`} data-band>
-      <div><small>01　 /　 REPORT</small><h2>まず、何から直すかを<br/>一緒に整理します。</h2>
+      <div><small>01　 /　 REPORT</small><JapaneseHeading as="h2" segments={["まず、何から直すかを", "一緒に整理します。"]} />
         <p>「スマホからの問い合わせが少ない」「自社の強みが伝わらない」。公開中のサイトを訪問者の目線で確認し、実際の画面に沿って改善策をPDFにまとめます。</p>
       </div>
       <div className={s.sheet}>
@@ -111,7 +112,7 @@ export default function DiagnosisPage() {
       <p>LP制作と全体改修は、内容を伺ってからお見積もりします。公開後の毎月の伴走も、<a href="#say" data-ask="公開後の毎月の伴走について相談したい">ご相談ください</a>。</p>
     </section>
     <section id="order" className={`${s.order} on-navy`} data-band>
-      <div><small>04　 /　 ORDER</small><h2>ホームページ診断<br/>＋ UIデザイン3案</h2>
+      <div><small>04　 /　 ORDER</small><JapaneseHeading as="h2" segments={["ホームページ診断", "＋ UIデザイン3案"]} />
         <div className={s.price}><b>{price}</b> 税込</div>
         <p>カード一括払い・自動更新なし。申込期限はありません。<br/>リニューアルの契約は不要です。</p><p><strong>5営業日以内に納品　／　納品前は全額返金</strong></p>
       </div>

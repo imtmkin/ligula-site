@@ -2089,28 +2089,9 @@ body{ background:var(--page-ground, var(--dark)); transition:background-color .6
 .st--hero .st__body--lead{ text-wrap:balance }
 .st--hero{ overflow-x:clip }
 
-/* ── トップから診断ページ（/service/web/）へのバナー。2026-12-19 ──
-   広い画面では最初の画面の右下、狭い画面では釦の下に置く。 */
-.dxb{
-  display:grid; grid-template-columns:8.5rem 1fr; width:min(100%,26rem);
-  background:var(--ground); color:var(--ink); text-decoration:none;
-  transition:translate .25s var(--ease-out);
-}
-.dxb:hover{ translate:0 -3px }
-.dxb:focus-visible{ outline:2px solid var(--white); outline-offset:3px }
-.dxb img{ width:100%; height:100%; min-height:0; object-fit:cover; object-position:62% center }
-.dxb__say{ display:grid; gap:.35rem; padding:1.1rem 1.2rem }
-.dxb__h{ font-size:var(--t-0); font-weight:500; line-height:1.5; color:var(--ink-strong) }
-.dxb__body{ font-size:var(--t--1); line-height:1.6; color:var(--ink-quiet) }
-.dxb__price{ display:flex; align-items:baseline; gap:.5em; font-size:var(--t--1); line-height:1.4 }
-.dxb__price b{ font-size:var(--t-1) }
-.dxb__go{ margin-left:auto; font-size:var(--t-1); color:var(--accent-ink) }
-@media (min-width:901px){
-  .st--hero .st__bottom{ grid-template-columns:minmax(0,1fr) auto }
-  .st--hero .st__bottom > :not(.dxb){ grid-column:1 }
-  .dxb{ grid-column:2; grid-row:1 / span 3; align-self:end }
-}
-@media (prefers-reduced-motion:reduce){
-  .dxb{ transition:none }
-  .dxb:hover{ translate:none }
-}
+/* 最初の画面は、下の診断バナーが顔を出すぶんだけ短くする。2026-12-19 */
+.st.st--hero{ min-height:calc(100svh - 10rem); padding-block-end:2rem }
+
+/* 本文を文節で折る。「ペー／ジ」「メー／ル」のような語中の改行を防ぐ。
+   :where で強さを0にし、個別の指定（.jh など）をじゃましない。2026-12-19 */
+:where(p, li, dd, figcaption){ word-break:auto-phrase }

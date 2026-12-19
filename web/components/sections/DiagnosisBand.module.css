@@ -1,0 +1,84 @@
+.wrap{ position:relative; padding-inline:var(--gutter); container-type:inline-size; pointer-events:auto }
+.banner{
+  display:grid; grid-template-columns:minmax(0,1fr) 41cqw; grid-template-rows:100%; align-items:center;
+  height:clamp(11.5rem,18.8cqw,18rem); overflow:clip; border-radius:1.75rem;
+  background:var(--ground); color:var(--ink); text-decoration:none;
+}
+.banner:focus-visible{ outline:3px solid var(--white); outline-offset:4px; border-radius:1.75rem }
+.say{ padding-inline-start:clamp(1.75rem,3.6cqw,3.5rem) }
+.h{ font-size:clamp(1.25rem,2.4cqw,2.2rem); line-height:1.4; white-space:nowrap; letter-spacing:-.02em; color:var(--ink-strong) }
+.lead{ margin-top:.5rem; font-size:clamp(.8125rem,1.35cqw,1.125rem); line-height:1.7; white-space:nowrap }
+.row{ display:flex; align-items:center; gap:1.75rem; margin-top:1.1rem }
+.price{ display:flex; align-items:baseline; line-height:1; white-space:nowrap }
+.price b{ font-size:clamp(1.9rem,3.1cqw,2.9rem); letter-spacing:-.045em; margin-right:.08em }
+.price span{ margin-left:.7em; font-size:var(--t--1) }
+.go{
+  display:inline-flex; align-items:center; gap:1.1rem; padding:.7rem 1.35rem;
+  border-radius:999px; background:var(--paper); color:var(--dark);
+  font-size:.9375rem; font-weight:500; line-height:1.3; white-space:nowrap;
+}
+.go span{ transition:translate .35s var(--ease-out) }
+.note{ margin-top:.9rem; text-align:right; font-size:.75rem; line-height:1.5; color:var(--ink) }
+
+/* 3案。真ん中を高く、左右を低く。足もとはバナーの縁で切る */
+.phones{ align-self:start; display:flex; justify-content:center; gap:1.3cqw; padding-top:1.7cqw }
+.phone{
+  width:11.4cqw; flex:none; container-type:inline-size; margin-top:1.8cqw;
+  transition:translate .6s var(--ease-out);
+}
+.phone:nth-child(2){ margin-top:0 }
+.screen{
+  position:relative; isolation:isolate; overflow:hidden; height:290cqw;
+  border:3.4cqw solid #11161f; border-radius:15cqw;
+  background:var(--bg); color:var(--fg); font-family:var(--face);
+}
+.bar{ display:flex; align-items:center; justify-content:space-between; padding:8cqw 8cqw 0; font-size:6.2cqw; line-height:1; letter-spacing:.1em }
+.bar i{ width:8cqw; height:3.6cqw; border-block:1px solid currentColor }
+.photo{ position:absolute; z-index:-1; background:url(/img/diagnosis/suite.webp) 72% center / cover }
+.copy{ position:absolute; left:8cqw; font-size:11.4cqw; line-height:1.5; letter-spacing:.03em; white-space:nowrap }
+.book{ position:absolute; left:8cqw; right:8cqw; padding:5cqw 0; text-align:center; font-size:6.6cqw; line-height:1; letter-spacing:.12em }
+
+.modern{ --bg:#151a1d; --fg:#fff; --face:var(--font-jp) }
+.modern .photo{ inset:0 }
+.modern .photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(#11171c99,#11171c11 55%) }
+.modern .copy{ top:34cqw }
+.modern .book{ top:76cqw; border:1px solid currentColor; background:#11171c66 }
+
+.soft{ --bg:#fff6e8; --fg:#6f4429; --face:"Hiragino Maru Gothic ProN",var(--font-jp) }
+.soft .photo{ inset:25cqw 8cqw auto; height:60cqw; border-radius:50cqw 50cqw 6cqw 6cqw }
+.soft .copy{ top:89cqw; left:0; right:0; text-align:center; font-size:10cqw }
+.soft .book{ top:123cqw; border-radius:99px; background:var(--fg); color:#fff }
+
+.formal{ --bg:#fff; --fg:#112b42; --face:"Hiragino Mincho ProN","Yu Mincho",serif }
+.formal .bar{ padding-block:8cqw 6cqw; background:var(--fg); color:#fff; border-bottom:1.4cqw solid #ae905b }
+.formal .copy{ top:29cqw }
+.formal .photo{ inset:66cqw 0 auto; height:38cqw }
+.formal .book{ top:109cqw; background:var(--fg); color:#fff }
+
+@media (hover:hover){
+  .banner:hover .go span{ translate:.35rem 0 }
+  .banner:hover .phone{ translate:0 -.8cqw }
+  .banner:hover .phone:nth-child(2){ translate:0 -1.2cqw; transition-delay:.05s }
+  .banner:hover .phone:nth-child(3){ transition-delay:.1s }
+}
+
+@media (max-width:900px){
+  .banner{ display:block; height:auto; border-radius:1.5rem }
+  .say{ padding:1.5rem 1.4rem 0 }
+  .h{ font-size:clamp(1.25rem,6.4cqw,2.2rem) }
+  .h span{ display:block }
+  .lead{ font-size:.9375rem }
+  .wide{ display:none }
+  .row{ justify-content:space-between; gap:.75rem; margin-top:.8rem }
+  .price b{ font-size:clamp(1.8rem,9.4cqw,3rem) }
+  .price span{ margin-left:.4em }
+  .go{ gap:.6rem; padding:.85rem 1.1rem; font-size:.9375rem }
+  .phones{ gap:3cqw; height:42cqw; padding-top:5cqw }
+  .phone{ width:29cqw; margin-top:4cqw }
+  .soft .book,.formal .book{ display:none }
+  .formal .photo{ height:60cqw }
+}
+@media (prefers-reduced-motion:reduce){
+  .phone,.go span{ transition:none }
+  .banner:hover .phone,.banner:hover .phone:nth-child(2),.banner:hover .go span{ translate:none }
+}
