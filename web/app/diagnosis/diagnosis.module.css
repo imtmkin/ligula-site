@@ -1,0 +1,67 @@
+.page{color:var(--navy);background:var(--paper);font-size:1rem}
+.page section,.page header,.page footer{padding:var(--section-y) max(6vw,(100% - 1170px)/2)}
+.page header,.page footer{display:flex;align-items:center;justify-content:space-between;padding-block:1.4rem;background:var(--dark);color:var(--white);font-size:var(--t--1)}
+.page a{text-underline-offset:.4em}
+.page small{display:block;font:var(--t--1)/1.7 var(--font-mono),var(--font-jp);letter-spacing:.1em;color:var(--brand);margin-bottom:1.5rem}
+.page h1,.page h2{letter-spacing:-.04em;line-height:1.4;margin-bottom:1.6rem}
+.page h1{font-size:clamp(2.1rem,3.9vw,3.6rem)}
+.page h2{font-size:var(--t-3)}
+.page h3{font-size:var(--t-1);margin-bottom:1.25rem}
+.page p{max-width:42em;margin-bottom:1.25rem}
+.hero,.report,.order{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.hero,.order{background:var(--navy);color:var(--white)}
+.hero{background:linear-gradient(115deg,var(--navy) 56%,var(--brand) 56%);overflow:hidden}
+.hero small,.order small{color:var(--steel-light)}
+.price{display:flex;align-items:baseline;gap:.8em;font-size:var(--t--1);flex-wrap:wrap;margin:1.8rem 0}
+.price b{font:500 var(--t-2)/1.1 var(--font-en),var(--font-jp);letter-spacing:-.035em}
+.cta{display:inline-block;background:var(--paper);color:var(--dark);padding:1rem 1.6rem;text-decoration:none;font-weight:500}
+.cta:hover{background:var(--steel-light)}
+.sample{position:relative;aspect-ratio:1;container-type:inline-size;font:500 2.25cqw/1.6 var(--font-en),var(--font-jp)}
+.paper,.phone{position:absolute;box-shadow:0 2rem 4rem #11182744;font-size:2.3cqw}
+.paper{background:white;color:var(--navy);padding:6%;inset:4% 23% 4% 6%;transform:rotate(-7deg)}
+.paper span{float:right}
+.paper b{font-size:4cqw;display:block;margin:5cqw 0 3cqw}
+.photo{background:linear-gradient(90deg,#121b2966,transparent),url(/img/diagnosis/suite.webp) center/cover;color:white;height:34cqw;padding:3cqw;font-size:1.8cqw}
+.photo i{display:block;width:max-content;border:1px solid white;margin-top:14cqw;padding:1cqw 2cqw;font-style:normal}
+.paper strong{display:block;margin:4cqw 0 2cqw;color:var(--brand)}
+.paper p{border-top:1px solid var(--steel);padding-top:2cqw}
+.phone{inset:24% 2% 3% 61%;transform:rotate(8deg);border:1.1cqw solid var(--dark);border-radius:5cqw;background:linear-gradient(#11182322,#11182377),url(/img/diagnosis/suite.webp) 70% center/cover;padding:6cqw 3cqw}
+.phone div{font-size:2cqw}
+.phone p{font-size:3.6cqw;margin:14cqw 0 5cqw}
+.phone span{display:block;background:white;color:var(--navy);padding:1.4cqw;text-align:center}
+.sheet{background:white;padding:clamp(1.3rem,4vw,4rem);border-top:.35rem solid var(--brand)}
+.sheet dl{display:grid;grid-template-columns:5em 1fr;gap:1.2em;font-size:var(--t--1)}
+.sheet dt{color:var(--brand)}
+.page .demo{padding-top:0}
+.demo>p:last-child{margin-top:2rem;font-size:var(--t--1)}
+.order{align-items:start}
+.order li{padding:1rem .25rem;border-top:1px solid var(--brand);margin-left:1.5rem}
+.order p{font-size:var(--t--1);color:var(--steel-light)}
+.page :is(p,dd,h3){word-break:auto-phrase}
+.page .hero{padding-block:clamp(2.5rem,6vh,4.5rem)}
+.page .lead{font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.75;font-weight:500}
+.page .offer{margin:1.6rem 0 0;padding-top:1.2rem;border-top:1px solid var(--steel)}
+.offer+.price{margin:.7rem 0 1.4rem}
+.partner{display:grid;grid-template-columns:1fr 1.25fr;gap:6vw}
+.page .partner{padding-bottom:0}
+.partner dl>div{padding:1.5rem 0;border-top:1px solid var(--steel)}
+.partner dt{font-size:var(--t-1);font-weight:500;margin-bottom:.5rem}
+.page .plans{padding-top:0}
+.plans ul{list-style:none;padding:0;margin:0 0 2rem}
+.plans li{display:grid;grid-template-columns:1.35fr .8fr 1.4fr 9.5rem;gap:2rem;align-items:baseline;padding:1.6rem 0;border-top:1px solid var(--steel)}
+.plans li:last-child{border-bottom:1px solid var(--steel)}
+.plans li :is(h3,p,.price){margin:0}
+.plans li p,.plans li a,.plans>p{font-size:var(--t--1)}
+@media(max-width:880px){
+ .partner{grid-template-columns:minmax(0,1fr);gap:1rem}
+ .plans li{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .lead br{display:none}
+ .hero,.report,.order{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+ .hero{background:linear-gradient(160deg,var(--navy) 65%,var(--brand) 65%)}
+ .sample{width:min(100%,460px);margin:auto}
+ .page section{padding-block:3.5rem}
+ .page .demo{padding-top:0}
+ .hero p br{display:none}
+ .cta{padding:1rem;font-size:.95rem}
+}
+.test{background:var(--brand);color:white;text-align:center;padding:.65rem 1rem;font-size:var(--t--1)}

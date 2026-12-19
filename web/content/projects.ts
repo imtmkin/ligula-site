@@ -44,6 +44,7 @@ export type Project = {
   thumbnail?: { src: string; w: number; h: number };
   /** 行き先。現物、または当時のお知らせ */
   href?: string;
+  instagram?: string;
   /** トップのキューブに乗せるか（指示書 §7.04 の目安は3〜6件） */
   featured: boolean;
   /** 公開してよいか。**許可が無いものと、今井さんが出さないと決めたものは偽。**
@@ -156,13 +157,12 @@ const ALL: readonly Project[] = [
      収穫物の売り先（ハレバの件）も書かない。試算の段階で、しかもハレバは断念している。 */
   {
     id: "hatameg",
-    title: "畑の恵みプロジェクト（はためぐ）",
+    title: "山口大学畑の恵みプロジェクト【はためぐ】",
     tags: ["共創", "農地再生"],
     status: "続いている",
     when: "2026〜",
-    summary:
-      "山口大学の学生と、使われなくなった畑を起こして農地に戻している取り組み。" +
-      "2026年11月にニンニク約300片を植えました。収穫は2027年5〜6月の見込みです。",
+    summary: "山口大学の有志で畑を管理し、農業などを中心に、畑でできることを自由に楽しみ、農業と人との関わりを確かめる活動を行っています。",
+    instagram: "hatakeno_megumi",
     /* 2026-12-08 画面写真を足した。サイトは 2026-11-16 から公開されている。 */
     thumbnail: { src: "/img/works/hatake-top.webp", w: 784, h: 499 },
     href: "https://hatake.ligula.jp/",
@@ -186,6 +186,9 @@ const ALL: readonly Project[] = [
     summary:
       "地域の企業に入り、課題の発見から実装までを担う人材を育てる共同事業の構想です。" +
       "いま準備を進めています。",
+    /* 2026-12-19 画面写真を足した。隣のはためぐと同じ 784×499。
+       元の画面が横長なので、左右を切らず、下に同じ黒を足して比率を合わせてある。 */
+    thumbnail: { src: "/img/works/hatchup-top.webp", w: 784, h: 499 },
     href: "/thoughts/",
     featured: false,
     approved: true,

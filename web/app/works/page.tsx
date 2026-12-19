@@ -54,6 +54,15 @@ function Tile({ p }: { p: Project }) {
       </p>
       <h3 className="wkc__h">{name}</h3>
       <p className="wkc__body">{p.summary}</p>
+      {p.instagram && (
+        <p className="wkc__body">
+          ご興味ある方はDMまで！<br />
+          <a href={`https://www.instagram.com/${p.instagram}/`} target="_blank" rel="noopener noreferrer"
+             style={{ position: "relative", zIndex: 1, color: "var(--accent-ink)", textDecoration: "underline" }}>
+            Instagram @{p.instagram} ↗
+          </a>
+        </p>
+      )}
     </li>
   );
 }

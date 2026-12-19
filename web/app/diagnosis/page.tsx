@@ -1,0 +1,135 @@
+import type { Metadata } from "next";
+import DesignCompare from "@/components/diagnosis/DesignCompare";
+import offer from "@/components/diagnosis/offer.json";
+import s from "./diagnosis.module.css";
+
+const price = offer.amount.toLocaleString("ja-JP") + "円";
+const title = "経営の視点で見るホームページ診断と改善3案";
+const description = `ホームページを入口に、売上を伸ばし利益を残すところまで伴走する戦略パートナー。改善点をまとめたPDFとデザイン3案を税込${price}で。LP制作は10万円〜、全体改修は50万円〜。`;
+/* /service/web/ でも同じ中身を出している（2026-12-19）。検索向けの正式な URL は向こう。 */
+const url = "https://ligula.jp/service/web/";
+const link = process.env.DIAGNOSIS_PAYMENT_LINK;
+if (link && !/^https:\/\/buy\.stripe\.com\/(?:test_)?[A-Za-z0-9_-]+$/.test(link)) {
+  throw new Error("Stripeの決済リンクを確認してください");
+}
+const test = link?.includes("/test_");
+
+export const metadata: Metadata = {
+  title, description, alternates: { canonical: url },
+  ...(test ? { robots: { index: false } } : {}),
+  openGraph: { title, description, url, type: "website", images: ["/img/diagnosis/suite.webp"] },
+};
+
+/* 金額の正本は maimai_os/ligula/pricing.md。 */
+const VALUES = [
+  ["売上を伸ばす", "誰に、何を、どう届けるか。ホームページを見た人が問い合わせや予約に進むまでの道筋を、商売の全体から見直します。"],
+  ["利益を残す", "売上だけを追いません。手間と費用のかかり方まで見て、力を入れることと、やめることを一緒に決めます。"],
+  ["伴走する", "公開してからが始まりです。追う数字をひとつ決め、毎月の結果を見ながら次の一手を打ちます。"],
+];
+
+const PLANS = [
+  { name: "ホームページ診断＋デザイン3案", price, tax: "税込", body: "いまのサイトの改善点を優先順位つきでPDFに。最初の画面の修正案を3つお届けします。", href: "#order", label: "申込内容を見る ↓" },
+  { name: "LP制作", price: "10万円〜", tax: "税別", body: "商品やサービスをひとつに絞り、問い合わせや購入につなげる1ページを制作します。", href: "mailto:info@ligula.jp?subject=LP制作について", label: "LP制作を相談する ↗" },
+  { name: "ホームページ全体改修", price: "50万円〜", tax: "税別", body: "構成、文章、デザインから見直し、事業の伸ばし方に合わせてサイト全体をつくり直します。", href: "mailto:info@ligula.jp?subject=ホームページ全体改修について", label: "全体改修を相談する ↗" },
+];
+
+const applyHref = "mailto:info@ligula.jp?subject=" + encodeURIComponent("ホームページ診断の申し込み") +
+  "&body=" + encodeURIComponent("お名前：\n診断する公開サイトのURL：\n気になっていること（任意）：\n");
+
+function Sample() {
+  return <div className={s.sample} aria-hidden="true">
+    <div className={s.paper}>
+      <div>Ligula　 /　 SITE REVIEW <span>01　—　03</span></div>
+      <b>予約ボタンの見つけやすさ</b>
+      <div className={s.photo}>SHONAN STAY <i>宿泊予約　→</i></div>
+      <strong>01　優先度　高</strong>
+      <p>予約への入口を、ページの最初に。</p>
+    </div>
+    <div className={s.phone}>
+      <div>SHONAN STAY　　☰</div>
+      <p>海と、<br/>暮らすように。</p>
+      <span>宿泊予約　→</span>
+    </div>
+  </div>;
+}
+
+export default function DiagnosisPage() {
+  return <main className={s.page}>
+    {test && <div className={s.test}>テスト決済専用　／　実際の請求・診断の受付は行いません。</div>}
+    <header><a href="/"><img src="/logo-light.png" width="110" alt="Ligula" /></a>
+      <a href="#sample">提案例を見る ↓</a></header>
+    <section className={s.hero}>
+      <div>
+        <small>経営の戦略パートナー　 /　 株式会社Ligula</small>
+        <h1>ホームページの先の、<br/>利益まで。</h1>
+        <p className={s.lead}>私たちは、ただのWeb制作会社ではありません。<br/>経営の視点からあなたのビジネスを伸ばす、戦略パートナーです。</p>
+        <p>どうすれば売上が伸びるのか。どうすれば利益が残るのか。ホームページをつくるだけで終わらず、その答えを一緒に探し、伴走します。</p>
+        <p className={s.offer}>はじめの一歩に　サイト改善点のPDF＋3つの修正案</p>
+        <div className={s.price}><b>{price}</b> 税込　／　1サイト・1回限り</div>
+        <a className={s.cta} href="#order">診断の申込内容を確認する　↓</a>
+      </div>
+      <Sample />
+    </section>
+    <section className={s.partner}>
+      <h2>売上が伸び、利益が残る<br/>ところまで。</h2>
+      <dl>{VALUES.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+    <section className={s.report}>
+      <div><small>01　 /　 REPORT</small><h2>まず、何から直すかを<br/>一緒に整理します。</h2>
+        <p>「スマホからの問い合わせが少ない」「自社の強みが伝わらない」。公開中のサイトを訪問者の目線で確認し、実際の画面に沿って改善策をPDFにまとめます。</p>
+      </div>
+      <div className={s.sheet}>
+        <small>診断PDFの記載例　／　架空の宿泊施設</small>
+        <h3>予約ページまでの道のり</h3>
+        <dl>
+          <dt>現状</dt><dd>スマホではページの一番下まで進まないと予約ボタンが見つかりません。</dd>
+          <dt>改善案</dt><dd>客室の写真のすぐ下に「空室を確認する」ボタンを置き、予約画面へ直接つなぎます。</dd>
+          <dt>優先順位</dt><dd>まずトップページに入口を追加し、次に客室ごとの案内を整えます。</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="sample" className={s.demo}>
+      <small>02　 /　 DESIGN STUDY</small>
+      <h2>同じ宿、3つの表情。</h2>
+      <p>ファーストビューとは、ページを開いたとき最初に見える範囲です。架空の宿を例に、同じ写真と言葉が色や書体でどう変わるか、3案を切り替えてご覧ください。</p>
+      <DesignCompare />
+      <p>お届けするのは、お申し込みのサイトに合わせた静止画のデザイン案です。画面上の切り替えは比較用の見本です。</p>
+    </section>
+    <section id="price" className={s.plans}>
+      <small>03　 /　 PRICE</small>
+      <h2>料金</h2>
+      <ul>{PLANS.map(p => <li key={p.name}>
+        <h3>{p.name}</h3>
+        <div className={s.price}><b>{p.price}</b> {p.tax}</div>
+        <p>{p.body}</p>
+        <a href={p.href}>{p.label}</a>
+      </li>)}</ul>
+      <p>LP制作と全体改修は、内容を伺ってからお見積もりします。公開後の毎月の伴走も、<a href="mailto:info@ligula.jp?subject=ホームページの運営について">ご相談ください</a>。</p>
+    </section>
+    <section id="order" className={s.order}>
+      <div><small>04　 /　 ORDER</small><h2>ホームページ診断<br/>＋ UIデザイン3案</h2>
+        <div className={s.price}><b>{price}</b> 税込</div>
+        <p>カード一括払い・自動更新なし。申込期限はありません。<br/>リニューアルの契約は不要です。</p><p><strong>5営業日以内に納品　／　納品前は全額返金</strong></p>
+      </div>
+      <div>
+        <h3>お申し込みからお届けまで</h3>
+        <ol>
+          {link ? <>
+            <li>お名前・メールアドレス・診断対象の公開URLをStripeの決済画面で入力します。</li>
+            <li>内容と金額を確認し、カードで一括払い。決済完了と同時にお申し込みを受け付けます。</li>
+          </> : <>
+            <li>お名前と診断対象の公開URLを、メールでお送りください。</li>
+            <li>内容を確認し、カード決済（Stripe）のご案内を返信します。決済完了をもって正式なお申し込みとなります。</li>
+          </>}
+          <li>{offer.delivery}</li>
+        </ol>
+        <p>{offer.scope}</p>
+        <p>{offer.refund}</p>
+        <p><a href="/diagnosis/legal/">特定商取引法に基づく表記</a>と<a href="/privacy-policy/">個人情報の取り扱い</a>をご確認ください。</p>
+        {link ? <a className={s.cta} href={link} target="_blank" rel="noopener noreferrer">{test && "テスト用 ｜ "}{price}の決済画面へ ↗</a> :
+          <a className={s.cta} href={applyHref}>メールで申し込む ↗</a>}
+      </div>
+    </section>
+    <footer><a href="/">株式会社Ligula</a><a href="#sample">提案例に戻る ↑</a></footer>
+  </main>;
+}

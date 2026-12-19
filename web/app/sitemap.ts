@@ -19,6 +19,8 @@ const APP = join(process.cwd(), "app");
 
 /* デプロイから外しているページは載せない(deploy/push-to-xserver.sh の --exclude)。 */
 const EXCLUDE = new Set(["studio"]);
+/* /service/web/ と同じ中身なので、正式な URL のほうだけ載せる。 */
+const DUPLICATE = new Set(["/diagnosis"]);
 
 function routes(dir: string, base = ""): string[] {
   const found: string[] = [];
@@ -38,6 +40,6 @@ function routes(dir: string, base = ""): string[] {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   /* trailingSlash: true なので、実際に配信される URL の形に合わせる */
-  const paths = ["", ...routes(APP)].map((p) => `https://ligula.jp${p}/`);
+  const paths = ["", ...routes(APP).filter((p) => !DUPLICATE.has(p))].map((p) => `https://ligula.jp${p}/`);
   return paths.sort().map((url) => ({ url }));
 }
