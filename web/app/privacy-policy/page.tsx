@@ -3,6 +3,7 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Contact from "@/components/sections/Contact";
 import SiteCube from "@/components/experience/SiteCube";
+import { GA_ID } from "@/lib/google";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
@@ -152,6 +153,7 @@ export default function PrivacyPage() {
               <li key={a.h}><a href={`#jo-${i + 1}`}>{a.h}</a></li>
             ))}
             <li><a href="#jo-toiawase">第10条（お問い合わせ窓口）</a></li>
+            {GA_ID && <li><a href="#jo-kaiseki">第11条（アクセス解析ツールの利用）</a></li>}
           </ol>
         </nav>
         <div className="pg__body">
@@ -181,6 +183,21 @@ export default function PrivacyPage() {
                 <br /><a href="mailto:info@ligula.jp" className="en">info@ligula.jp</a>
               </p>
             </section>
+
+            {/* 計測タグを入れたときだけ出す。第10条までの番号を変えないよう末尾に置く */}
+            {GA_ID && (
+              <section id="jo-kaiseki">
+                <h3>第11条（アクセス解析ツールの利用）</h3>
+                <p>当社は、本ウェブサイトの利用状況を把握し改善するため、Google LLC が提供する「Google アナリティクス」を利用しています。Google アナリティクスは、Cookie などを用いて、閲覧したページ、閲覧の日時、利用環境などの情報を収集し、Google LLC に送信します。当社は、この情報を特定の個人を識別する目的では利用しません。</p>
+                <p>
+                  情報の取り扱いは
+                  <a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>
+                  をご覧ください。収集を望まない場合は、ブラウザの設定で Cookie を無効にするか、
+                  <a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Google アナリティクス オプトアウト アドオン</a>
+                  を利用することで停止できます。
+                </p>
+              </section>
+            )}
 
             <p className="pg__sign">以上</p>
           </div>
