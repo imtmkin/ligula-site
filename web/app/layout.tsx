@@ -29,6 +29,13 @@ export const metadata: Metadata = {
   },
   description:
     "株式会社Ligulaは、地域に根ざした事業者とともに、Webサイトや業務システムの開発、日々の業務支援、イベント受付代行、新規事業開発に取り組んでいます。",
+  /* SNS に貼ったときの画像。題名と説明は各ページのものが自動で入る。
+     画像を差し替えるときはファイル名を変える（X などは同じ URL の画像を覚えている）。 */
+  openGraph: {
+    type: "website", siteName: "株式会社Ligula", locale: "ja_JP",
+    images: [{ url: "/img/og/ligula-home.jpg", width: 1200, height: 630, alt: "株式会社Ligula　組み合わせは、無限だ。" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

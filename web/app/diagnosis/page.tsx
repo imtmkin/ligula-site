@@ -12,16 +12,18 @@ const title = "経営の視点で見るホームページ診断と改善3案";
 const description = `ホームページを入口に、売上を伸ばし利益を残すところまで伴走する戦略パートナー。改善点をまとめたPDFとデザイン3案を税込${price}で。LP制作は10万円〜、全体改修は50万円〜。`;
 /* /service/web/ でも同じ中身を出している（2026-12-19）。検索向けの正式な URL は向こう。 */
 const url = "https://ligula.jp/service/web/";
-const link = process.env.DIAGNOSIS_PAYMENT_LINK;
-if (link && !/^https:\/\/buy\.stripe\.com\/(?:test_)?[A-Za-z0-9_-]+$/.test(link)) {
+/* 本番の決済リンク（2026-12-19発行）。公開用の URL で秘密ではない。環境変数はテスト用リンクに差し替えるときだけ使う。 */
+const link = process.env.DIAGNOSIS_PAYMENT_LINK || "https://buy.stripe.com/8x2fZg1L9bjP7Np7573ks0a";
+if (!/^https:\/\/buy\.stripe\.com\/(?:test_)?[A-Za-z0-9_-]+$/.test(link)) {
   throw new Error("Stripeの決済リンクを確認してください");
 }
-const test = link?.includes("/test_");
+const test = link.includes("/test_");
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: url },
   ...(test ? { robots: { index: false } } : {}),
-  openGraph: { title, description, url, type: "website", images: ["/img/diagnosis/suite.webp"] },
+  openGraph: { title, description, url, type: "website", siteName: "株式会社Ligula", locale: "ja_JP",
+    images: [{ url: "/img/og/ligula-diag.jpg", width: 1200, height: 630, alt: "そのホームページ、利益を生んでいますか。ホームページ診断 税込19,800円" }] },
 };
 
 /* 金額の正本は maimai_os/ligula/pricing.md。 */

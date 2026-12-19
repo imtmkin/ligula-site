@@ -57,6 +57,8 @@ export default function LawPage() {
         <h1 id="law-h" className="sec__h">特定商取引法に基づく表記</h1>
         <p className="sec__lead">
           月額のサービスをお申し込みいただく際の、販売条件・支払い方法・提供時期の表示です。
+          <br />
+          ホームページ診断（19,800円）のお申し込みには、返金条件も含めて<a href="/diagnosis/legal/" style={{ textDecoration: "underline" }}>ホームページ診断の表記</a>が適用されます。
         </p>
       </section>
 
