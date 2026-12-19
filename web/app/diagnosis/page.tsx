@@ -38,7 +38,14 @@ const PLANS = [
 ];
 
 const applyHref = "mailto:info@ligula.jp?subject=" + encodeURIComponent("ホームページ診断の申し込み") +
-  "&body=" + encodeURIComponent("お名前：\n診断する公開サイトのURL：\n気になっていること（任意）：\n");
+  "&body=" + encodeURIComponent([
+    "お名前：",
+    "診断する公開サイトのURL：",
+    "お支払い方法（カード一括払い／請求書払いを相談）：",
+    "請求書の宛名（請求書払いを相談する場合）：",
+    "気になっていること（任意）：",
+    "",
+  ].join("\n"));
 
 function Sample() {
   return <div className={s.sample} aria-hidden="true">
@@ -114,7 +121,7 @@ export default function DiagnosisPage() {
     <section id="order" className={`${s.order} on-navy`} data-band>
       <div><small>04　 /　 ORDER</small><JapaneseHeading as="h2" segments={["ホームページ診断", "＋ UIデザイン3案"]} />
         <div className={s.price}><b>{price}</b> 税込</div>
-        <p>カード一括払い・自動更新なし。申込期限はありません。<br/>リニューアルの契約は不要です。</p><p><strong>5営業日以内に納品　／　納品前は全額返金</strong></p>
+        <p>カード一括払い・自動更新なし。請求書払いもご相談ください。<br/>申込期限はありません。リニューアルの契約は不要です。</p><p><strong>5営業日以内に納品　／　納品前は全額返金</strong></p>
       </div>
       <div>
         <h3>お申し込みからお届けまで</h3>
@@ -123,17 +130,18 @@ export default function DiagnosisPage() {
             <li>お名前・メールアドレス・診断対象の公開URLをStripeの決済画面で入力します。</li>
             <li>内容と金額を確認し、カードで一括払い。決済完了と同時にお申し込みを受け付けます。</li>
           </> : <>
-            <li>お名前と診断対象の公開URLを、メールでお送りください。</li>
-            <li>内容を確認し、カード決済（Stripe）のご案内を返信します。決済完了をもって正式なお申し込みとなります。</li>
+            <li>お名前、診断対象の公開URL、ご希望のお支払い方法を、メールでお送りください。</li>
+            <li>内容を確認し、カード決済（Stripe）のご案内を返信します。決済完了をもって正式なお申し込みとなります。請求書払いをご希望の場合は、お支払い期日とお届け日をご相談のうえ決めます。</li>
           </>}
           <li>{offer.delivery}</li>
         </ol>
         <p>{offer.scope}</p>
         <p>{offer.refund}</p>
         <p><a href="/diagnosis/legal/">特定商取引法に基づく表記</a>と<a href="/privacy-policy/">個人情報の取り扱い</a>をご確認ください。</p>
-        {link ? <a className={s.cta} href={link} target="_blank" rel="noopener noreferrer">{test && "テスト用 ｜ "}{price}の決済画面へ ↗</a> :
+        {link ? <><a className={s.cta} href={link} target="_blank" rel="noopener noreferrer">{test && "テスト用 ｜ "}{price}の決済画面へ ↗</a>
+          <p className={s.fallback}>請求書払いをご希望の場合は、<a href={applyHref}>メールでご相談ください</a>。</p></> :
           <><a className={s.cta} href={applyHref}>メールで申し込む ↗</a>
-          <p className={s.fallback}>メールソフトが開かない場合は、お名前と公開URLを info@ligula.jp へお送りください。</p></>}
+          <p className={s.fallback}>メールソフトが開かない場合は、お名前、公開URL、ご希望のお支払い方法を info@ligula.jp へお送りください。</p></>}
       </div>
     </section>
   </main>
