@@ -42,6 +42,8 @@ export type Project = {
   summary: string;
   /** 画面。終えたものに無いこともある */
   thumbnail?: { src: string; w: number; h: number };
+  /** トップのキューブの1面に載せる正方形の画面。見せる1件だけが持つ */
+  face?: string;
   /** 行き先。現物、または当時のお知らせ */
   href?: string;
   instagram?: string;
@@ -79,6 +81,7 @@ const ALL: readonly Project[] = [
     summary:
       "Ligueeの活動として、月に一度、自分のやりたいことや将来を語り合う集まり。2026年8月に、申し込みから当日の受付までをまとめた専用のツールを公開しました。",
     thumbnail: { src: "/img/works/yume-top.webp", w: 784, h: 499 },
+    face: "/img/works/face/yume.webp",
     href: "https://yume.liguee.net/",
     featured: true,
     approved: true,
@@ -92,6 +95,7 @@ const ALL: readonly Project[] = [
     summary:
       "イベント当日に来場者の声を集めて、会場のモニターに出す仕組み。スマートフォンから参加でき、集まった声や投票結果を次の企画に活かせます。",
     thumbnail: { src: "/img/works/board-monitor.webp", w: 1400, h: 787 },
+    face: "/img/works/face/board.webp",
     href: "/service/tarareba-board/",
     featured: true,
     approved: true,
@@ -108,6 +112,7 @@ const ALL: readonly Project[] = [
     summary:
       "「一歩踏み出したい人のためのブースター」を掲げたアパレル。糸の鳥がトレードマークです。受注生産の公式ショップと、月に一度の「夢を語る会」を運営しています。",
     thumbnail: { src: "/img/works/liguee-top.webp", w: 784, h: 499 },
+    face: "/img/works/face/liguee.webp",
     href: "https://liguee.net/",
     featured: true,
     approved: true,
@@ -139,6 +144,7 @@ const ALL: readonly Project[] = [
       "株式会社Ligula の音楽事業。まだ知られていない楽曲を紹介する発掘メディア「mion.」の開発と、" +
       "楽曲の提供・BGM・イベントの音まわりの受注。",
     thumbnail: { src: "/img/works/music-top.webp", w: 784, h: 499 },
+    face: "/img/works/face/music.webp",
     href: "https://music.ligula.jp/",
     featured: false,
     approved: true,
@@ -165,6 +171,7 @@ const ALL: readonly Project[] = [
     instagram: "hatakeno_megumi",
     /* 2026-12-08 画面写真を足した。サイトは 2026-11-16 から公開されている。 */
     thumbnail: { src: "/img/works/hatake-top.webp", w: 784, h: 499 },
+    face: "/img/works/face/hatake.webp",
     href: "https://hatake.ligula.jp/",
     featured: false,
     approved: true,
@@ -189,6 +196,7 @@ const ALL: readonly Project[] = [
     /* 2026-12-19 画面写真を足した。隣のはためぐと同じ 784×499。
        元の画面が横長なので、左右を切らず、下に同じ黒を足して比率を合わせてある。 */
     thumbnail: { src: "/img/works/hatchup-top.webp", w: 784, h: 499 },
+    face: "/img/works/face/hatchup.webp",
     href: "/thoughts/",
     featured: false,
     approved: true,
@@ -235,3 +243,13 @@ export const FEATURED: readonly Project[] = PROJECTS.filter((p) => p.featured);
 
 /** 実績ページの錨。キューブのピースを押すと、この名前の位置まで降りる。 */
 export const anchorOf = (p: Project) => `w-${p.id}`;
+
+/** トップのキューブの6面。**この順が面の番号になる**（lib/photoFaces.ts の SIDES）。
+    最初の1件が正面、次の2件が最初から横と上に見える。面は6つなので6件まで。 */
+export const FACES = ["board", "hatameg", "yume", "liguee", "music", "hatchup"].flatMap((id) => {
+  const p = PROJECTS.find((x) => x.id === id);
+  return p?.face ? [{ ...p, face: p.face }] : [];
+});
+
+/** どの1件を正面にするかの合図。名前のボタンとキューブが、互いにこれで知らせ合う。 */
+export const FACE_EVENT = "works-face";

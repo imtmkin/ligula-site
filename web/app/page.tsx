@@ -4,6 +4,7 @@ import CubeStage from "@/components/experience/CubeStage";
 import GroundWatch from "@/components/experience/GroundWatch";
 import JapaneseHeading from "@/components/typography/JapaneseHeading";
 import DiagnosisBand from "@/components/sections/DiagnosisBand";
+import WorksPicker from "@/components/sections/WorksPicker";
 import AskLine from "@/components/sections/AskLine";
 import { hero, BUSINESS, business, about, works, vision, contact } from "@/content/copy/cube";
 
@@ -111,8 +112,8 @@ export default function Home() {
         <Face s={about} side="right" />
 
         {/* ── 04 WORKS ────────────────────────────
-            代表的なものだけ。キューブに乗る枚数は content/projects.ts が決める。 */}
-        <Face s={works} side="left" />
+            キューブの6面に、1件ずつ実物の画面が乗る。並びは content/projects.ts の FACES。 */}
+        <Face s={works} side="left"><WorksPicker /></Face>
 
         {/* ── 05 VISION ───────────────────────────
             **将来構想を現在の事業一覧に混ぜない。**ここは入口だけ。 */}
@@ -148,7 +149,9 @@ export default function Home() {
 /* 文字の置き場所。キューブが右に寄る面では文字は左、という組み合わせ。
    キューブの寄り方は CubeStage の STOPS が持っている。
    ここを変えるときは、あちらの offX も一緒に変える。 */
-function Face({ s, side }: { s: typeof about; side: "left" | "right" }) {
+function Face({ s, side, children }: {
+  s: typeof about; side: "left" | "right"; children?: React.ReactNode;
+}) {
   return (
     <section
       id={s.id}
@@ -165,6 +168,7 @@ function Face({ s, side }: { s: typeof about; side: "left" | "right" }) {
         />
         <p className="st__body">{s.body}</p>
         {s.note ? <p className="st__note">{s.note}</p> : null}
+        {children}
         {s.ctas?.length ? (
           <p className="st__act">
             {s.ctas.map((c) => (

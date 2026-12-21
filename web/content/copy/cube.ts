@@ -136,7 +136,7 @@ export const works: Section = {
   label: "WORKS",
   headline: ["共創プロジェクト"],
   body: "地域の人と進める共同事業、イベントの現場で使うツール、Ligulaから生まれた活動を紹介します。",
-  note: "キューブの9つの絵から、現在のプロジェクトと過去の事業をご覧いただけます。",
+  note: "名前を押すと、キューブが回ります。",
   ctas: [{ label: "現在のプロジェクト", href: "/works/" }, { label: "これまでの事業", href: "/past-projects/" }],
   ground: "dark",
 };

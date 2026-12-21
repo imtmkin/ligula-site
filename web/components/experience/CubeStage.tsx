@@ -29,10 +29,12 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import {
-  buildModularCube, applyPartial, commit, outwardSlot, uprightTurns,
-  type Move, type CubeScene, type Piece,
+  buildModularCube, applyPartial, commit,
+  type Move, type CubeScene,
 } from "@/lib/modularCube";
-import { PROJECTS, anchorOf } from "@/content/projects";
+import { buildPhotoFaces, faceAt, facePose } from "@/lib/photoFaces";
+import { applyBurst, burstScale, BURST, TURN_END } from "@/lib/burst";
+import { FACES, FACE_EVENT, anchorOf } from "@/content/projects";
 
 /* 停留所ごとの手。全部ちがう層にする。同じ層を続けて回すと
    「さっきと同じ動き」に見えて、パズルが動いている感じが出ない。 */
@@ -65,6 +67,9 @@ type Stop = {
   /** 見える幅に対する横のずれ。+ が右 */
   offX: number;
   scale: number;
+  /** 900px 未満での縦の位置。画面の上からの割合。書いた節だけ、キューブが
+      文字の後ろではなく上に立つ。その節にいる間は上に留まり、文字はその手前を通る */
+  narrowY?: number;
 };
 
 const STOPS: Stop[] = [
@@ -87,11 +92,12 @@ const STOPS: Stop[] = [
      83px＝見える幅の 0.058 ぶん左へ送った。 */
   { quat: facing(0, 0), offX: -0.22, scale: 0.76 },
 
-  /* 04 WORKS — 実績の面。+Y にプロジェクトの画像が乗る。文字は左 */
-  { quat: facing(0, 1), offX: 0.2, scale: 0.9 },
+  /* 04 WORKS — 6面に1件ずつ、実物の画面が乗る。文字は左。
+     向きは選んでいる面で変わる（facePose）。ここの quat は最初の1件のもの。 */
+  { quat: facePose(0), offX: 0.24, scale: 0.92, narrowY: 0.3 },
 
   /* 05 VISION — 文字は右、キューブは左。ABOUT と同じ置き方にそろえる。 */
-  { quat: facing(0, -1), offX: -0.22, scale: 0.76 },
+  { quat: facing(0, -1), offX: -0.22, scale: 0.76, narrowY: 0.3 },
 
   /* 06 CONTACT — **最後に角から見せて閉じる。**
      前は真ん中で 0.62 に引いていた。文字が左半分にあるので、
@@ -114,81 +120,7 @@ const STOPS: Stop[] = [
 /* WORKS の停留所。STOPS の並びと同じ番号。ここを動かすと札を貼る場所も動く。 */
 const WORKS_AT = 3;
 
-/* 立体の面にだけ貼る正方形の線画。一覧の画面写真とは分けておく。 */
-function illustration(art: string) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 160 160">
-    <rect width="160" height="160" fill="#F4F3EF"/>
-    <g fill="none" stroke="#202735" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-      ${art}
-    </g>
-  </svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-
-const ART: Record<string, string> = {
-  // スマートフォンから会場のスクリーンへ届く声
-  board: illustration(`
-    <path d="M38 30H137V103H38ZM85 104V121M65 122H107M39 89H136"/>
-    <path fill="#606F8C" stroke="none" d="M61 44H119V69H91L77 81V69H61Z"/>
-    <path stroke="#F4F3EF" d="M74 56H75M89 56H90M104 56H105"/>
-    <rect x="19" y="64" width="37" height="68" rx="5" fill="#F4F3EF"/>
-    <path d="M20 117H55M34 124H41"/>
-    <path stroke="#606F8C" d="M29 83H45M29 94H39"/>`),
-  // ふたりの対話と、吹き出しの中の星
-  yume: illustration(`
-    <path d="M35 25H125V75H106L117 89L86 75H74L43 89L54 75H35Z"/>
-    <path fill="#606F8C" stroke="none" d="M80 31Q83 48 100 50Q83 53 80 69Q77 53 60 50Q77 48 80 31"/>
-    <circle cx="40" cy="105" r="10"/><circle cx="120" cy="105" r="10"/>
-    <path d="M20 134Q24 111 52 122L66 132H94L108 122Q136 111 140 134M71 111H89L85 122H75Z"/>`),
-  // 糸の鳥を胸にあしらったシャツと、裾から伸びる糸
-  liguee: illustration(`
-    <path d="M62 28L40 35L17 66L39 80L48 68V125H112V68L121 80L143 66L120 35L98 28Q80 41 62 28Z"/>
-    <path d="M60 30Q80 67 100 30M48 115H112M23 59L43 72M117 72L137 59"/>
-    <path stroke="#606F8C" d="M62 66Q82 69 84 85Q86 66 102 63Q92 71 92 82Q91 95 78 90Q66 86 62 66ZM79 91C52 115 150 101 130 128Q123 137 93 136"/>`),
-  music: illustration(`
-    <circle cx="73" cy="82" r="51"/><path d="M36 78Q39 54 62 47M42 88Q46 104 59 110"/>
-    <circle cx="73" cy="82" r="15" fill="#606F8C"/><circle cx="73" cy="82" r="3" fill="#F4F3EF"/>
-    <path d="M129 33V94L110 109" stroke-width="7"/><rect x="119" y="24" width="20" height="20" fill="#F4F3EF"/>`),
-  hatameg: illustration(`
-    <path d="M80 91V59M80 77Q39 78 33 38Q79 37 80 77Z"/>
-    <path fill="#606F8C" d="M80 60Q81 22 126 24Q121 59 80 60Z"/>
-    <path d="M21 98Q80 79 139 98M32 125L62 94M80 134V105M128 125L98 94"/>`),
-  hatchup: illustration(`
-    <path d="M19 101H50V75H80V50H111V24H140M20 132H140"/>
-    <circle cx="41" cy="45" r="10"/><path d="M21 78Q21 62 41 62H52L65 48"/>
-    <path stroke="#606F8C" stroke-width="6" d="M77 115L129 63M100 63H129V92"/>`),
-  ad2020: illustration(`
-    <path d="M21 36H139V108H21ZM55 109V132M105 109V132M40 132H120M21 96H139"/>
-    <path fill="#606F8C" d="M50 60H67L96 47V85L67 73H50Z"/>
-    <path d="M59 74L63 85H72L68 74M108 66H119M106 54L115 48M106 78L115 84"/>`),
-  spalie: illustration(`
-    <path d="M80 67V54C102 39 84 17 69 30Q64 34 64 41M80 67L24 100Q15 110 30 110H130Q145 110 136 100Z"/>
-    <path fill="#F4F3EF" d="M54 89H106V134H54Z"/>
-    <path stroke="#606F8C" d="M69 122Q67 102 94 100Q91 124 69 122L84 110"/>`),
-  radio: illustration(`
-    <rect x="61" y="23" width="38" height="69" rx="19" fill="#606F8C"/>
-    <path d="M47 65V74A33 33 0 0 0 113 74V65M80 108V135M57 135H103M31 50Q19 66 31 82M129 50Q141 66 129 82"/>
-    <path stroke="#F4F3EF" d="M62 46H73M62 59H73M87 46H98M87 59H98"/>`),
-};
-
-const SHOTS = [
-  ...["board", "yume", "liguee", "music", "hatameg", "hatchup"].flatMap(id => {
-    const project = PROJECTS.find(p => p.id === id);
-    return project ? [{ src: ART[id], name: project.title, href: `/works/#${anchorOf(project)}` }] : [];
-  }),
-  { src: ART.ad2020, name: "Ligula広告 20_20", href: "/past-projects/#ad2020" },
-  { src: ART.spalie, name: "Spalie", href: "/past-projects/#spalie" },
-  { src: ART.radio, name: "LiguRadio", href: "/past-projects/#radio" },
-];
-
-/* 上の面の席順。四隅 → 真ん中 → 辺。 */
-function seatRank(p: Piece): number {
-  const x = Math.abs(Math.round(p.c.x));
-  const z = Math.abs(Math.round(p.c.z));
-  if (x === 1 && z === 1) return 0;   /* 四隅 */
-  if (x === 0 && z === 0) return 1;   /* 真ん中 */
-  return 2;                            /* 辺 */
-}
+const FADE_MS = 420;
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -196,6 +128,8 @@ const ease = (t: number) => t * t * (3 - 2 * t);
 /** 節のうち、キューブを止めておく割合。残りで次の停留所まで動かす。
     0 にすると節いっぱいで回り、真ん中で層が 45°ねじれる（＝崩れて見える）。 */
 const HOLD = 0.5;
+/** WORKS の支度を、どれだけ手前で終えるか（画面の高さに対する割合） */
+const LEAD = 0.42;
 
 /* 地の色はここでは触らない。GroundWatch が持っている。
    WebGL が無い端末やタブが裏にあるときも色が変わるようにするため。 */
@@ -219,12 +153,21 @@ export default function CubeStage() {
 
     /* ── 停留所の位置を測る ───────────────────────── */
     let anchors: number[] = [];
+    let tops: number[] = [];            /* 節の本当の先頭。文字との位置合わせに使う */
     const measure = () => {
       const els = Array.from(document.querySelectorAll<HTMLElement>("[data-stop]"));
       /* offsetTop は offsetParent からの距離。`.cubepage` が position:relative
          なので、そこからの距離になる。scrollY と比べるために文書の先頭からに直す。 */
-      anchors = els.map((el) => el.getBoundingClientRect().top + scrollY);
-      if (!anchors.length) anchors = [0];
+      tops = els.map((el) => el.getBoundingClientRect().top + scrollY);
+      if (!tops.length) tops = [0];
+      /* **WORKS だけは、文字が届く前にキューブの支度を終える。**
+         節の先頭に着いてから変えると、上がってきた見出しがキューブに
+         重なったあとで動き出し、順番が逆に見える。 */
+      anchors = [...tops];
+      if (tops.length > WORKS_AT) {
+        const before = tops[WORKS_AT] - tops[WORKS_AT - 1];
+        anchors[WORKS_AT] -= Math.min(innerHeight * LEAD, before * 0.5);
+      }
     };
 
     /* ── 寄り方 ──────────────────────────────
@@ -291,227 +234,95 @@ export default function CubeStage() {
       return want < lo ? lo : want > hi ? hi : want;
     };
 
-    /* ── 札（実績の画像）を貼る ─────────────────────
-       **PROJECTS の面にいる間だけ貼る。**
-       一度貼ったら貼りっぱなしにしていたので、下まで読んで戻ってくると
-       ほかの面にも実績の画像が付いたままになっていた（今井さんの指摘）。
+    /* ── 実物の画面を6面に貼る ─────────────────────
+       **WORKS にいる間だけ見せる。**手前の節（ABOUT）では上の面が少し見えるので、
+       そこで出すと考え方を読んでいる横から画像が覗く。
+       貼る相手は「WORKS に着いたときの並び」で決まる。並びは何度行き来しても
+       同じなので、最初に着いたときに一度だけ作る。 */
+    let photos: ReturnType<typeof buildPhotoFaces> | null = null;
+    let shown = 0;                      /* 0 = 出ていない、1 = 出きった */
 
-       層が1つ回るたびに、上にいるピースの顔ぶれが変わる。
-       そのたびに貼り直す。読み込んだ画像は取っておくので、
-       2回目からは待ち時間が無い。 */
+    /* 画像は1節前から取りに行く。着いてから読み始めると遅れて現れる。 */
     const loader = new THREE.TextureLoader();
-    const cache = new Map<string, THREE.Texture>();
-
-    /* 札は**じわっと出す**。差し替えた瞬間に画像が現れると、
-       スクロールの途中でパッと絵が切り替わって見える（今井さんの指摘）。
-       地の色から画像へ混ぜていく。混ざり具合が `k`、行き先が `want`。 */
-    const FADE_MS = 420;
-    const WHITE = new THREE.Color(0xffffff);
-    const tmpC = new THREE.Color();
-
-    type Stuck = {
-      mesh: THREE.Mesh;
-      m: THREE.MeshPhysicalMaterial;
-      piece: Piece;
-      slot: number;
-      src: string;
-      tex: THREE.Texture | null;        /* まだ届いていなければ null */
-      want: 0 | 1;
-      k: number;
-      base: { color: number; rough: number; metal: number };
-    };
-    let stuck: Stuck[] = [];
-    let stuckAt = -1;                   /* そのとき何手ぶん回っていたか */
-
-    const paint = (r: Stuck) => {
-      const m = r.m;
-      if (!r.tex) return;               /* 画像が無いうちは地のまま */
-      if (r.k <= 0) {
-        m.map = null;
-        m.color.setHex(r.base.color);
-        m.roughness = r.base.rough;
-        m.metalness = r.base.metal;
-        m.needsUpdate = true;
-        return;
-      }
-      if (m.map !== r.tex) { m.map = r.tex; m.needsUpdate = true; }
-      tmpC.setHex(r.base.color).lerp(WHITE, r.k);
-      m.color.copy(tmpC);
-      m.roughness = r.base.rough + (0.5 - r.base.rough) * r.k;
-      m.metalness = r.base.metal * (1 - r.k);
-    };
-
-    /* 毎フレーム、混ざり具合を行き先へ寄せる。
-       消え切ったものは材質を元に戻して捨てる。 */
-    /* 札を立て直す。**毎フレーム測る。**
-       貼った時点の向きを覚えておくと、そのあと層が回ったぶんだけずれる。
-       ピースは commit のたびに向きが入れ替わるので、覚えた値はすぐ古くなる。
-       直角単位に丸めるので、回っている間も札がくるくる回ることはない。 */
-    const upright = (view: THREE.Quaternion) => {
-      for (const r of stuck) {
-        if (!r.tex || r.k <= 0) continue;
-        const t = (uprightTurns(r.piece, r.slot, view) * Math.PI) / 2;
-        if (r.tex.rotation !== t) r.tex.rotation = t;
-      }
-    };
-
-    const fade = (dt: number) => {
-      if (!stuck.length) return;
-      const step = still.matches ? 1 : dt / FADE_MS;
-      let drop = false;
-      for (const r of stuck) {
-        const to = r.tex ? r.want : 0;
-        if (r.k !== to) {
-          r.k = to > r.k ? Math.min(to, r.k + step) : Math.max(to, r.k - step);
-          paint(r);
-        }
-        if (r.want === 0 && r.k <= 0) drop = true;
-      }
-      if (!drop) return;
-      stuck = stuck.filter((r) => {
-        if (r.want === 1 || r.k > 0) return true;
-        delete r.mesh.userData.work;
-        delete r.mesh.userData.href;
-        return false;
-      });
-    };
-
-    const unstick = () => {
-      for (const r of stuck) r.want = 0;
-      stuckAt = -1;
-    };
-
-    /* 画像は近づいた時点で先に取りに行く。WORKS に着いてから
-       読み始めると、ばらばらの順で遅れて現れる。 */
-    let warmed = false;
+    let textures: THREE.Texture[] | null = null;
+    let ready = 0;
     const warm = () => {
-      if (warmed) return;
-      warmed = true;
-      for (const w of SHOTS) {
-        if (cache.has(w.src)) continue;
-        loader.load(w.src, (tex) => {
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-          cache.set(w.src, tex);
-          for (const r of stuck) if (r.src === w.src && !r.tex) r.tex = tex;
-        });
-      }
-    };
-
-    const stick = (at: number) => {
-      if (stuckAt === at) return;
-      stuckAt = at;
-      for (const r of stuck) r.want = 0;  /* 前の顔ぶれは消えていく */
-
-      /* WORKS の面は +Y。いま上にいる9個のうち、**角から順に**貼る。
-         ピースが回れば札もいっしょに回る。本物の貼り紙と同じ。 */
-      const top = pieces
-        .filter((p) => Math.round(p.c.y) === 1)
-        .sort((a, b) => seatRank(a) - seatRank(b));
-      top.forEach((p, i) => {
-        const w = SHOTS[i];
-        if (!w) return;                   /* 残りは地のまま */
-        const slot = outwardSlot(p, Y);
-        const m = p.mats[slot];
-
-        /* 同じ面がまた選ばれたら、消しかけを呼び戻す。
-           1つの材質に2つの札が乗らないよう、記録は材質ごとに1つに保つ。 */
-        const again = stuck.find((r) => r.m === m);
-        const rec: Stuck = again ?? {
-          mesh: p.mesh, m, piece: p, slot, src: w.src, tex: null, want: 1, k: 0,
-          base: { color: m.color.getHex(), rough: m.roughness, metal: m.metalness },
-        };
-        rec.want = 1;
-        if (rec.src !== w.src) { rec.src = w.src; rec.tex = null; }
-        if (!again) stuck.push(rec);
-
-        /* 立てて貼る。ピースは commit を重ねて向きが入れ替わっているので、
-           そのまま貼ると9枚のうち何枚かが90度寝る（実測で確認した）。
-           PROJECTS の面を見るときの全体の向きで測って、直角の数だけ回す。 */
-        const ready = (tex: THREE.Texture) => {
-          tex.center.set(0.5, 0.5);
-          /* **真ん中を正方形に切り出す。**ピースの面は正方形だが、元の画像は
-             横長も縦長もある（比 1.44〜1.78）。そのまま貼ると、画像ごとに
-             違う潰れ方をして縦横がばらばらに見える（今井さんの指摘）。
-             `repeat` は回す前の画像の軸にかかるので、回転の向きによらず
-             同じ式でよい。面が正方形だから、切り出す形も回転で変わらない。 */
-          const img = tex.image as { width?: number; height?: number } | undefined;
-          if (img?.width && img.height) {
-            const a = img.width / img.height;
-            tex.repeat.set(a > 1 ? 1 / a : 1, a < 1 ? a : 1);
-          }
-          rec.tex = tex;
-          p.mesh.userData.work = w.name;  /* 押したときに使う */
-          /* 行き先。プロジェクトごとの単独ページは無いので、一覧の中のその1枚まで降りる。
-             錨の名前は content/projects.ts が持っている。両方が同じ正本を見ている。 */
-          p.mesh.userData.href = w.href;
-        };
-
-        const had = cache.get(w.src);
-        if (had) { ready(had); return; }
-        loader.load(w.src, (tex) => {
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-          cache.set(w.src, tex);
-          if (rec.src === w.src) ready(tex);
-        });
+      if (textures) return;
+      textures = FACES.map((f) => {
+        const tex = loader.load(f.face, () => { ready++; });
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        return tex;
       });
     };
 
-    /* ── 押すと飛び出して実績へ（§5）──────────────── */
+    /* ── 選んだ1件を正面へ回す ─────────────────────
+       名前のボタン（WorksPicker）とキューブの、どちらから選んでも同じ合図で動く。 */
+    let front = 0;
+    const pose = facePose(0);
+    const poseFrom = pose.clone();
+    let poseU = 0;                      /* 向きを変え始めた時点の u */
+    let u = 1;                          /* ばらけて噛み合うまでの進み。1 = 揃っている */
+    let hold = 1;                       /* その動きの効き具合。節を離れたら 0 へ */
+    let fresh = true;                   /* 写真が消えた状態で入ってきた。組み上げから始める */
+    let next: number | null = null;
+
+    const aim = (i: number) => {
+      front = i;
+      poseFrom.copy(pose);
+      poseU = u;
+    };
+    const burst = () => { u = 0; hold = 1; poseFrom.copy(pose); poseU = 0; };
+    const onFace = (e: Event) => {
+      const i = FACES.findIndex((f) => f.id === (e as CustomEvent<string>).detail);
+      if (i < 0) return;
+      clearHover();
+      /* 続けて押されたとき。回っている間は行き先だけ差し替え、
+         噛み合い始めていたら、閉じきってから次を始める。 */
+      if (u < TURN_END * 0.6) { next = null; if (i !== front) aim(i); return; }
+      if (u < 1) { next = i; return; }
+      if (i === front) return;
+      burst();
+      aim(i);
+    };
+
+    /* ── キューブを押す ──────────────────────────
+       正面の画面を押すと一覧のその1件へ。横に見えている画面を押すと正面へ回る。 */
     const ray = new THREE.Raycaster();
     const pt = new THREE.Vector2();
-    /* 飛び出しは**時計で測る**。フレーム数で数えると、描画が遅い端末や
-       裏に回ったタブでいつまでも着かない（実測で8秒たっても着かなかった）。 */
-    const FLY_MS = 620;
-    let flying: { href: string; mesh: THREE.Mesh; t0: number; from: THREE.Vector3 } | null = null;
-
-    // 履歴から復元されても、飛び出したピースや遷移予約を残さない。
-    const resetFlight = () => {
-      if (!flying) return;
-      flying.mesh.scale.setScalar(1);
-      flying.mesh.position.copy(flying.from);
-      flying = null;
-    };
-
-    const meshes = pieces.map(p => p.mesh);
+    /* 当たりはピースごとではなく、1つの箱として取る。
+       ピースごとだと、隙間を押したときに奥の面を拾う。 */
+    const hull = new THREE.Box3(new THREE.Vector3().setScalar(-HALF), new THREE.Vector3().setScalar(HALF));
+    const hit = new THREE.Vector3();
     const pick = (e: MouseEvent) => {
-      if (stuckAt < 0 || flying) return;
+      if (!photos || shown < 0.5 || u < 1) return;
       pt.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
       ray.setFromCamera(pt, camera);
-      const mesh = ray.intersectObjects(meshes, false)[0]?.object as THREE.Mesh | undefined;
-      return mesh?.userData.work && stuck.some(r => r.mesh === mesh && r.want && r.tex) ? mesh : undefined;
+      ray.ray.applyMatrix4(group.matrixWorld.clone().invert());
+      return ray.ray.intersectBox(hull, hit) ? faceAt(hit) : undefined;
     };
     const label = labelRef.current;
-    let hovered: THREE.Mesh | undefined;
-    let lift = 0;
     const clearHover = () => {
-      hovered = undefined;
-      lift = 0;
       canvas.style.cursor = "";
       if (label) label.hidden = true;
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
-      const mesh = pick(e);
-      if (!mesh || !label) { clearHover(); return; }
-      if (mesh !== hovered) {
-        lift = 0;
-        hovered = mesh;
-        canvas.style.cursor = "pointer";
-        label.textContent = mesh.userData.work;
-        label.hidden = false;
-      }
+      const i = pick(e);
+      if (i === undefined || !label) { clearHover(); return; }
+      canvas.style.cursor = "pointer";
+      label.textContent = i === front ? `${FACES[i].title}の紹介へ` : `${FACES[i].title}を正面に`;
+      label.hidden = false;
       label.style.left = Math.min(e.clientX + 16, innerWidth - label.offsetWidth - 10) + "px";
       label.style.top = Math.max(8, e.clientY - label.offsetHeight - 14) + "px";
     };
     const onClick = (e: MouseEvent) => {
-      const mesh = pick(e);
-      clearHover();
-      if (!mesh) return;
-      if (still.matches) { location.href = mesh.userData.href || "/works/"; return; }
-      flying = { mesh, href: mesh.userData.href || "/works/", t0: performance.now(), from: mesh.position.clone() };
+      const i = pick(e);
+      if (i === undefined) return;
+      if (i === front) { location.assign(`/works/#${anchorOf(FACES[i])}`); return; }
+      dispatchEvent(new CustomEvent(FACE_EVENT, { detail: FACES[i].id }));
     };
+    window.addEventListener(FACE_EVENT, onFace);
     canvas.addEventListener("click", onClick);
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", clearHover);
@@ -521,6 +332,25 @@ export default function CubeStage() {
     /* ── 毎フレーム ────────────────────────────── */
     const q = new THREE.Quaternion();
     let done = 0;              /* commit 済みの手数 */
+    /* 狭い画面で、キューブを上に留める節の文字。通り過ぎるまでの長さを測るのに使う。 */
+    const says = new Map(["works", "vision"].map((id, k) =>
+      [WORKS_AT + k, document.querySelector<HTMLElement>(`#${id} .st__say`)]));
+
+    /* 狭い画面で、上に留める節のキューブの置き場所（画面の px）。
+       ヘッダーと文字のあいだに収まる大きさにする。48svh / 25.5rem は globals.css と同じ値。
+       WORKS だけは、読み進めると小さくなって上に寄り、文字の場所を空ける。 */
+    const place = (i: number, y: number) => {
+      const st = STOPS[i];
+      if (innerWidth > 900 || st.narrowY === undefined) {
+        return { scale: st.scale, mid: innerHeight / 2, rise: 0 };
+      }
+      const mid = Math.max(st.narrowY * innerHeight, 265);
+      const perPx = 3.84 * ((innerHeight * camera.aspect) / visibleWidth());
+      const full = Math.min(st.scale * perPx, 2 * (Math.max(0.48 * innerHeight, 408) - mid) - 8);
+      const d = i === WORKS_AT ? ease(clamp01((y - (tops[i] ?? y)) / 220)) : 0;
+      const rise = full * 0.36 * d;
+      return { scale: (full - rise) / perPx, mid: mid - rise / 2, rise };
+    };
     let raf = 0;
     let last = performance.now();
 
@@ -555,70 +385,86 @@ export default function CubeStage() {
          読んでいる間は揃ったキューブ、スクロールし始めると回る、という順になる。
          継ぎ目は合っている: p→1 で t→1（90°）になった直後に commit が
          その 90°を焼き込み、次の手が t=0 から始まる。 */
-      const t = ease(clamp01((p - HOLD) / (1 - HOLD)));
+      const narrow = innerWidth <= 900;
+      const posA = place(Math.min(idx, STOPS.length - 1), y);
+      const posB = place(Math.min(idx + 1, STOPS.length - 1), y);
+      /* 上に留める節は、文字がだいたい通り過ぎるまで止めておく。 */
+      const pinned = narrow ? says.get(idx) : null;
+      const early = tops[idx] - anchors[idx];
+      const stay = pinned
+        ? Math.min(0.85, Math.max(HOLD, (pinned.offsetHeight + posA.rise - 60 + early) / span))
+        /* 広い画面では、次の見出しが下から見える前に写真を消し始める。 */
+        : idx === WORKS_AT ? (early + 0.38 * (span - early)) / span
+        : idx === WORKS_AT - 1 ? 0.36 : HOLD;
+      const t = ease(clamp01((p - stay) / (1 - stay)));
 
       /* いま回っている層 */
       const move = MOVES[idx] ?? null;
       applyPartial(pieces, still.matches ? null : move, (t * Math.PI) / 2);
+
+      const dt = Math.min(now - last, 50);     /* 裏から戻ったときに飛ばさない */
+      const here = idx === WORKS_AT;
+      if (u < 1) u = still.matches ? 1 : Math.min(1, u + dt / (narrow ? BURST.narrow : BURST.wide).ms);
+      if (u >= 1 && next !== null) {
+        const i = next;
+        next = null;
+        if (i !== front) { burst(); aim(i); }
+      }
+      hold = here && t < 0.02 ? Math.min(1, hold + dt / 250) : Math.max(0, hold - dt / 250);
+      if (!here) hold = 0;
+      const k = clamp01((u - poseU) / Math.max(0.01, TURN_END - poseU));
+      pose.copy(poseFrom).slerp(facePose(front), still.matches ? 1 : ease(k));
+      applyBurst(pieces, u, hold, (narrow ? BURST.narrow : BURST.wide).spread);
 
       /* 全体の向き・位置・大きさ。層と同じ t で動かす。
          別々の進み方にすると、層が揃ったあとも全体が回り続けて落ち着かない。 */
       const a = STOPS[Math.min(idx, STOPS.length - 1)];
       const b = STOPS[Math.min(idx + 1, STOPS.length - 1)];
       const f = still.matches ? (p > 0.5 ? 1 : 0) : t;
-      q.copy(a.quat).slerp(b.quat, f);
+      q.copy(a === STOPS[WORKS_AT] ? pose : a.quat)
+        .slerp(b === STOPS[WORKS_AT] ? pose : b.quat, f);
       group.quaternion.copy(q);
-      const s = a.scale + (b.scale - a.scale) * f;
-      group.scale.setScalar(s);
+      const s = posA.scale + (posB.scale - posA.scale) * f;
+      const tight = u < 1 ? burstScale(u, hold) : 1;
+      group.scale.setScalar(s * tight);
       /* 横のずれ。**狭い画面では弱める。**
          offX は広い画面の構図（文字が片側、キューブが反対側）で決めてある。
          900px 未満では文字が幅いっぱいになり、キューブは後ろに回るので、
          同じだけ寄せると画面の外に半分出て、切れた塊に見える
          （2026-12-05、問い合わせの面で確認した）。 */
       const lean = innerWidth < 900 ? 0.4 : 1;
-      const want = (a.offX + (b.offX - a.offX) * f) * visibleWidth() * lean;
+      /* 文字の上に立つ節では真ん中に置く。避ける相手が横にいない。 */
+      const side = (st: Stop) => (narrow && st.narrowY !== undefined ? 0 : st.offX);
+      const want = (side(a) + (side(b) - side(a)) * f) * visibleWidth() * lean;
       /* **寄せ幅はここで必ず丸める。**STOPS の offX は広い画面（1440）で測って
          決めた値で、狭い画面ではそのままだと端で切れる。
          0.07 は「見える幅の半分」に対する割合なので、画面の両端に 3.5% ずつ残る
          （1024px で 36px、1440px で 50px）。3% だと 1024px で 15px しか残らず、
          切れてはいないが端に貼り付いて見えた。 */
       group.position.x = clampX(want, 0.07);
+      /* ばらけている間は、広がった分だけ画面の内側へ寄せる。 */
+      if (!narrow) group.position.x -= (1 - tight) * 1.3;
 
-      /* 実績の面に近づいている間だけ札を貼る。離れたら剥がす。
-         貼る相手は「いま上にいる9個」なので、層が回るたびに貼り直す。 */
+      /* 縦の位置。上に留める節から次へは、置き場所から置き場所へまっすぐ移る。 */
+      const dy = innerHeight / 2 - (posA.mid + (posB.mid - posA.mid) * f);
+      group.position.y = (dy / innerHeight) * (visibleWidth() / camera.aspect);
+
       /* いま見た目がどの停留所にいるか。層の回りきり具合 `t` を足して小数で持つ。 */
       const at = idx + t;
       if (at >= WORKS_AT - 1) warm();
-      /* **貼るのは実績の面が正面を向いている間だけ。**
-         前は手前の節（03 ABOUT）からも貼っていたが、ABOUT の向き
-         （facing(0,0) ＋ 上から見下ろす傾き）では**上の面が少し見える**ので、
-         共創の考え方を読んでいる横で実績の画像が覗いていた
-         （2026-12-08 今井さんの指摘）。
-         画像の読み込みは `warm()` が1節前から先にやっているので、
-         1節前から貼らなくても待ち時間は出ない。 */
-      if (at >= WORKS_AT && at < WORKS_AT + 1) stick(done); else unstick();
-      // applyPartial が毎フレーム復元する座標に、外向きの変位だけを加える。
-      if (hovered && !still.matches) {
-        lift = Math.min(1, lift + (now - last) / 155);
-        hovered.position.y += 0.23 * ease(lift);
+      if (here && !photos && textures) photos = buildPhotoFaces(pieces, textures);
+      if (here && t < 0.02 && ready === FACES.length) {
+        /* 着いたら一度ばらけ、写真をまとって組み上がる。 */
+        if (fresh) { fresh = false; if (!still.matches) burst(); }
+        if (u > 0.12) shown = still.matches ? 1 : Math.min(1, shown + dt / FADE_MS);
+      } else {
+        /* **消すほうは時計ではなくスクロールで決める。**時計で消すと、速く送ったときに
+           次の節へ写真が残る。回り始めてすぐに消えきる。 */
+        shown = here ? Math.min(shown, 1 - clamp01(t / 0.04)) : 0;
       }
-      fade(now - last);
-      upright(group.quaternion);
+      if (shown <= 0 && !(here && t < 0.02)) fresh = true;
+      photos?.show(shown);
       last = now;
-
-      /* 押されたピースが手前へ出て、画面いっぱいになったら移る */
-      if (flying) {
-        const raw = Math.min(1, (performance.now() - flying.t0) / FLY_MS);
-        const t = ease(raw);
-        const target = group.worldToLocal(camera.position.clone().setZ(camera.position.z - 1.6));
-        flying.mesh.position.lerpVectors(flying.from, target, t);
-        flying.mesh.scale.setScalar(1 + t * 5);
-        if (raw >= 1) {
-          const href = flying.href;
-          resetFlight();
-          location.assign(href);
-        }
-      }
 
       renderer.render(scene, camera);
     };
@@ -626,13 +472,11 @@ export default function CubeStage() {
     const onResize = () => { clearHover(); fit(); measure(); };
     const onPageShow = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
-      resetFlight();
       onResize();
       last = performance.now();
       cancelAnimationFrame(raf);
       tick();
     };
-    window.addEventListener("pagehide", resetFlight);
     window.addEventListener("pageshow", onPageShow);
     measure();
     fit();
@@ -644,7 +488,7 @@ export default function CubeStage() {
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("pagehide", resetFlight);
+      window.removeEventListener(FACE_EVENT, onFace);
       window.removeEventListener("pageshow", onPageShow);
       removeEventListener("resize", onResize);
       ro.disconnect();
@@ -653,6 +497,8 @@ export default function CubeStage() {
       canvas.removeEventListener("pointerleave", clearHover);
       window.removeEventListener("scroll", clearHover);
       window.removeEventListener("blur", clearHover);
+      photos?.dispose();
+      textures?.forEach((tex) => tex.dispose());
       sc.dispose();
     };
   }, []);
