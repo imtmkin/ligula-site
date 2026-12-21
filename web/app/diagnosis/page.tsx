@@ -33,6 +33,19 @@ const VALUES = [
   ["伴走する", "公開してからが始まりです。追う数字をひとつ決め、毎月の結果を見ながら次の一手を打ちます。"],
 ];
 
+/* 受け取ったあとの使い方。診断だけで終わってもよいことを、はっきり書く。 */
+const USES = [
+  { who: "自分で作ってみたい", title: ["AIへの指示書として", "使う。"],
+    body: "改善点のPDFとデザイン3案の画像をAIに渡せば、どこを、なぜ、どう直したいかを伝える土台になります。自分で、または社内で作れそうなら、そのまま作っていただいて構いません。",
+    note: "お届けするのはPDFと静止画です。編集用のデータは含みません。" },
+  { who: "作るところは任せたい", title: ["選んだ案の制作を、", "Ligulaに頼む。"],
+    body: "気に入った案をもとに、私たちが制作します。1ページだけでも、サイト全体でも。まず自分で試してみて、難しいところから頼んでいただいても構いません。",
+    note: "制作の費用は、診断とは別にお見積もりします。", href: "#price", label: "制作の料金を見る ↓" },
+  { who: "作り直すかは、まだ決めていない", title: ["自社を客観的に", "見る。"],
+    body: "初めて訪れた人に、自社はどう見えているのか。強みは伝わっているのか。外からの目で確かめて、社内の話し合いや、次に何へ力を入れるかを決める材料にできます。",
+    note: "読んで終わりでも構いません。" },
+];
+
 const PLANS = [
   { name: "ホームページ診断＋デザイン3案", price, tax: "税込", body: "いまのサイトの改善点を優先順位つきでPDFに。最初の画面の修正案を3つお届けします。", href: "#order", ask: undefined, label: "申込内容を見る ↓" },
   { name: "LP制作", price: "10万円〜", tax: "税別", body: "商品やサービスをひとつに絞り、問い合わせや購入につなげる1ページを制作します。", href: "#say", ask: "LP制作について相談したい", label: "LP制作を相談する ↓" },
@@ -109,8 +122,20 @@ export default function DiagnosisPage() {
       <DesignCompare />
       <p>お届けするのは、お申し込みのサイトに合わせた静止画のデザイン案です。画面上の切り替えは比較用の見本です。</p>
     </section>
+    <section id="use" className={`${s.use} on-navy`} data-band>
+      <small>03　 /　 HOW TO USE</small>
+      <JapaneseHeading as="h2" segments={["受け取ったあとの使い方は、", "3つあります。"]} narrow={["受け取ったあとの", "使い方は、", "3つあります。"]} />
+      <p>どれを選ぶかは、届いた改善点と3案を見てから決められます。どの使い方でも、診断の料金は同じです。</p>
+      <ul>{USES.map(u => <li key={u.who}>
+        <p className={s.who}>{u.who}</p>
+        <JapaneseHeading as="h3" segments={u.title} />
+        <p>{u.body}</p>
+        <p className={s.note}>{u.note}</p>
+        {u.href && <a href={u.href}>{u.label}</a>}
+      </li>)}</ul>
+    </section>
     <section id="price" className={`${s.plans} on-paper`} data-band>
-      <small>03　 /　 PRICE</small>
+      <small>04　 /　 PRICE</small>
       <h2>料金</h2>
       <ul>{PLANS.map(p => <li key={p.name}>
         <h3>{p.name}</h3>
@@ -121,7 +146,7 @@ export default function DiagnosisPage() {
       <p>LP制作と全体改修は、内容を伺ってからお見積もりします。公開後の毎月の伴走も、<a href="#say" data-ask="公開後の毎月の伴走について相談したい">ご相談ください</a>。</p>
     </section>
     <section id="order" className={`${s.order} on-navy`} data-band>
-      <div><small>04　 /　 ORDER</small><JapaneseHeading as="h2" segments={["ホームページ診断", "＋ UIデザイン3案"]} />
+      <div><small>05　 /　 ORDER</small><JapaneseHeading as="h2" segments={["ホームページ診断", "＋ UIデザイン3案"]} />
         <div className={s.price}><b>{price}</b> 税込</div>
         <p>カード一括払い・自動更新なし。請求書払いもご相談ください。<br/>申込期限はありません。リニューアルの契約は不要です。</p><p><strong>5営業日以内に納品　／　納品前は全額返金</strong></p>
       </div>

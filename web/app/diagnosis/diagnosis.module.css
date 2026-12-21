@@ -47,7 +47,14 @@
 .page .partner{padding-bottom:0}
 .partner dl>div{padding:1.5rem 0;border-top:1px solid var(--steel)}
 .partner dt{font-size:var(--t-1);font-weight:500;margin-bottom:.5rem}
-.page .plans{padding-top:0}
+.use{background:var(--navy);color:var(--white)}
+.use small{color:var(--steel-light)}
+.use ul{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3.5vw,3.5rem)}
+.use li{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0;border-top:.2rem solid var(--steel);padding-top:1.4rem}
+.page .who{color:var(--steel-light);margin-bottom:.6rem}
+.page .use h3{font-size:var(--t-2);line-height:1.45;margin-bottom:1.2rem}
+.page .note{font-size:var(--t--1);color:var(--steel-light);margin-bottom:.8rem}
+.use li a{justify-self:start;align-self:start;color:var(--white)}
 .plans ul{list-style:none;padding:0;margin:0 0 2rem}
 .plans li{display:grid;grid-template-columns:1.35fr .8fr 1.3fr 12.5rem;gap:2rem;align-items:baseline;padding:1.6rem 0;border-top:1px solid var(--steel)}
 .plans li:last-child{border-bottom:1px solid var(--steel)}
@@ -57,6 +64,8 @@
 @media(max-width:880px){
  .partner{grid-template-columns:minmax(0,1fr);gap:1rem}
  .plans li{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .use ul{grid-template-columns:minmax(0,1fr);gap:2.8rem;margin-top:2rem}
+ .use li{display:block}
  .lead br{display:none}
  .hero,.report,.order{grid-template-columns:minmax(0,1fr);gap:2.5rem}
  .hero{background:linear-gradient(160deg,var(--navy) 65%,var(--brand) 65%)}
