@@ -71,11 +71,42 @@ function Sample() {
       <strong>01　優先度　高</strong>
       <p>予約への入口を、ページの最初に。</p>
     </div>
-    <div className={s.phone}>
-      <div>SHONAN STAY　　☰</div>
-      <p>海と、<br/>暮らすように。</p>
-      <span>宿泊予約　→</span>
+    <div className={s.duo}>
+      <div className={s.duoScreen}>
+        <StatusBar />
+        <div className={s.duoNav}>SHONAN STAY <span>客室　食事　アクセス　☰</span></div>
+        <div className={s.duoBody}>
+          <p>海と、<br/>暮らすように。</p>
+          <span className={s.book}>宿泊予約　→</span>
+        </div>
+      </div>
     </div>
+    <div className={s.phone}>
+      <i className={s.keyAction} /><i className={s.keyVolUp} /><i className={s.keyVolDown} />
+      <i className={s.keyPower} /><i className={s.keyCamera} />
+      <div className={s.screen}>
+        <StatusBar island />
+        <div className={s.nav}>SHONAN STAY <span>☰</span></div>
+        <p>海と、<br/>暮らすように。</p>
+        <span className={s.book}>宿泊予約　→</span>
+        <i className={s.home} />
+      </div>
+    </div>
+  </div>;
+}
+
+/* 端末上部の表示(時刻・電波・Wi-Fi・電池)。見本の飾りなので読み上げない */
+function StatusBar({ island = false }: { island?: boolean }) {
+  return <div className={s.status}>
+    <b>9:41</b>
+    {island && <i className={s.island} />}
+    <svg viewBox="0 0 62 12" aria-hidden="true">
+      <rect x="0" y="8" width="3" height="4" rx=".8" /><rect x="4.6" y="5.6" width="3" height="6.4" rx=".8" />
+      <rect x="9.2" y="3" width="3" height="9" rx=".8" /><rect x="13.8" y="0" width="3" height="12" rx=".8" />
+      <path d="M28.5 3.2a9.4 9.4 0 0 1 12.4 0l-1.3 1.4a7.5 7.5 0 0 0-9.8 0zM30.6 5.6a6.2 6.2 0 0 1 8.2 0l-1.4 1.4a4.2 4.2 0 0 0-5.4 0zM32.8 8a3 3 0 0 1 3.8 0l-1.9 2z" />
+      <rect x="44.5" y=".8" width="15" height="10.4" rx="3" fill="none" stroke="currentColor" strokeOpacity=".45" />
+      <rect x="46.2" y="2.5" width="11.6" height="7" rx="1.7" /><path d="M60.6 4.3a1.7 1.7 0 0 1 0 3.4z" fillOpacity=".45" />
+    </svg>
   </div>;
 }
 
