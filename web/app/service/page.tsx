@@ -170,7 +170,7 @@ export default function ServicePage() {
 
       {/* 3つの事業。2026-12-05 追加（情報設計の指示書 §4）。
           トップとフッターの「〜について」がここの錨を指している。
-          2026-12-24 に lbs / places / entertainment へ組み替えた。前の錨（build / operate / create）は
+          2026-12-24 に lbs / entertainment へ組み替えた（Places は始まるまで出さない）。前の錨（build / operate / create）は
           aliases として空の印を残し、古いリンクでも同じ事業の位置に着地させる。
           下の「引き受けている仕事」は、この3事業の中身にあたる。 */}
       <section className="sec on-navy biz-sec" data-scene="12" aria-labelledby="svc-biz-h">
@@ -322,7 +322,7 @@ export default function ServicePage() {
           会社サイトからも辿れるようにする。
 
           **「事業は3つです」と矛盾させない。**このページの頭と「私たちの事業」は
-          LBS / Places / Entertainment の3つで、音楽事業はその3つ目（Ligula Entertainment）の中身にあたる。
+          LBS / Entertainment の2つで、音楽事業は Ligula Entertainment の中身にあたる。
           （2026-12-24 までは BUILD / OPERATE / CREATE の3つ目「新規事業開発」に入れていた。）
           だから独立した4つ目の事業として並べず、見出しの下でそう断っている。
 

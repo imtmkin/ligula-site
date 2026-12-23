@@ -95,7 +95,7 @@ export default function VisionPage() {
         </h2>
         <p className="sec__lead">
           {"ここまでは長期の方向です。いまお引き受けしているのは、Ligula Business Solutions の仕事です。" +
-           "宿泊の Ligula Places と、ブランドや音楽の Ligula Entertainment も準備を進めています。"}
+           "ブランドや音楽の Ligula Entertainment にも取り組んでいます。"}
         </p>
         <p className="st__act">
           <a className="btn" href="/service/">事業紹介</a>

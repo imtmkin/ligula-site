@@ -15,7 +15,6 @@ const GROUPS = [
     links: [
       { label: "事業紹介", href: "/service/" },
       { label: "Ligula Business Solutions", href: "/service/#lbs" },
-      { label: "Ligula Places", href: "/service/#places" },
       { label: "Ligula Entertainment", href: "/service/#entertainment" },
     ],
   },

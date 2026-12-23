@@ -67,11 +67,13 @@ export const hero = {
 
    2026-12-24 今井の指示で、BUILD / OPERATE / CREATE の3つから
    Ligula Business Solutions / Ligula Places / Ligula Entertainment の3つに組み替えた。
+   同日、今井「Placesはまだスタートしてないからあんまり出したくない」で Places を外し、2つにした。
+   始まったら、ここに1件足せば トップ・/service/・フッターに出る（錨は places の予定）。
    名刺の裏（イベント運営は LBS の中）と同じ区切り。
    - いまお引き受けしている仕事は、ほぼ全部 LBS に入る（前の BUILD と OPERATE）。
-   - Places と Entertainment は「準備中」「これから」の書き方にとどめる。
+   - 始まっていない事業（Places など）は名前も出さない。
    - 投資に関わる事業はここに書かない（今井の判断）。
-   - 見出し（ja）は短い名前（LBS / Places / Entertainment）、正式名は en に小さく添える（2026-12-24 今井「LBSで良いんちゃう？」）。
+   - 見出し（ja）は短い名前（LBS / Entertainment）、正式名は en に小さく添える（2026-12-24 今井「LBSで良いんちゃう？」）。
    - en は `.mono` だと大文字になり「LIGULA」になるので、表示側で `mono--asis` を付けて大文字にしない。 */
 export type Business = {
   no: string;
@@ -112,17 +114,6 @@ export const BUSINESS: readonly Business[] = [
   },
   {
     no: "02",
-    face: "x",
-    id: "places",
-    en: "Ligula Places",
-    ja: "Places",
-    body:
-      "地域にある家や土地を、泊まる場所、体験する場所として運営します。最初の拠点の準備を進めています。",
-    does: ["宿泊", "農泊・農業体験", "観光"],
-    cta: { label: "くわしく", href: "/service/#places" },
-  },
-  {
-    no: "03",
     face: "y",
     id: "entertainment",
     aliases: ["create"],
