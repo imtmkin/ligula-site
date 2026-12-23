@@ -93,8 +93,8 @@ export default function Home() {
                     縦に積むと3つ目が画面に入らず、「一目で分かる」が成立しない。 */}
                 <div className="biz__head">
                   <span className="mono biz__no">{b.no}</span>
-                  <span className="mono biz__en">{b.en}</span>
                   <h3 className="biz__h">{b.ja}</h3>
+                  <span className="mono mono--asis biz__en">{b.en}</span>
                   <a className="lnk biz__act" href={b.cta.href} aria-label={`${b.ja}について`}>{b.cta.label}</a>
                 </div>
                 <p className="biz__body">{b.body}</p>

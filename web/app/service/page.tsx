@@ -196,8 +196,8 @@ export default function ServicePage() {
               {b.aliases?.map((a) => <span key={a} id={a} aria-hidden="true" />)}
               <div className="biz__head">
                 <span className="mono biz__no">{b.no}</span>
-                <span className="mono biz__en">{b.en}</span>
                 <h3 className="biz__h">{b.ja}</h3>
+                <span className="mono mono--asis biz__en">{b.en}</span>
               </div>
               <p className="biz__body">{b.body}</p>
               <ul className="biz__does">

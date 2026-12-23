@@ -71,7 +71,8 @@ export const hero = {
    - いまお引き受けしている仕事は、ほぼ全部 LBS に入る（前の BUILD と OPERATE）。
    - Places と Entertainment は「準備中」「これから」の書き方にとどめる。
    - 投資に関わる事業はここに書かない（今井の判断）。
-   - en は `.mono` で大文字になる。社名を含めると「LIGULA」になるので、en に Ligula を入れない。 */
+   - 見出し（ja）は短い名前（LBS / Places / Entertainment）、正式名は en に小さく添える（2026-12-24 今井「LBSで良いんちゃう？」）。
+   - en は `.mono` だと大文字になり「LIGULA」になるので、表示側で `mono--asis` を付けて大文字にしない。 */
 export type Business = {
   no: string;
   /** キューブのどの面か。+X / +Y / +Z の角から3面が同時に見える */
@@ -94,8 +95,8 @@ export const BUSINESS: readonly Business[] = [
     face: "z",
     id: "lbs",
     aliases: ["build", "operate"],
-    en: "LBS",
-    ja: "Ligula Business Solutions",
+    en: "Ligula Business Solutions",
+    ja: "LBS",
     body:
       "ホームページの見直しを入口に、集客や業務、経営の課題まで一緒に整えます。イベントの受付や当日の運営も引き受けます。",
     does: [
@@ -113,8 +114,8 @@ export const BUSINESS: readonly Business[] = [
     no: "02",
     face: "x",
     id: "places",
-    en: "PLACES",
-    ja: "Ligula Places",
+    en: "Ligula Places",
+    ja: "Places",
     body:
       "地域にある家や土地を、泊まる場所、体験する場所として運営します。最初の拠点の準備を進めています。",
     does: ["宿泊", "農泊・農業体験", "観光"],
@@ -125,8 +126,8 @@ export const BUSINESS: readonly Business[] = [
     face: "y",
     id: "entertainment",
     aliases: ["create"],
-    en: "ENTERTAINMENT",
-    ja: "Ligula Entertainment",
+    en: "Ligula Entertainment",
+    ja: "Entertainment",
     body:
       "Ligulaから生まれたブランドや音楽を、長く愛される作品として育てます。",
     does: ["Liguee", "mion.", "音楽の受注"],
