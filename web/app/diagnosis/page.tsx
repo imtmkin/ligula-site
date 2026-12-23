@@ -64,12 +64,24 @@ const applyHref = "mailto:info@ligula.jp?subject=" + encodeURIComponent("ホー�
 
 function Sample() {
   return <div className={s.sample} aria-hidden="true">
-    <div className={s.paper}>
-      <div>Ligula　 /　 SITE REVIEW <span>01　—　03</span></div>
-      <b>予約ボタンの見つけやすさ</b>
-      <div className={s.photo}>SHONAN STAY <i>宿泊予約　→</i></div>
-      <strong>01　優先度　高</strong>
-      <p>予約への入口を、ページの最初に。</p>
+    <div className={s.laptop}>
+      <div className={s.lid}>
+        <div className={s.display}>
+          <i className={s.notch} />
+          <div className={s.paper}>
+            <div className={s.paperHead}>Ligula　 /　 SITE REVIEW <span>01　—　03</span></div>
+            <div className={s.paperBody}>
+              <div>
+                <b>予約ボタンの<br/>見つけやすさ</b>
+                <strong>01　優先度　高</strong>
+                <p>予約への入口を、ページの最初に。</p>
+              </div>
+              <div className={s.photo}>SHONAN STAY <i>宿泊予約　→</i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className={s.base} />
     </div>
     <div className={s.duo}>
       <div className={s.duoScreen}>

@@ -17,16 +17,27 @@
 .cta{display:inline-block;background:var(--paper);color:var(--dark);padding:1rem 1.6rem;text-decoration:none;font-weight:500}
 .cta:hover{background:var(--steel-light)}
 .sample{position:relative;aspect-ratio:1;container-type:inline-size;font:500 2.25cqw/1.6 var(--font-en),var(--font-jp)}
-.paper,.phone,.duo{position:absolute}
-.paper{box-shadow:0 2rem 4rem #11182744;font-size:2.3cqw}
-.paper{background:white;color:var(--navy);padding:6%;inset:4% 23% 4% 6%;transform:rotate(-7deg)}
-.paper span{float:right}
-.paper b{font-size:4cqw;display:block;margin:5cqw 0 3cqw}
-.photo{background:linear-gradient(90deg,#121b2966,transparent),url(/img/diagnosis/suite.webp) center/cover;color:white;height:34cqw;padding:3cqw;font-size:1.8cqw}
-.photo i{display:block;width:max-content;border:1px solid white;margin-top:14cqw;padding:1cqw 2cqw;font-style:normal}
-.paper strong{display:block;margin:4cqw 0 2cqw;color:var(--brand)}
-.paper p{border-top:1px solid var(--steel);padding-top:2cqw}
-.paper,.phone,.duo{will-change:transform}
+.laptop,.phone,.duo{position:absolute}
+.laptop,.phone,.duo{will-change:transform}
+/* ノートPC: アルミの天板の縁 → 黒いベゼルとカメラの切り欠き → 画面。下に本体の手前の縁 */
+.laptop{left:-1%;top:6%;width:90%;transform:rotate(-2deg);filter:drop-shadow(-1.5cqw 3cqw 3cqw #0b101a55)}
+.lid{aspect-ratio:16/10.5;border-radius:2.4cqw 2.4cqw .4cqw .4cqw;padding:.3cqw;
+  background:linear-gradient(160deg,#e9eaec,#a9acb1 40%,#d4d6d9 70%,#8d9095);box-shadow:inset 0 0 .2cqw #ffffff88}
+.display{position:relative;height:100%;background:#050506;border-radius:2.1cqw 2.1cqw .2cqw .2cqw;padding:1.6cqw 1.6cqw 2cqw;overflow:hidden}
+.display::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffffff1c 0%,#ffffff08 30%,transparent 45%)}
+.notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:9cqw;height:1.6cqw;background:#050506;border-radius:0 0 .8cqw .8cqw;z-index:1}
+.notch::after{content:"";position:absolute;left:50%;top:.45cqw;width:.6cqw;height:.6cqw;transform:translateX(-50%);border-radius:50%;background:#1c2432;box-shadow:inset .1cqw .1cqw .15cqw #4a5a78}
+.base{position:relative;height:2.2cqw;margin:0 -5.5%;border-radius:.2cqw .2cqw 2.6cqw 2.6cqw / .2cqw .2cqw 2cqw 2cqw;
+  background:linear-gradient(#f1f2f3,#c3c5c9 35%,#8b8e93 80%,#5e6166)}
+.base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:14%;height:.8cqw;border-radius:0 0 1cqw 1cqw;background:linear-gradient(#9a9da2,#c8cacd)}
+.paper{height:100%;background:white;color:var(--navy);padding:3cqw 3.4cqw;font-size:1.7cqw}
+.paperHead span{float:right}
+.paperBody{display:grid;grid-template-columns:1fr 1.25fr;gap:3cqw;margin-top:3cqw}
+.paper b{font-size:3.3cqw;line-height:1.4;display:block;margin-bottom:3cqw}
+.photo{background:linear-gradient(90deg,#121b2966,transparent),url(/img/diagnosis/suite.webp) center/cover;color:white;height:30cqw;padding:2.2cqw;font-size:1.5cqw}
+.photo i{display:block;width:max-content;border:1px solid white;margin-top:15cqw;padding:.8cqw 1.6cqw;font-style:normal}
+.paper strong{display:block;margin-bottom:1.6cqw;color:var(--brand)}
+.paper p{border-top:1px solid var(--steel);padding-top:1.6cqw;font-size:1.6cqw}
 /* iPhone: チタンの縁 → 細い黒ベゼル → 画面。側面のボタンは縁の外に少し出す */
 .phone{inset:20% 3% 2% 62%;transform:rotate(7deg);border-radius:6.4cqw;padding:.42cqw;font-size:2.3cqw;
   background:linear-gradient(135deg,#5d6066 0%,#c9ccd1 14%,#7d8086 30%,#3b3d42 55%,#a9acb1 78%,#55575c 100%);
