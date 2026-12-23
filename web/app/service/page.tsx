@@ -9,7 +9,7 @@ import { BUSINESS } from "@/content/copy/cube";
 export const metadata: Metadata = {
   title: "事業紹介",
   description:
-    "株式会社Ligulaが引き受けている仕事と、その料金。ホームページの開設・改修・運営、システム開発、イベント受付代行、来場者の声を集めるイベントアンケートボード。つくって終わらせず、現場に入って直し続けます。",
+    "株式会社Ligulaの事業と、引き受けている仕事の料金。Ligula Business Solutions では、ホームページの開設・改修・運営、経営課題の支援、システム開発、イベント受付代行、来場者の声を集めるたらればボードを引き受けます。つくって終わらせず、現場に入って直し続けます。",
 };
 
 /* いま実際に引き受けている4つ。現行サイトの詳細ページに書いてある内容だけを使う。
@@ -169,8 +169,9 @@ export default function ServicePage() {
       </section>
 
       {/* 3つの事業。2026-12-05 追加（情報設計の指示書 §4）。
-          トップとフッターの「開発事業について」などがここの錨を指している。
-          **id を変えない。**build / operate / create の3つ。
+          トップとフッターの「〜について」がここの錨を指している。
+          2026-12-24 に lbs / places / entertainment へ組み替えた。前の錨（build / operate / create）は
+          aliases として空の印を残し、古いリンクでも同じ事業の位置に着地させる。
           下の「引き受けている仕事」は、この3事業の中身にあたる。 */}
       <section className="sec on-navy biz-sec" data-scene="12" aria-labelledby="svc-biz-h">
         <nav className="needs" id="needs" aria-labelledby="needs-h">
@@ -182,7 +183,7 @@ export default function ServicePage() {
               ["大学生にイベントを知ってほしい", "大学生への告知のご相談", "/service/event/"],
               ["イベント当日の人手が足りない", "受付代行の対応条件", "/service/event/"],
               ["来場者の声を次の企画に活かしたい", "たらればボード", "/service/tarareba-board/"],
-              ["街の仲間と新しい事業を始めたい", "共同事業の相談", "#say"],
+              ["経営の課題を一緒に整理したい", "ホームページ診断から", "/service/web/"],
             ].map(([need, offer, href]) => (
               <li key={need}><a href={href}><span>{need}</span><span>{offer} <span aria-hidden="true">→</span></span></a></li>
             ))}
@@ -191,7 +192,8 @@ export default function ServicePage() {
         <h2 id="svc-biz-h" className="sec__h">私たちの事業</h2>
         <ol className="biz biz--page">
           {BUSINESS.map((b) => (
-            <li key={b.en} id={b.en.toLowerCase()} className="biz__i">
+            <li key={b.id} id={b.id} className="biz__i">
+              {b.aliases?.map((a) => <span key={a} id={a} aria-hidden="true" />)}
               <div className="biz__head">
                 <span className="mono biz__no">{b.no}</span>
                 <span className="mono biz__en">{b.en}</span>
@@ -289,7 +291,7 @@ export default function ServicePage() {
               <li>
                 <p className="prod__plan-h">
                   <span className="prod__plan-n">セルフ</span>
-                  <span className="prod__plan-p">9,800円<span className="prod__plan-u">／開催1日</span></span>
+                  <span className="prod__plan-p">9,800円<span className="prod__plan-u">（税込）／開催1日</span></span>
                 </p>
                 <p className="prod__plan-b">
                   ソフトだけをお渡しします。問いかけの作成も当日の運用も主催者さまご自身で。
@@ -299,7 +301,7 @@ export default function ServicePage() {
               <li>
                 <p className="prod__plan-h">
                   <span className="prod__plan-n">おまかせ</span>
-                  <span className="prod__plan-p">73,000円<span className="prod__plan-u">／開催1日</span></span>
+                  <span className="prod__plan-p">73,000円<span className="prod__plan-u">（税別）／開催1日</span></span>
                 </p>
                 <p className="prod__plan-b">
                   問いかけとカテゴリの設計、設定の代行、QRポップのデザイン。
@@ -320,7 +322,8 @@ export default function ServicePage() {
           会社サイトからも辿れるようにする。
 
           **「事業は3つです」と矛盾させない。**このページの頭と「私たちの事業」は
-          BUILD / OPERATE / CREATE の3つで、音楽事業はその3つ目（新規事業開発）の中身にあたる。
+          LBS / Places / Entertainment の3つで、音楽事業はその3つ目（Ligula Entertainment）の中身にあたる。
+          （2026-12-24 までは BUILD / OPERATE / CREATE の3つ目「新規事業開発」に入れていた。）
           だから独立した4つ目の事業として並べず、見出しの下でそう断っている。
 
           ── 書いてよい範囲 ────────────────────────
@@ -353,7 +356,7 @@ export default function ServicePage() {
           <p className="mono">Music</p>
           <h2 id="mus-h" className="sec__h">音楽事業</h2>
           <p className="sec__lead">
-            新規事業開発のひとつとして、2026年に始めた自社の事業です。
+            Ligula Entertainment のひとつとして、2026年に始めた自社の事業です。
           </p>
         </div>
         <ol className="svc__rows">
@@ -404,7 +407,7 @@ export default function ServicePage() {
           </p>
         </div>
         <p className="prc__other">
-          たらればボードの料金は上に出しています（税別）。
+          たらればボードの料金は上に出しています。
           ホームページの診断・制作とイベント受付代行は、それぞれのページに。
         </p>
 

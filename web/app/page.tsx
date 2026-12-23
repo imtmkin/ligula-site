@@ -95,7 +95,7 @@ export default function Home() {
                   <span className="mono biz__no">{b.no}</span>
                   <span className="mono biz__en">{b.en}</span>
                   <h3 className="biz__h">{b.ja}</h3>
-                  <a className="lnk biz__act" href={b.cta.href}>{b.cta.label}</a>
+                  <a className="lnk biz__act" href={b.cta.href} aria-label={`${b.ja}について`}>{b.cta.label}</a>
                 </div>
                 <p className="biz__body">{b.body}</p>
                 <ul className="biz__does">

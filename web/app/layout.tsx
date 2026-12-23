@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s｜株式会社Ligula",
   },
   description:
-    "株式会社Ligulaは、地域に根ざした事業者とともに、Webサイトや業務システムの開発、日々の業務支援、イベント受付代行、新規事業開発に取り組んでいます。",
+    "株式会社Ligulaは、地域に根ざした事業者とともに、ホームページの改修・運営や経営課題の支援、イベント受付代行に取り組んでいます（Ligula Business Solutions）。宿泊の Ligula Places、ブランドや音楽の Ligula Entertainment も準備を進めています。",
   /* SNS に貼ったときの画像。題名と説明は各ページのものが自動で入る。
      画像を差し替えるときはファイル名を変える（X などは同じ URL の画像を覚えている）。 */
   openGraph: {

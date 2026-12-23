@@ -94,8 +94,8 @@ export default function VisionPage() {
           いま、お手伝いできること。
         </h2>
         <p className="sec__lead">
-          ここまでは長期の方向です。現在お引き受けしているのは、開発事業、
-          業務支援事業、新規事業開発の3つです。
+          {"ここまでは長期の方向です。いまお引き受けしているのは、Ligula Business Solutions の仕事です。" +
+           "宿泊の Ligula Places と、ブランドや音楽の Ligula Entertainment も準備を進めています。"}
         </p>
         <p className="st__act">
           <a className="btn" href="/service/">事業紹介</a>

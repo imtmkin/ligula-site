@@ -63,11 +63,23 @@ export const hero = {
 
 /* ── 02 BUSINESS ──────────────────────────────
    3つの事業。キューブの3面がそれぞれに対応する。
-   面を押さなくても読めるよう、ここに文章とリンクを全部置く。 */
+   面を押さなくても読めるよう、ここに文章とリンクを全部置く。
+
+   2026-12-24 今井の指示で、BUILD / OPERATE / CREATE の3つから
+   Ligula Business Solutions / Ligula Places / Ligula Entertainment の3つに組み替えた。
+   名刺の裏（イベント運営は LBS の中）と同じ区切り。
+   - いまお引き受けしている仕事は、ほぼ全部 LBS に入る（前の BUILD と OPERATE）。
+   - Places と Entertainment は「準備中」「これから」の書き方にとどめる。
+   - 投資に関わる事業はここに書かない（今井の判断）。
+   - en は `.mono` で大文字になる。社名を含めると「LIGULA」になるので、en に Ligula を入れない。 */
 export type Business = {
   no: string;
   /** キューブのどの面か。+X / +Y / +Z の角から3面が同時に見える */
   face: "x" | "y" | "z";
+  /** /service/ の中での錨。トップとフッターがここを指す */
+  id: string;
+  /** 前の錨。外から古いリンクで来た人を、同じ事業の位置へ着地させる */
+  aliases?: readonly string[];
   en: string;
   ja: string;
   body: string;
@@ -80,32 +92,45 @@ export const BUSINESS: readonly Business[] = [
   {
     no: "01",
     face: "z",
-    en: "BUILD",
-    ja: "開発事業",
+    id: "lbs",
+    aliases: ["build", "operate"],
+    en: "LBS",
+    ja: "Ligula Business Solutions",
     body:
-      "電話やメールで届く予約を一か所で管理したい。そんな相談から、仕事の流れに合うWebサイトやシステムをつくります。",
-    does: ["Webサイト制作", "Webアプリケーション開発", "業務システム開発", "AI活用・業務自動化"],
-    cta: { label: "開発事業について", href: "/service/#build" },
+      "ホームページの見直しを入口に、集客や業務、経営の課題まで一緒に整えます。イベントの受付や当日の運営も引き受けます。",
+    does: [
+      "ホームページの制作・改修・運営",
+      "SNSの運用",
+      "経営課題の支援",
+      "業務の効率化・システム開発",
+      "品質改善の支援",
+      "イベント受付代行",
+      "たらればボード",
+    ],
+    cta: { label: "くわしく", href: "/service/#lbs" },
   },
   {
     no: "02",
     face: "x",
-    en: "OPERATE",
-    ja: "業務支援事業",
+    id: "places",
+    en: "PLACES",
+    ja: "Ligula Places",
     body:
-      "お店のお知らせが更新できない。イベント当日の人手が足りない。Web運営を支え、イベントの受付代行は開催地や日程、必要な人数を伺って対応可否をお伝えします。",
-    does: ["Webサイト運営", "メディア運用", "イベント告知の支援", "イベント受付代行", "業務改善・自動化"],
-    cta: { label: "業務支援事業について", href: "/service/#operate" },
+      "地域にある家や土地を、泊まる場所、体験する場所として運営します。最初の拠点の準備を進めています。",
+    does: ["宿泊", "農泊・農業体験", "観光"],
+    cta: { label: "くわしく", href: "/service/#places" },
   },
   {
     no: "03",
     face: "y",
-    en: "CREATE",
-    ja: "新規事業開発",
+    id: "entertainment",
+    aliases: ["create"],
+    en: "ENTERTAINMENT",
+    ja: "Ligula Entertainment",
     body:
-      "お店の得意なことを、新しい商品やサービスにしたい。地域の事業者と一緒に企画を練り、小さく試して、お客さまの声をもとに育てます。",
-    does: ["自社サービス開発", "共同事業開発", "プロダクト開発", "新規事業の企画・実装"],
-    cta: { label: "新規事業開発について", href: "/service/#create" },
+      "Ligulaから生まれたブランドや音楽を、長く愛される作品として育てます。",
+    does: ["Liguee", "mion.", "音楽の受注"],
+    cta: { label: "くわしく", href: "/service/#entertainment" },
   },
 ];
 
