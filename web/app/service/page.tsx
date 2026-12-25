@@ -301,11 +301,11 @@ export default function ServicePage() {
               <li>
                 <p className="prod__plan-h">
                   <span className="prod__plan-n">おまかせ</span>
-                  <span className="prod__plan-p">73,000円<span className="prod__plan-u">（税別）／開催1日</span></span>
+                  <span className="prod__plan-p">ご相談ください</span>
                 </p>
                 <p className="prod__plan-b">
-                  問いかけとカテゴリの設計、設定の代行、QRポップのデザイン。
-                  当日はスタッフが1人、会場に常駐して来場者に声をかけ、投稿を集めます。事後に結果レポート。
+                  問いかけとカテゴリの設計、設定の代行、QRポップのデザイン、事後の結果レポート。
+                  当日の会場でのお手伝いは、日程と場所をうかがってからご相談します。
                 </p>
               </li>
             </ul>

@@ -27,6 +27,9 @@ export const metadata: Metadata = {
    width / height は必ず入れる。省くと読み込み前に場所を取らず、版面が動く。
    alt は空。隣の figcaption が同じことを言うので、読み上げが二度になる。 */
 
+/* ボード本体の公開トップ。特定のイベントのボード（/b/…）や管理画面（/admin）には張らない。 */
+const BOARD_URL = "https://tarareba.ligula.jp/";
+
 const DAY = [
   { h: "置く", body: "会場にQRコードを置きます。アプリは要りません。来場者はスマホで読むだけです。" },
   { h: "書く", body: "「こうだったらいいのに」を書いてもらいます。用意した選択肢へのファン投票も同じ画面から。" },
@@ -56,6 +59,11 @@ export default function ServiceBoardPage() {
           QRで読んで、スマホから書いて、会場のモニターに出す。
           イベントが終わったら、集まった声と投票をまとめた1枚が残ります。
         </p>
+        <div className="hero__acts">
+          <a className="btn" href={BOARD_URL} target="_blank" rel="noopener noreferrer">
+            たらればボードのサイトを見る<span aria-hidden="true">&nbsp;↗</span>
+          </a>
+        </div>
       </section>
 
       <section className="sec on-paper" data-scene="16" aria-labelledby="sb-day">
