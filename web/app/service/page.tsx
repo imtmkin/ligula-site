@@ -317,6 +317,53 @@ export default function ServicePage() {
         </article>
       </section>
 
+      {/* ── ブランド（Liguee）─────────────────────
+          Ligula Entertainment の中身のひとつ。音楽事業と同じ深さで、その前に置く。
+          組み方は自社プロダクトの `.prod__i`（名前 → 画面と文章の2列）を借りる。
+          文言は content/projects.ts の liguee と揃える。
+          画面は liguee.net のトップ。共創先と期間は書かない。 */}
+      <section id="liguee" className="sec on-dark prod" data-scene="17" aria-labelledby="lig-h">
+        <div className="prod__say">
+          <p className="mono">Brand</p>
+          <h2 id="lig-h" className="sec__h">ブランド事業</h2>
+          <p className="sec__lead">
+            Ligula Entertainment のひとつとして続けている、自社のアパレルブランドです。
+          </p>
+        </div>
+
+        <article className="prod__i">
+          <div className="prod__head">
+            <h3 className="prod__h">Liguee（リグイー）</h3>
+            <p className="prod__lead">一歩踏み出したい人のためのブースター。</p>
+          </div>
+
+          <figure className="prod__shot">
+            <img src="/img/works/liguee-site.webp" width={1400} height={891}
+                 alt="Liguee の公式サイト。ブランドの服を着た人たちの写真が並ぶトップ画面"
+                 loading="lazy" decoding="async" />
+          </figure>
+
+          <div className="prod__body">
+            <p className="prod__say2">
+              {"殻を破ってチャレンジすることを、私たちは「リグる」と呼んでいます。" +
+               "それを服で体現するために始めたのがLigueeです。トレードマークは、羽ばたく糸の鳥。"}
+            </p>
+            <p className="prod__say2">
+              {"服は受注生産で、公式ショップからお届けしています。" +
+               "月に一度、やりたいことや将来を語り合う「夢を語る会」も開いています。"}
+            </p>
+            <a className="svc__link" href="https://liguee.net/"
+               target="_blank" rel="noopener noreferrer">
+              Liguee を見る<span aria-hidden="true"> →</span>
+            </a>
+            <a className="svc__link" href="https://shop.liguee.net/"
+               target="_blank" rel="noopener noreferrer">
+              公式ショップ<span aria-hidden="true"> →</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
       {/* ── 音楽事業 ─────────────────────────────
           2026-12-08 追加。音楽事業の入口 music.ligula.jp を 2026-12-08 に公開したので、
           会社サイトからも辿れるようにする。
